@@ -1,7 +1,7 @@
 // Ulgowo – Service Worker
 // 1) pozwala zainstalować stronę jak aplikację i działać przy słabym internecie,
 // 2) jest przygotowany pod powiadomienia push (Firebase Cloud Messaging).
-const CACHE = 'ulgowo-v3';
+const CACHE = 'ulgowo-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

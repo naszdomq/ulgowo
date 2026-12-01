@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Ulgowo – bezpieczna wymiana zniżek</title>
 <meta name="description" content="Ulgowo: oddawaj i odbieraj zniżki, kody i vouchery bezpiecznie. Tylko zweryfikowane konta, nadzór AI i sejf na kody." />
-<meta name="theme-color" content="#15112B" />
+<meta name="theme-color" content="#1F43B7" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Ulgowo" />
 <link rel="manifest" href="manifest.json" />
@@ -13,134 +13,122 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script>if (window.tailwind) tailwind.config = { theme: { extend: {
-  fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], display: ['Unbounded', '"Plus Jakarta Sans"', 'sans-serif'] },
-  colors: { brand: { 50: '#F4F1FF', 100: '#E9E3FF', 200: '#D3C6FF', 300: '#B6A1FF', 400: '#9677FF', 500: '#7A55FF', 600: '#6538F2', 700: '#552BD4', 800: '#4524AA', 900: '#2F1B73' }, zest: '#D8FF5C', ink: '#15112B', cream: '#FBF8F3' } } } };</script>
+  fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'], display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { 50: '#EEF3FF', 100: '#DDE7FF', 200: '#BCCFFF', 300: '#8FAEFF', 400: '#5E86FA', 500: '#3A66F0', 600: '#2752DE', 700: '#1F43B7', 800: '#1D3990', 900: '#1B316F' }, ink: '#101828', zest: '#E7F8EE', cream: '#F4F5F7', line: '#E4E7EC' } } } };</script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <!-- REKLAMY (AdSense): wklej skrypt tutaj po akceptacji i ustaw APP.adsEnabled = true -->
 <style>
   html { -webkit-tap-highlight-color: transparent; }
   body { overscroll-behavior-y: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
-  .sheet-in { animation: sheetIn .26s cubic-bezier(.2,.9,.3,1); }
-  .fade-in { animation: fadeIn .2s ease; }
-  @keyframes sheetIn { from { transform: translateY(36px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .scroll-x { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; } .scroll-x::-webkit-scrollbar { display: none; } .scroll-x > * { scroll-snap-align: start; }
+  .sheet-in { animation: sheetIn .24s cubic-bezier(.2,.9,.3,1); }
+  .fade-in { animation: fadeIn .18s ease; }
+  .tick-in { animation: tickIn .35s ease; }
+  @keyframes sheetIn { from { transform: translateY(28px); opacity: 0 } to { transform: none; opacity: 1 } }
   @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes tickIn { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }
   @keyframes toastIn { from { transform: translate(-50%, 14px); opacity: 0 } to { transform: translate(-50%, 0); opacity: 1 } }
   .dot { animation: blink 1.2s infinite both; } .dot:nth-child(2) { animation-delay: .2s } .dot:nth-child(3) { animation-delay: .4s }
   @keyframes blink { 0%,80%,100% { opacity: .2 } 40% { opacity: 1 } }
-  .doc h4 { font-weight: 800; color: #0f172a; margin-top: 1.1rem; font-size: 15px; }
-  .doc p, .doc li { font-size: 14px; color: #475569; margin-top: .35rem; line-height: 1.55; }
+  /* Logo marki: inicjały jako tło, ikona strony marki na wierzchu (gdy się wczyta) */
+  .logo { position: relative; display: inline-grid; place-items: center; overflow: hidden; flex: none; }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 15%; background: #fff; }
+  .logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(16,24,40,.08); pointer-events: none; }
+  .doc h4 { font-weight: 700; color: #101828; margin-top: 1.1rem; font-size: 15px; }
+  .doc p, .doc li { font-size: 14px; color: #475467; margin-top: .35rem; line-height: 1.6; }
   .doc ul { padding-left: 1.2rem; list-style: disc; } .doc ol { padding-left: 1.2rem; list-style: decimal; }
-  /* Motyw „biletu”: karta z odcinkiem i perforacją */
-  .ticket { position: relative; display: flex; background: #fff; border-radius: 22px; box-shadow: 0 1px 0 rgba(21,17,43,.04), 0 10px 28px -16px rgba(21,17,43,.35); }
-  .ticket .stub { width: 86px; flex: none; border-radius: 22px 0 0 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; }
-  .ticket .perf { width: 0; border-left: 2px dashed #E6E1F2; margin: 14px 0; position: relative; }
-  .ticket .perf::before, .ticket .perf::after { content: ''; position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%; background: #FBF8F3; }
-  .ticket .perf::before { top: -22px; } .ticket .perf::after { bottom: -22px; }
-  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-8px) rotate(var(--r)); } }
-  .floaty { animation: floaty 5s ease-in-out infinite; }
   html.big { font-size: 18px; }
-  @media (prefers-reduced-motion: reduce) { .sheet-in, .fade-in, .dot, .floaty { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .sheet-in, .fade-in, .tick-in, .dot { animation: none; } }
 </style>
 </head>
 
-<body class="bg-[#FBF8F3] text-slate-800 font-sans antialiased min-h-screen">
+<body class="bg-cream text-ink font-sans antialiased min-h-screen">
 
-<!-- ================= NAGŁÓWEK ================= -->
-<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
-  <div class="max-w-3xl mx-auto px-4 h-14 flex items-center gap-2" id="hdr">
-    <button onclick="goHome()" class="flex items-center gap-2 mr-auto" aria-label="Strona główna">
-      <span class="w-9 h-9 rounded-xl bg-brand-700 text-white grid place-items-center"><i data-lucide="ticket-percent" class="w-5 h-5"></i></span>
-      <span class="font-extrabold text-xl tracking-tight text-slate-900">Ulgowo</span>
+<!-- ================= NAGŁÓWEK + WYSZUKIWARKA ================= -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-4 py-2 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2">
+    <button onclick="goHome()" class="order-1 flex items-center gap-2 shrink-0 h-10" aria-label="Ulgowo – strona główna">
+      <span class="w-8 h-8 rounded-lg bg-brand-600 text-white grid place-items-center"><i data-lucide="ticket-percent" class="w-[18px] h-[18px]"></i></span>
+      <span class="font-display font-extrabold text-[21px] tracking-tight text-ink">ulgowo</span>
     </button>
-    <button onclick="openNotices()" id="bellBtn" class="hidden relative w-10 h-10 place-items-center rounded-xl hover:bg-slate-100" aria-label="Powiadomienia"><i data-lucide="bell" class="w-5 h-5"></i><span id="bellBadge" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
-    <div id="accountBtn" class="flex items-center gap-1.5"></div>
+    <div id="searchBox" class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-2xl md:mx-6 relative">
+      <div class="flex items-center gap-2 h-11 rounded-xl bg-cream border border-transparent px-3 focus-within:bg-white focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100 transition">
+        <i data-lucide="search" class="w-[18px] h-[18px] text-slate-400 shrink-0"></i>
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" aria-label="Szukaj marki" placeholder="Szukaj marki – np. McDonald's, Uber, IKEA" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden" />
+        <button id="qClear" type="button" onclick="clearSearch()" class="hidden w-7 h-7 place-items-center rounded-full text-slate-400 hover:bg-slate-200" aria-label="Wyczyść"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <span class="w-px h-5 bg-line"></span>
+        <button type="button" onclick="openFilters()" class="relative w-8 h-8 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-200" aria-label="Filtry"><i data-lucide="sliders-horizontal" class="w-[18px] h-[18px]"></i><span id="filterCount" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold place-items-center"></span></button>
+      </div>
+      <div id="sugg" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-line rounded-xl shadow-[0_16px_40px_-12px_rgba(16,24,40,.28)] z-40 overflow-hidden"></div>
+    </div>
+    <div class="order-2 md:order-3 ml-auto flex items-center gap-1">
+      <button onclick="openTxList()" class="hidden md:grid relative w-10 h-10 place-items-center rounded-xl text-slate-600 hover:bg-cream" aria-label="Wiadomości"><i data-lucide="message-square" class="w-5 h-5"></i><span data-txbadge class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
+      <button onclick="openNotices()" id="bellBtn" class="hidden relative w-10 h-10 place-items-center rounded-xl text-slate-600 hover:bg-cream" aria-label="Powiadomienia"><i data-lucide="bell" class="w-5 h-5"></i><span id="bellBadge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
+      <button onclick="openAdd('offer')" class="hidden md:inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold"><i data-lucide="plus" class="w-4 h-4"></i>Dodaj zniżkę</button>
+      <div id="accountBtn" class="flex items-center gap-1.5"></div>
+    </div>
   </div>
 </header>
 
 <!-- ================= STRONA GŁÓWNA ================= -->
-<main id="homeView" class="max-w-3xl mx-auto px-4">
-  <section id="hello" class="pt-4">
-    <div class="relative overflow-hidden rounded-[32px] bg-ink text-white px-5 pt-6 pb-5 sm:p-8">
-      <div aria-hidden="true" class="pointer-events-none absolute -right-4 top-3 w-40 sm:w-64 h-52">
-        <div class="floaty absolute right-5 top-0 w-32 sm:w-40 h-16 rounded-2xl bg-zest text-ink font-display font-extrabold text-2xl grid place-items-center shadow-xl" style="--r:8deg">-20%</div>
-        <div class="floaty absolute right-14 sm:right-24 top-20 w-28 sm:w-36 h-14 rounded-2xl bg-brand-500 text-white font-display font-bold text-lg grid place-items-center shadow-xl" style="--r:-7deg;animation-delay:-1.6s">2 za 1</div>
-        <div class="floaty absolute right-1 top-36 w-24 sm:w-32 h-12 rounded-2xl bg-white text-ink font-display font-bold grid place-items-center shadow-xl" style="--r:5deg;animation-delay:-3.2s">0 zł</div>
-      </div>
-      <div class="relative max-w-[64%] sm:max-w-md">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/10 text-zest px-2.5 py-1 rounded-full"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Zniżki od ludzi, dla ludzi</span>
-        <h1 class="mt-3 font-display text-[26px] sm:text-4xl font-bold leading-[1.12]">Ktoś ma zniżkę, której potrzebujesz.</h1>
-        <p class="mt-2 text-sm sm:text-base text-white/70">Oddaj kod, którego nie użyjesz. Skorzystaj z cudzego. 3 kroki, zero stresu.</p>
-      </div>
-      <div class="relative grid grid-cols-2 gap-2.5 mt-5">
-        <button onclick="openAdd('offer')" class="h-14 rounded-2xl bg-zest text-ink font-extrabold text-[15px] inline-flex items-center justify-center gap-2 active:scale-[.97] transition"><i data-lucide="gift" class="w-5 h-5"></i>Mam zniżkę</button>
-        <button onclick="startSearching()" class="h-14 rounded-2xl bg-white/10 ring-1 ring-white/20 text-white font-extrabold text-[15px] inline-flex items-center justify-center gap-2 active:scale-[.97] transition"><i data-lucide="search" class="w-5 h-5"></i>Szukam zniżki</button>
-      </div>
-      <div class="relative mt-5 grid grid-cols-4 gap-1 text-center text-[10px] sm:text-xs leading-tight text-white/70 font-semibold">
-        <div><i data-lucide="badge-check" class="w-5 h-5 mx-auto mb-1 text-zest"></i>Tylko zweryfikowani</div>
-        <div><i data-lucide="timer" class="w-5 h-5 mx-auto mb-1 text-zest"></i>Rezerwacja 15 min</div>
-        <div><i data-lucide="lock-keyhole" class="w-5 h-5 mx-auto mb-1 text-zest"></i>Kod w sejfie</div>
-        <div><i data-lucide="scan-eye" class="w-5 h-5 mx-auto mb-1 text-zest"></i>AI pilnuje czatu</div>
-      </div>
-    </div>
-    <button onclick="openSafety()" class="mt-3 w-full flex items-center gap-3 rounded-2xl bg-white ring-1 ring-black/5 p-3 text-left">
-      <span class="flex -space-x-1.5 shrink-0"><span class="w-7 h-7 rounded-full bg-zest text-ink text-xs font-extrabold grid place-items-center ring-2 ring-white">1</span><span class="w-7 h-7 rounded-full bg-brand-600 text-white text-xs font-extrabold grid place-items-center ring-2 ring-white">2</span><span class="w-7 h-7 rounded-full bg-ink text-zest text-xs font-extrabold grid place-items-center ring-2 ring-white">3</span></span>
-      <span class="flex-1 min-w-0 text-sm"><b class="text-ink">Znajdź → Zarezerwuj → Odbierz kod.</b> <span class="text-slate-500">Zobacz, jak to działa</span></span>
-      <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
-    </button>
+<main id="homeView" class="max-w-6xl mx-auto px-4 pb-6">
+  <section id="hero" class="mt-4 md:mt-6"></section>
+  <section id="catSection" class="mt-7">
+    <h2 class="font-display text-[19px] font-extrabold tracking-tight">Kategorie</h2>
+    <div id="cats" class="scroll-x flex gap-2.5 mt-3 -mx-4 px-4 pb-1"></div>
   </section>
-
-  <div id="searchWrap" class="sticky top-14 z-20 bg-[#FBF8F3]/95 backdrop-blur pt-3 pb-2 -mx-4 px-4 mt-2">
-    <div class="flex gap-2">
-      <label class="flex-1 flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-3.5 h-12 focus-within:ring-2 focus-within:ring-brand-600 focus-within:border-transparent">
-        <i data-lucide="search" class="w-5 h-5 text-slate-400 shrink-0"></i>
-        <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Marka, np. Uber, IKEA, McDonald's" class="flex-1 min-w-0 outline-none bg-transparent text-base placeholder:text-slate-400" />
-      </label>
-      <button onclick="openFilters()" class="relative h-12 w-12 shrink-0 rounded-2xl bg-white border border-slate-200 grid place-items-center" aria-label="Filtry">
-        <i data-lucide="sliders-horizontal" class="w-5 h-5 text-slate-700"></i>
-        <span id="filterCount" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand-700 text-white text-[11px] font-bold place-items-center"></span>
-      </button>
-    </div>
-    <div id="cats" class="mt-2 flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4"></div>
-  </div>
-
-  <section id="listSection" class="mt-2 scroll-mt-40">
-    <div class="flex items-center justify-between gap-2">
-      <div id="tabs" class="inline-flex shrink-0 bg-slate-200/70 p-1 rounded-2xl"></div>
-      <p id="resultInfo" class="text-xs text-slate-500 text-right"></p>
+  <section id="nowSection" class="mt-8"></section>
+  <section id="listSection" class="mt-8 scroll-mt-32">
+    <div class="flex items-end justify-between gap-3">
+      <div class="min-w-0"><h2 id="listTitle" class="font-display text-[19px] font-extrabold tracking-tight truncate">Najnowsze zniżki</h2><p id="resultInfo" class="text-xs text-slate-500 mt-0.5"></p></div>
+      <div id="tabs" class="inline-flex shrink-0 bg-white border border-line p-0.5 rounded-xl"></div>
     </div>
     <div id="activeFilters" class="flex flex-wrap gap-2 mt-3 empty:hidden"></div>
-    <div id="list" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
+    <div id="list" class="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+  <section id="rankSection" class="mt-12"></section>
+  <section id="howSection" class="mt-12">
+    <h2 class="font-display text-[19px] font-extrabold tracking-tight">Jak to działa</h2>
+    <div class="mt-3 grid sm:grid-cols-3 gap-3">
+      <div class="bg-white border border-line rounded-2xl p-5"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">1</span><div class="mt-3 font-semibold">Znajdź markę</div><p class="mt-1 text-sm text-slate-600">Wpisz nazwę sklepu lub aplikacji. Zobaczysz zniżki od ludzi z Twojej okolicy.</p></div>
+      <div class="bg-white border border-line rounded-2xl p-5"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">2</span><div class="mt-3 font-semibold">Zarezerwuj</div><p class="mt-1 text-sm text-slate-600">Oferta jest Twoja przez 15 minut. Możesz też najpierw napisać do właściciela.</p></div>
+      <div class="bg-white border border-line rounded-2xl p-5"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">3</span><div class="mt-3 font-semibold">Odbierz kod</div><p class="mt-1 text-sm text-slate-600">Kod czeka w sejfie. Sprawdzasz go, potwierdzasz i wystawiasz opinię.</p></div>
+    </div>
+    <div class="mt-3 bg-white border border-line rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+      <p class="text-sm text-slate-600 flex-1"><b class="text-ink font-semibold">Każda wymiana jest chroniona.</b> Wymieniają się tylko zweryfikowane konta, kod czeka w sejfie, a system pilnuje treści czatu.</p>
+      <button onclick="openSafety()" class="text-sm font-semibold text-brand-700 shrink-0 text-left">Zasady bezpieczeństwa →</button>
+    </div>
   </section>
 </main>
 
-<!-- ================= CENTRUM KONTROLI (administrator) ================= -->
+<!-- ================= PANEL ADMINA ================= -->
 <main id="adminView" class="hidden max-w-6xl mx-auto px-4 pb-10"></main>
 
-<footer class="max-w-3xl mx-auto px-4 pt-10 pb-28 md:pb-10 text-sm text-slate-500">
-  <div class="flex flex-wrap gap-x-5 gap-y-2 font-semibold">
-    <button onclick="openSafety()" class="hover:text-slate-900">Jak to działa i bezpieczeństwo</button>
-    <button onclick="openRules()" class="hover:text-slate-900">Regulamin</button>
-    <button onclick="openPrivacy()" class="hover:text-slate-900">Prywatność</button>
-    <span>Kontakt: kontakt@ulgowo.pl</span>
+<footer class="mt-8 border-t border-line bg-white">
+  <div class="max-w-6xl mx-auto px-4 pt-6 pb-28 md:pb-8 text-sm text-slate-500">
+    <div class="flex flex-wrap gap-x-5 gap-y-2 font-medium">
+      <button onclick="openSafety()" class="hover:text-ink">Jak to działa</button>
+      <button onclick="openRules()" class="hover:text-ink">Regulamin</button>
+      <button onclick="openPrivacy()" class="hover:text-ink">Prywatność</button>
+      <span>kontakt@ulgowo.pl</span>
+    </div>
+    <p class="mt-3 text-xs leading-relaxed max-w-3xl">© <span id="year"></span> Ulgowo. Dokładamy wszelkich starań o bezpieczeństwo wymian, ale nie jesteśmy ich stroną i nie dochodzimy roszczeń między użytkownikami. Marki z ogłoszeń nie są powiązane z Ulgowo – ich nazwy i ikony służą wyłącznie oznaczeniu oferty.</p>
   </div>
-  <p class="mt-3 text-xs leading-relaxed">Dokładamy wszelkich starań, aby wymiany były bezpieczne. Ulgowo łączy użytkowników, ale nie jest stroną wymian i nie dochodzi roszczeń między nimi – w razie naruszeń blokujemy konta zgodnie z Regulaminem.</p>
-  <p class="mt-2 text-xs">© <span id="year"></span> Ulgowo. Serwis nie jest powiązany z markami z ogłoszeń.</p>
 </footer>
 
-<!-- ================= DOLNA NAWIGACJA ================= -->
-<nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200" style="padding-bottom: env(safe-area-inset-bottom)">
-  <div class="grid grid-cols-5 h-16 items-center text-[11px] font-semibold text-slate-500">
-    <button onclick="goHome()" class="flex flex-col items-center gap-0.5"><i data-lucide="house" class="w-6 h-6"></i>Start</button>
-    <button onclick="startSearching()" class="flex flex-col items-center gap-0.5"><i data-lucide="search" class="w-6 h-6"></i>Szukaj</button>
-    <button onclick="openAdd('offer')" class="flex flex-col items-center -mt-7" aria-label="Dodaj">
-      <span class="w-14 h-14 rounded-2xl bg-brand-700 text-white grid place-items-center shadow-lg shadow-brand-900/20 ring-4 ring-white"><i data-lucide="plus" class="w-7 h-7"></i></span><span class="mt-0.5">Dodaj</span>
-    </button>
-    <button onclick="openTxList()" class="relative flex flex-col items-center gap-0.5"><i data-lucide="message-circle" class="w-6 h-6"></i>Czat<span data-txbadge class="hidden absolute -top-1 left-1/2 ml-2 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
-    <button onclick="openAccount()" class="flex flex-col items-center gap-0.5"><i data-lucide="user-round" class="w-6 h-6"></i>Konto</button>
+<!-- ================= DOLNA NAWIGACJA (telefon) ================= -->
+<nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line" style="padding-bottom: env(safe-area-inset-bottom)">
+  <div class="grid grid-cols-5 h-[60px] items-center text-[11px] font-medium text-slate-500">
+    <button onclick="goHome()" class="flex flex-col items-center gap-1"><i data-lucide="house" class="w-[22px] h-[22px]"></i>Start</button>
+    <button onclick="startSearching()" class="flex flex-col items-center gap-1"><i data-lucide="search" class="w-[22px] h-[22px]"></i>Szukaj</button>
+    <button onclick="openAdd('offer')" class="flex flex-col items-center gap-1 text-brand-700" aria-label="Dodaj zniżkę"><span class="w-10 h-8 rounded-xl bg-brand-600 text-white grid place-items-center"><i data-lucide="plus" class="w-5 h-5"></i></span>Dodaj</button>
+    <button onclick="openTxList()" class="relative flex flex-col items-center gap-1"><i data-lucide="message-square" class="w-[22px] h-[22px]"></i>Czat<span data-txbadge class="hidden absolute -top-1 left-1/2 ml-1.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
+    <button onclick="openAccount()" class="flex flex-col items-center gap-1"><i data-lucide="user-round" class="w-[22px] h-[22px]"></i>Konto</button>
   </div>
 </nav>
 
@@ -284,6 +272,97 @@ function toast(msg, ms = 3200) {
 }
 
 /* =====================================================================
+   KATALOG MAREK – podpowiedzi w wyszukiwarce i ikony
+   [nazwa, domena (ikona strony marki), kategoria, skróty oddzielone |]
+   ===================================================================== */
+const BRAND_DIR = [
+  ["McDonald's", 'mcdonalds.pl', 'food', 'mc|mcd|mak|maczek|mcdonald|mcdonalds|donald'],
+  ['KFC', 'kfc.pl', 'food', 'kfc|kentucky'],
+  ['Burger King', 'burgerking.pl', 'food', 'bk|burger|burgerking'],
+  ['Starbucks', 'starbucks.pl', 'food', 'starbaks|sbux|starbuks'],
+  ['Pizza Hut', 'pizzahut.pl', 'food', 'pizzahut|hut'],
+  ["Domino's", 'dominospizza.pl', 'food', 'dominos|domino'],
+  ['Subway', 'subway.com', 'food', 'subway'],
+  ['Pyszne.pl', 'pyszne.pl', 'food', 'pyszne'],
+  ['Glovo', 'glovoapp.com', 'food', 'glovo'],
+  ['Wolt', 'wolt.com', 'food', 'wolt'],
+  ['Bolt Food', 'food.bolt.eu', 'food', 'boltfood|bolt food'],
+  ['Uber Eats', 'ubereats.com', 'food', 'ubereats|uber eats|eats'],
+  ['Too Good To Go', 'toogoodtogo.com', 'food', 'tgtg|toogoodtogo|too good'],
+  ['Uber', 'uber.com', 'transport', 'uber'],
+  ['Bolt', 'bolt.eu', 'transport', 'bolt'],
+  ['FreeNow', 'free-now.com', 'transport', 'freenow|free now|mytaxi'],
+  ['PKP Intercity', 'intercity.pl', 'transport', 'pkp|ic|intercity'],
+  ['FlixBus', 'flixbus.pl', 'transport', 'flix|flixbus'],
+  ['Ryanair', 'ryanair.com', 'transport', 'ryanair|ryan'],
+  ['Wizz Air', 'wizzair.com', 'transport', 'wizz|wizzair'],
+  ['Booking.com', 'booking.com', 'stay', 'booking'],
+  ['Airbnb', 'airbnb.com', 'stay', 'airbnb'],
+  ['Cinema City', 'cinema-city.pl', 'fun', 'cinema|cinemacity|cc'],
+  ['Multikino', 'multikino.pl', 'fun', 'multikino|multi'],
+  ['Helios', 'helios.pl', 'fun', 'helios'],
+  ['Empik', 'empik.com', 'fun', 'empik'],
+  ['Energylandia', 'energylandia.pl', 'fun', 'energylandia|energy'],
+  ['Zalando', 'zalando.pl', 'shopping', 'zalando'],
+  ['Allegro', 'allegro.pl', 'shopping', 'allegro'],
+  ['Amazon', 'amazon.pl', 'shopping', 'amazon'],
+  ['Answear', 'answear.com', 'shopping', 'answear'],
+  ['Reserved', 'reserved.com', 'shopping', 'reserved'],
+  ['H&M', 'hm.com', 'shopping', 'hm|h&m|handm'],
+  ['Sinsay', 'sinsay.com', 'shopping', 'sinsay'],
+  ['CCC', 'ccc.eu', 'shopping', 'ccc'],
+  ['Pepco', 'pepco.pl', 'shopping', 'pepco'],
+  ['Decathlon', 'decathlon.pl', 'sport', 'decathlon|dekatlon'],
+  ['IKEA', 'ikea.com', 'home', 'ikea'],
+  ['Leroy Merlin', 'leroymerlin.pl', 'home', 'leroy|leroymerlin'],
+  ['Castorama', 'castorama.pl', 'home', 'castorama|casto'],
+  ['Media Expert', 'mediaexpert.pl', 'tech', 'mediaexpert|media expert|me'],
+  ['RTV Euro AGD', 'euro.com.pl', 'tech', 'euro|rtv|rtveuroagd'],
+  ['x-kom', 'x-kom.pl', 'tech', 'xkom|x kom'],
+  ['MediaMarkt', 'mediamarkt.pl', 'tech', 'mediamarkt|media markt|mm'],
+  ['Rossmann', 'rossmann.pl', 'groceries', 'rossmann|rosman|rossman|rosmann'],
+  ['Hebe', 'hebe.pl', 'groceries', 'hebe'],
+  ['Żabka', 'zabka.pl', 'groceries', 'zabka|zappka|żappka'],
+  ['Biedronka', 'biedronka.pl', 'groceries', 'biedronka|biedra'],
+  ['Lidl', 'lidl.pl', 'groceries', 'lidl'],
+  ['Kaufland', 'kaufland.pl', 'groceries', 'kaufland'],
+  ['Carrefour', 'carrefour.pl', 'groceries', 'carrefour'],
+  ['Auchan', 'auchan.pl', 'groceries', 'auchan'],
+  ['Frisco', 'frisco.pl', 'groceries', 'frisco'],
+  ['Notino', 'notino.pl', 'beauty', 'notino'],
+  ['Sephora', 'sephora.pl', 'beauty', 'sephora'],
+  ['Douglas', 'douglas.pl', 'beauty', 'douglas'],
+  ['Orlen', 'orlen.pl', 'fuel', 'orlen'],
+  ['BP', 'bp.com', 'fuel', 'bp'],
+  ['Circle K', 'circlek.pl', 'fuel', 'circlek|circle'],
+  ['Shell', 'shell.pl', 'fuel', 'shell'],
+  ['Revolut', 'revolut.com', 'referral', 'revolut'],
+  ['Zooplus', 'zooplus.pl', 'pets', 'zooplus'],
+  ['Maxi Zoo', 'maxizoo.pl', 'pets', 'maxizoo|maxi zoo'],
+  ['Spotify', 'spotify.com', 'services', 'spotify'],
+  ['Storytel', 'storytel.com', 'services', 'storytel'],
+  ['Duolingo', 'duolingo.com', 'edu', 'duolingo|duo'],
+  ['Smyk', 'smyk.com', 'kids', 'smyk'],
+];
+const BRAND_IDX = BRAND_DIR.map(([n, d, c, a]) => ({ n, d, c, keys: [...new Set([norm(n), norm(n).replace(/ /g, ''), ...a.split('|').map(norm)].filter(Boolean))] }));
+const findBrand = name => { const k = norm(name); return k ? BRAND_IDX.find(b => b.keys.includes(k)) || null : null; };
+const canonicalBrand = name => (findBrand(name) || {}).n || name;
+const sameBrand = (a, b) => { const fa = findBrand(a), fb = findBrand(b); return fa && fb ? fa === fb : norm(a) === norm(b); };
+function suggestBrands(q) {
+  const k = norm(q); if (!k) return [];
+  const pool = [...BRAND_IDX];
+  (DB.c ? DB.c.offers : []).forEach(o => { if (!findBrand(o.brand) && !pool.some(b => b.n === o.brand)) pool.push({ n: o.brand, d: '', c: o.category, keys: [norm(o.brand)] }); });
+  return pool.map(b => [b.keys.some(x => x === k) ? 3 : b.keys.some(x => x.startsWith(k)) ? 2 : norm(b.n).includes(k) ? 1 : 0, b])
+    .filter(([sc]) => sc).sort((a, b) => b[0] - a[0] || liveCount(b[1].n) - liveCount(a[1].n) || a[1].n.localeCompare(b[1].n, 'pl')).slice(0, 6).map(x => x[1]);
+}
+const liveCount = n => DB.c ? DB.c.offers.filter(o => o.type === 'offer' && isLive(o) && sameBrand(o.brand, n)).length : 0;
+// Ikona marki: najpierw inicjały, potem ikona ze strony marki (jeśli się wczyta). Nie kopiujemy logotypów – pobieramy ikonę strony.
+function brandLogo(name, cls = 'w-12 h-12 rounded-xl') {
+  const b = findBrand(name);
+  return `<span class="logo ${cls} ${colorFor(name)}"><span class="text-white font-bold text-[13px] leading-none">${esc(initials(name))}</span>${b && b.d ? `<img src="https://www.google.com/s2/favicons?domain=${b.d}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+}
+
+/* =====================================================================
    FILAR 3: NADZÓR AI – SILNIK MODERACJI
    Ten sam zestaw reguł działa na serwerze (supabase/functions/_shared/moderation.js),
    gdzie dodatkowo ocenia treść model językowy (LLM). Werdykt zawsze w formacie:
@@ -364,7 +443,7 @@ const DB = {
   c: null,
   init() {
     try { this.c = JSON.parse(localStorage.getItem(APP.storageKey) || 'null'); } catch (e) { this.c = null; }
-    if (!this.c || this.c.v !== 3) this.c = seedData();
+    if (!this.c || this.c.v !== 4) this.c = seedData();
     this.save();
   },
   save() { try { localStorage.setItem(APP.storageKey, JSON.stringify(this.c)); } catch (e) {} },
@@ -372,7 +451,7 @@ const DB = {
 };
 const C = () => DB.c;
 const me = () => C().session ? C().users[C().session] : null;
-const userOf = id => C().users[id] || { id, name: 'Usunięty użytkownik', status: 'active', exchanges: 0, ratingSum: 0, ratingCount: 0, createdAt: Date.now(), strikes: 0, noShows: 0 };
+const userOf = id => C().users[id] || { id, name: 'Usunięty użytkownik', status: 'active', exchanges: 0, recPos: 0, recNeg: 0, createdAt: Date.now(), strikes: 0, noShows: 0 };
 const getOffer = id => C().offers.find(o => o.id === id);
 const getTx = id => C().txs.find(t => t.id === id);
 function audit(action, target, reason = '', by = C().session) { C().audit.unshift({ id: uid('a'), action, target, reason, by, at: Date.now() }); C().audit = C().audit.slice(0, 300); }
@@ -381,15 +460,15 @@ function notice(userId, title, body, kind = 'info', extra = {}) { C().notices.un
 /* ---------- Dane przykładowe ---------- */
 function seedData() {
   const now = Date.now(), users = {};
-  const U = (id, name, o = {}) => users[id] = Object.assign({ id, name, email: id.slice(2) + '@example.pl', phone: '', pw: hashPw('demo123'), emailVerified: true, phoneVerified: true, idVerified: false, role: 'user', status: 'active', exchanges: 0, ratingSum: 0, ratingCount: 0, strikes: 0, noShows: 0, createdAt: now - 30 * DAY, city: '' }, o);
+  const U = (id, name, o = {}) => users[id] = Object.assign({ id, name, email: id.slice(2) + '@example.pl', phone: '', pw: hashPw('demo123'), emailVerified: true, phoneVerified: true, idVerified: false, role: 'user', status: 'active', exchanges: 0, recPos: 0, recNeg: 0, strikes: 0, noShows: 0, createdAt: now - 30 * DAY, city: '' }, o);
   U('u_admin', 'Admin Ulgowo', { email: 'admin@ulgowo.pl', pw: hashPw('admin123'), role: 'admin', createdAt: now - 400 * DAY });
-  U('u_demo', 'Demo', { email: 'demo@ulgowo.pl', exchanges: 1, ratingSum: 5, ratingCount: 1, createdAt: now - 5 * DAY, available: true });
-  U('u_ania', 'Ania K.', { available: true, exchanges: 27, ratingSum: 113, ratingCount: 23, idVerified: true, createdAt: now - 210 * DAY });
-  U('u_marek', 'Marek_WAW', { available: true, exchanges: 14, ratingSum: 52, ratingCount: 11, createdAt: now - 120 * DAY });
-  U('u_kasia', 'Kasia', { exchanges: 3, ratingSum: 15, ratingCount: 3, createdAt: now - 25 * DAY });
-  U('u_tomek', 'Tomek z Krakowa', { exchanges: 9, ratingSum: 38, ratingCount: 8, createdAt: now - 300 * DAY });
-  U('u_ola', 'Ola.P', { exchanges: 2, ratingSum: 9, ratingCount: 2, createdAt: now - 12 * DAY });
-  U('u_piotr', 'Piotr G.', { exchanges: 18, ratingSum: 75, ratingCount: 15, idVerified: true, createdAt: now - 400 * DAY });
+  U('u_demo', 'Demo', { email: 'demo@ulgowo.pl', exchanges: 1, recPos: 1, recNeg: 0, createdAt: now - 5 * DAY, available: true });
+  U('u_ania', 'Ania K.', { available: true, exchanges: 27, recPos: 22, recNeg: 1, idVerified: true, createdAt: now - 210 * DAY });
+  U('u_marek', 'Marek_WAW', { available: true, exchanges: 14, recPos: 10, recNeg: 1, createdAt: now - 120 * DAY });
+  U('u_kasia', 'Kasia', { exchanges: 3, recPos: 3, recNeg: 0, createdAt: now - 25 * DAY });
+  U('u_tomek', 'Tomek z Krakowa', { exchanges: 9, recPos: 7, recNeg: 1, createdAt: now - 300 * DAY });
+  U('u_ola', 'Ola.P', { exchanges: 2, recPos: 2, recNeg: 0, createdAt: now - 12 * DAY });
+  U('u_piotr', 'Piotr G.', { exchanges: 18, recPos: 15, recNeg: 0, idVerified: true, createdAt: now - 400 * DAY });
   U('u_zuza', 'Zuza', { createdAt: now - 3 * DAY });
   U('u_nowak', 'J.Nowak', { createdAt: now - 1 * DAY });
   U('u_scam', 'SzybkiKod24', { createdAt: now - 2 * DAY, status: 'suspended', statusReason: 'Automatyczne zawieszenie: 2 zgłoszenia od różnych osób.' });
@@ -425,7 +504,8 @@ function seedData() {
     O({ id: 'o_pend', brand: 'Allegro', category: 'shopping', online: true, settlement: 'paid', price: 20, ownerId: 'u_nowak', ago: 0.5, exp: 5, status: 'pending', title: 'Kod Allegro -50 zł', description: 'Płatność z góry, odbiór przez link bit.ly/allegro-odbior' }),
   ];
   const DEALS = { o_mc: '-30%', o_demo: '-40%', o_uber: '-50%', o_cc: '2 za 1', o_zal: '-20%', o_bf: 'Dostawa 0 zł', o_ikea: 'Ceny klubowe', o_zabka: '1+1', o_rev: 'Bonus', o_zoo: '-10%', o_en: '-25%', o_duo: '7 dni gratis', o_book: 'Zwrot', o_dec: '-15%', o_glovo: '-25 zł', n_bolt: 'Kod', n_ikea: 'Karta', n_kino: '2 bilety', n_not: 'Kod', o_scam1: '5 zł', o_pend: '-50 zł' };
-  offers.forEach(o => { o.deal = DEALS[o.id] || ''; });
+  const SAVES = { o_mc: 12, o_demo: 8, o_uber: 15, o_cc: 22, o_zal: 40, o_bf: 15, o_ikea: 60, o_zabka: 6, o_rev: 50, o_zoo: 12, o_en: 70, o_duo: 30, o_book: 60, o_dec: 25, o_glovo: 25 };
+  offers.forEach(o => { o.deal = DEALS[o.id] || ''; o.save = SAVES[o.id] || 0; });
   // Transakcje przykładowe (dla admina)
   const txs = [
     { id: 't_scam', offerId: 'o_scam1', giverId: 'u_scam', takerId: 'u_kasia', status: 'cancelled', createdAt: now - 20 * HOUR, lockedUntil: now - 19 * HOUR, revealed: false, ratings: {}, unread: {},
@@ -457,27 +537,46 @@ function seedData() {
     { id: 'a2', action: 'auto_hide_offer', target: 'o_scam1', reason: '2 zgłoszenia od różnych osób', by: 'system', at: now - 10 * HOUR },
     { id: 'a3', action: 'ai_block_message', target: 'm2', reason: 'BLIK_SCAM (ryzyko 95)', by: 'AI', at: now - 19.9 * HOUR },
   ];
-  return { v: 3, session: null, users, offers, txs, reports, flags, ratings: [], notices, audit: auditLog, appeals: [], watches: {}, settings: { blockedWords: DEFAULT_BLOCKED.slice() } };
+  // Historia zakończonych wymian (demo) – licznik oszczędności i pasek „na żywo”
+  const H = (by, to, brand, deal, save, minAgo) => ({ by, to, brand, deal, save, at: now - minAgo * MIN });
+  const history = [H('u_ania', 'u_kasia', 'Uber', '-50%', 15, 6), H('u_marek', 'u_piotr', "McDonald's", '-30%', 11, 14), H('u_piotr', 'u_ola', 'Revolut', 'Bonus', 50, 38), H('u_tomek', 'u_zuza', 'Cinema City', '2 za 1', 22, 65), H('u_kasia', 'u_marek', 'Zalando', '-20%', 38, 120), H('u_ania', 'u_tomek', 'IKEA', 'Ceny klubowe', 74, 180), H('u_marek', 'u_ania', 'Zooplus', '-10%', 9, 300), H('u_piotr', 'u_kasia', 'Bolt Food', 'Dostawa 0 zł', 12, 420), H('u_ola', 'u_piotr', 'Żabka', '1+1', 6, 610), H('u_tomek', 'u_marek', 'Orlen', '-30 gr/l', 14, 900), H('u_ania', 'u_ola', 'Booking.com', 'Zwrot', 60, 1500), H('u_marek', 'u_tomek', 'Decathlon', '-15%', 27, 2200)];
+  // Opinie (demo)
+  const R = (targetId, by, positive, comment, offer, hAgo) => ({ id: uid('rt'), txId: null, targetId, by, positive, comment, offer, at: now - hAgo * HOUR });
+  const ratings = [
+    R('u_ania', 'u_kasia', true, 'Kod przyszedł w 2 minuty, wszystko działało. Polecam!', 'Uber · Zniżka na pierwsze przejazdy', 2),
+    R('u_ania', 'u_tomek', true, 'Bardzo miła, spotkanie bez żadnego problemu.', 'IKEA · Zakupy z kartą IKEA Family', 30),
+    R('u_ania', 'u_ola', true, 'Szybko i uczciwie.', 'Booking.com · Bonus na pierwszy nocleg', 26),
+    R('u_ania', 'u_marek', false, 'Długo czekałem na odpowiedź, ale w końcu się udało.', 'Uber · Zniżka na pierwsze przejazdy', 300),
+    R('u_marek', 'u_piotr', true, 'Zamówienie przez aplikację w 5 minut, rabat się zgadzał.', "McDonald's · Kod z karty zniżkowej", 1),
+    R('u_marek', 'u_ania', true, 'Wszystko zgodnie z opisem.', 'Zooplus · Kod -10%', 6),
+    R('u_piotr', 'u_ola', true, 'Bonus wpadł po 2 dniach, dokładnie tak, jak pisał.', 'Revolut · Bonus za konto', 12),
+    R('u_piotr', 'u_kasia', true, 'Konkretny człowiek, polecam.', 'Bolt Food · Darmowa dostawa', 8),
+    R('u_tomek', 'u_zuza', true, 'Voucher zadziałał w kasie bez problemu.', 'Cinema City · 2 bilety w cenie 1', 3),
+    R('u_kasia', 'u_marek', true, 'Kod -20% działał, dzięki!', 'Zalando · Kod -20%', 2),
+  ];
+  return { v: 4, session: null, users, offers, txs, reports, flags, ratings, history, notices, audit: auditLog, appeals: [], watches: {}, settings: { blockedWords: DEFAULT_BLOCKED.slice() } };
 }
 
 /* =====================================================================
    FILAR 1: REPUTACJA (Trust Score) I WERYFIKACJA
    ===================================================================== */
 const isVerified = u => !!(u && u.emailVerified && u.phoneVerified);
-const ratingOf = u => u && u.ratingCount ? u.ratingSum / u.ratingCount : 0;
+const recTotal = u => u ? (u.recPos || 0) + (u.recNeg || 0) : 0;
+const recPct = u => recTotal(u) ? Math.round(100 * (u.recPos || 0) / recTotal(u)) : null;
+const ratingOf = u => recPct(u) || 0;
 function trustOf(u) {
   if (!u) return { level: 'guest', score: 0 };
-  const ageDays = (Date.now() - u.createdAt) / DAY, avg = ratingOf(u);
+  const ageDays = (Date.now() - u.createdAt) / DAY, p = recPct(u);
   let s = 0;
   if (u.emailVerified) s += 10;
   if (u.phoneVerified) s += 25;
   if (u.idVerified) s += 15;
   s += Math.min(25, u.exchanges * 2.5);
-  if (u.ratingCount >= 3) s += Math.max(0, Math.min(15, (avg - 3) * 7.5));
+  if (recTotal(u) >= 3) s += Math.max(0, Math.min(15, (p - 60) / 40 * 15));
   s += Math.min(10, ageDays / 3);
   s -= (u.strikes || 0) * 15 + (u.noShows || 0) * 4;
   const score = Math.max(0, Math.min(100, Math.round(s)));
-  let level = !isVerified(u) ? 'new' : (u.exchanges >= 5 && avg >= 4.5 && !(u.strikes > 0) && ageDays >= 14) ? 'trusted' : 'verified';
+  let level = !isVerified(u) ? 'new' : (u.exchanges >= 5 && (p ?? 0) >= 90 && !(u.strikes > 0) && ageDays >= 14) ? 'trusted' : 'verified';
   if (u.status === 'suspended') level = 'suspended';
   if (u.status === 'banned') level = 'banned';
   return { level, score };
@@ -489,13 +588,17 @@ function limitsOf(u) {
   return { offers: 0, resDay: 0, label: 'brak – zweryfikuj konto' };
 }
 function levelBadge(u, small = false) {
-  const t = trustOf(u), L = LEVELS[t.level];
-  return `<span class="inline-flex items-center gap-1 ${small ? 'text-[10px] px-1.5 py-0.5' : 'text-xs px-2 py-1'} font-bold rounded-full ${L.cls}">${ic(L.icon, small ? 'w-3 h-3' : 'w-3.5 h-3.5')}${L.label}</span>`;
+  const L = LEVELS[trustOf(u).level];
+  return `<span class="inline-flex items-center gap-1 ${small ? 'text-[11px] px-1.5 py-0.5' : 'text-xs px-2 py-0.5'} font-semibold rounded-md ${L.cls}">${ic(L.icon, 'w-3 h-3')}${L.label}</span>`;
 }
 function trustIcon(u) {
   const l = trustOf(u).level;
-  return l === 'trusted' ? ic('shield-check', 'w-3.5 h-3.5 text-brand-600 shrink-0') : l === 'verified' ? ic('badge-check', 'w-3.5 h-3.5 text-sky-600 shrink-0') : '';
+  return l === 'trusted' ? ic('shield-check', 'w-4 h-4 text-brand-600 shrink-0') : l === 'verified' ? ic('badge-check', 'w-4 h-4 text-brand-500 shrink-0') : '';
 }
+const recColor = p => p >= 90 ? 'text-green-700' : p >= 70 ? 'text-amber-600' : 'text-rose-600';
+const recShort = u => recPct(u) == null ? '<span class="text-slate-400">Nowy</span>' : `<b class="${recColor(recPct(u))} font-semibold">${recPct(u)}%</b> poleca`;
+const recLine = u => `${recShort(u)} · ${u.exchanges} ${plural(u.exchanges, 'transakcja', 'transakcje', 'transakcji')}`;
+const starTxt = u => recPct(u) == null ? '' : `<span class="${recColor(recPct(u))} font-semibold">${recPct(u)}%</span>`;
 
 /* ---------- Bramka: tylko zweryfikowane konta mogą robić transakcje ---------- */
 function requireVerified(cb, why = 'Zaloguj się, aby kontynuować.') {
@@ -520,140 +623,262 @@ function offerState(o) {
 }
 const isLive = o => ['active', 'locked', 'away'].includes(offerState(o));
 const dimmed = o => ['locked', 'away'].includes(offerState(o)) ? 1 : 0;
-const state = { tab: 'offer', category: null, q: '', city: '', settlement: '', ending: false, sort: 'new' };
+const state = { tab: 'offer', category: null, q: '', brand: '', city: '', settlement: '', ending: false, sort: 'new' };
 function filtered(st = state) {
-  const q = norm(st.q), FAR = 9e15;
+  const q = norm(st.q), FAR = 9e15, qb = q ? findBrand(st.q) : null;
   let list = C().offers.filter(o => o.type === st.tab && isLive(o));
   if (st.category) list = list.filter(o => o.category === st.category);
-  if (q) list = list.filter(o => norm([o.brand, o.title, o.description, o.city].join(' ')).includes(q));
+  if (st.brand) list = list.filter(o => sameBrand(o.brand, st.brand));
+  else if (q) list = list.filter(o => (qb && sameBrand(o.brand, qb.n)) || norm([o.brand, o.title, o.description, o.city, dealOf(o)].join(' ')).includes(q));
   if (st.city === 'online') list = list.filter(o => o.online);
   else if (st.city) list = list.filter(o => o.online || norm(o.city) === norm(st.city));
   if (st.settlement) list = list.filter(o => o.settlement === st.settlement);
   if (st.ending) list = list.filter(o => o.expiresAt - Date.now() < 3 * DAY);
   list.sort((a, b) => dimmed(a) - dimmed(b) ||
-    (st.sort === 'ending' ? (a.expiresAt || FAR) - (b.expiresAt || FAR) : st.sort === 'trust' ? trustOf(userOf(b.ownerId)).score - trustOf(userOf(a.ownerId)).score : b.createdAt - a.createdAt));
+    (st.sort === 'ending' ? (a.expiresAt || FAR) - (b.expiresAt || FAR) : st.sort === 'trust' ? ((recPct(userOf(b.ownerId)) ?? 0) - (recPct(userOf(a.ownerId)) ?? 0)) || trustOf(userOf(b.ownerId)).score - trustOf(userOf(a.ownerId)).score : b.createdAt - a.createdAt));
   return list;
 }
 const activeFilterCount = () => ['city', 'settlement'].filter(k => state[k]).length + (state.ending ? 1 : 0) + (state.sort !== 'new' ? 1 : 0);
 
 /* ---------- Komponenty ---------- */
 const ic = (n, c = 'w-4 h-4') => `<i data-lucide="${n}" class="${c}"></i>`;
-const brandBadge = (b, s = 'w-12 h-12 text-base') => `<div class="${s} ${colorFor(b)} shrink-0 rounded-2xl grid place-items-center text-white font-extrabold">${esc(initials(b))}</div>`;
-const avatar = (u, s = 'w-10 h-10 text-sm') => `<span class="${s} rounded-full ${colorFor(u.name)} text-white font-bold grid place-items-center shrink-0">${esc(initials(u.name))}</span>`;
-const pill = (label, cls) => `<span class="shrink-0 inline-flex items-center text-[11px] font-bold px-2 py-1 rounded-full ${cls}">${label}</span>`;
-const oBadge = st => { const S = OSTATUS[st]; return `<span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full ${S.cls}"><span class="w-1.5 h-1.5 rounded-full ${S.dot}"></span>${S.label}</span>`; };
-const starTxt = u => u.ratingCount ? `<span class="inline-flex items-center gap-0.5 text-amber-600 font-bold">${ic('star', 'w-3.5 h-3.5 fill-amber-400 text-amber-400')}${ratingOf(u).toFixed(1)}</span>` : '';
-const iconBtn = (i, on, label, cls = '') => `<button type="button" onclick="${on}" aria-label="${label}" title="${label}" class="w-10 h-10 shrink-0 rounded-xl grid place-items-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 ${cls}">${ic(i, 'w-5 h-5')}</button>`;
+const brandBadge = (b, s = 'w-12 h-12') => brandLogo(b, s.replace(/\btext-\S+/g, '') + ' rounded-xl');
+const avatar = (u, s = 'w-10 h-10 text-sm') => `<span class="${s} rounded-full ${colorFor(u.name)} text-white font-semibold grid place-items-center shrink-0">${esc(initials(u.name))}</span>`;
+const pill = (label, cls) => `<span class="shrink-0 inline-flex items-center text-[11px] font-semibold px-2 py-0.5 rounded-md ${cls}">${label}</span>`;
+const oBadge = st => { const S = OSTATUS[st]; return `<span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md ${S.cls}"><span class="w-1.5 h-1.5 rounded-full ${S.dot}"></span>${S.label}</span>`; };
+const iconBtn = (i, on, label, cls = '') => `<button type="button" onclick="${on}" aria-label="${label}" title="${label}" class="w-10 h-10 shrink-0 rounded-xl grid place-items-center text-slate-500 hover:bg-cream hover:text-ink ${cls}">${ic(i, 'w-5 h-5')}</button>`;
 function btn(label, on, icon, style = 'primary', extra = '') {
-  const st = { primary: 'bg-brand-700 hover:bg-brand-800 text-white', dark: 'bg-slate-900 hover:bg-slate-800 text-white', ghost: 'bg-slate-100 hover:bg-slate-200 text-slate-800', danger: 'bg-rose-50 hover:bg-rose-100 text-rose-700', warn: 'bg-amber-50 hover:bg-amber-100 text-amber-800', disabled: 'bg-slate-100 text-slate-400 cursor-not-allowed' }[style];
-  return `<button type="button" ${style === 'disabled' ? 'disabled' : ''} onclick="${on}" class="w-full min-h-12 px-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition active:scale-[.98] ${st} ${extra}">${icon ? ic(icon, 'w-5 h-5') : ''}${label}</button>`;
+  const st = { primary: 'bg-brand-600 hover:bg-brand-700 text-white', dark: 'bg-ink hover:bg-slate-800 text-white', ghost: 'bg-white border border-line hover:bg-cream text-ink', danger: 'bg-white border border-rose-200 text-rose-700 hover:bg-rose-50', warn: 'bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100', disabled: 'bg-cream text-slate-400 cursor-not-allowed' }[style];
+  return `<button type="button" ${style === 'disabled' ? 'disabled' : ''} onclick="${on}" class="w-full h-12 px-4 rounded-xl font-semibold text-[15px] flex items-center justify-center gap-2 transition active:scale-[.99] ${st} ${extra}">${icon ? ic(icon, 'w-[18px] h-[18px]') : ''}${label}</button>`;
 }
-const mHead = (t, sub = '', back = false) => `<div class="relative flex items-center gap-2 px-4 pt-4 pb-3 border-b border-slate-100"><div class="sm:hidden absolute left-1/2 -translate-x-1/2 top-1.5 w-10 h-1.5 rounded-full bg-slate-200"></div>${back ? iconBtn('arrow-left', 'closeModal()', 'Wróć') : ''}<div class="min-w-0 flex-1 ${back ? '' : 'pl-1'}"><h3 class="text-lg font-extrabold text-slate-900 leading-tight">${t}</h3>${sub ? `<p class="text-sm text-slate-500">${sub}</p>` : ''}</div>${back ? '' : iconBtn('x', 'closeModal()', 'Zamknij')}</div>`;
+const mHead = (t, sub = '', back = false) => `<div class="relative flex items-center gap-2 px-3 min-h-[56px] py-2 border-b border-line shrink-0"><div class="sm:hidden absolute left-1/2 -translate-x-1/2 top-1.5 w-9 h-1 rounded-full bg-slate-300"></div>${back ? iconBtn('arrow-left', 'closeModal()', 'Wróć') : ''}<div class="min-w-0 flex-1 ${back ? '' : 'pl-2'}"><h3 class="text-[17px] font-semibold text-ink leading-tight">${t}</h3>${sub ? `<p class="text-xs text-slate-500 mt-0.5">${sub}</p>` : ''}</div>${back ? '' : iconBtn('x', 'closeModal()', 'Zamknij')}</div>`;
 const mBody = (h, c = '') => `<div class="flex-1 min-h-0 overflow-y-auto px-5 py-4 ${c}">${h}</div>`;
-const mFoot = h => `<div class="px-5 pt-3 border-t border-slate-100" style="padding-bottom:max(.75rem, env(safe-area-inset-bottom))">${h}</div>`;
-const fLabel = (t, hint = '') => `<label class="block text-sm font-bold text-slate-800 mb-1.5">${t}${hint ? ` <span class="font-medium text-slate-400">${hint}</span>` : ''}</label>`;
-const inputCls = 'w-full h-12 rounded-2xl border border-slate-200 bg-white px-4 text-base outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent';
-const info = (icon, text, cls = 'bg-slate-50 text-slate-700') => `<div class="rounded-2xl ${cls} p-3 text-sm flex gap-2.5 leading-relaxed">${ic(icon, 'w-5 h-5 shrink-0 mt-px')}<div class="min-w-0">${text}</div></div>`;
+const mFoot = h => `<div class="px-4 pt-3 border-t border-line bg-white shrink-0" style="padding-bottom:max(.75rem, env(safe-area-inset-bottom))">${h}</div>`;
+const fLabel = (t, hint = '') => `<label class="block text-sm font-semibold text-ink mb-1.5">${t}${hint ? ` <span class="font-normal text-slate-400">${hint}</span>` : ''}</label>`;
+const inputCls = 'w-full h-12 rounded-xl border border-line bg-white px-4 text-base outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 transition';
+const info = (icon, text, cls = 'bg-cream text-slate-700') => `<div class="rounded-xl ${cls} p-3 text-sm flex gap-2.5 leading-relaxed">${ic(icon, 'w-[18px] h-[18px] shrink-0 mt-px')}<div class="min-w-0">${text}</div></div>`;
+const fmtZl = n => Math.round(n).toLocaleString('pl-PL') + ' zł';
+function dealOf(o) {
+  if (o.deal) return o.deal;
+  const m = String(o.title || '').match(/-\s?\d+\s?(%|zł)|\d\s?(za|\+)\s?\d|gratis/i);
+  return m ? m[0].replace(/\s+/g, ' ') : o.type === 'need' ? 'Szukam' : 'Zniżka';
+}
 
 /* =====================================================================
    STRONA GŁÓWNA
    ===================================================================== */
 function renderAll() {
   if (!$('#adminView').classList.contains('hidden')) { renderAdmin(); renderHeader(); return; }
-  $('#hello').classList.toggle('hidden', !!state.q.trim() || !!state.category);
-  renderHeader(); renderCats(); renderTabs(); renderActiveFilters(); renderList(); icons();
+  const searching = !!(state.q.trim() || state.brand), browsing = searching || !!state.category;
+  ['hero', 'nowSection', 'rankSection', 'howSection'].forEach(id => $('#' + id).classList.toggle('hidden', browsing));
+  $('#catSection').classList.toggle('hidden', searching);
+  renderHeader();
+  if (!browsing) { renderHero(); renderNow(); renderRank(); }
+  renderCats(); renderTabs(); renderActiveFilters(); renderList(); icons();
 }
 function renderHeader() {
-  const u = me();
-  const standing = u && C().offers.some(o => o.ownerId === u.id && o.standing && isLive(o));
+  const u = me(), standing = u && C().offers.some(o => o.ownerId === u.id && o.standing && isLive(o));
   $('#accountBtn').innerHTML = u
-    ? `${standing ? `<button onclick="toggleDuty()" class="h-9 px-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 ${u.available ? 'bg-green-50 text-green-700 ring-1 ring-green-200' : 'bg-slate-100 text-slate-500'}" aria-label="Dyżur"><span class="w-2 h-2 rounded-full ${u.available ? 'bg-green-500 animate-pulse' : 'bg-slate-400'}"></span>${u.available ? 'Dyżur' : 'Offline'}</button>` : ''}
-       <button onclick="openAccount()" class="flex items-center gap-2 h-10 pl-1 pr-2 rounded-xl hover:bg-slate-100" aria-label="Konto">${avatar(u, 'w-8 h-8 text-xs')}<span class="hidden sm:inline text-sm font-bold text-slate-800 max-w-[120px] truncate">${esc(u.name)}</span>${trustIcon(u)}</button>`
-    : `<button onclick="openAuth('login')" class="h-10 px-4 rounded-xl bg-ink text-white text-sm font-bold">Zaloguj się</button>`;
+    ? `${standing ? `<button onclick="toggleDuty()" title="Powiadomienia o prośbach 24/7" class="h-8 px-2.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 border ${u.available ? 'border-green-200 bg-green-50 text-green-700' : 'border-line bg-white text-slate-500'}"><span class="w-2 h-2 rounded-full ${u.available ? 'bg-green-500' : 'bg-slate-300'}"></span>${u.available ? 'Dostępny' : 'Niedostępny'}</button>` : ''}
+       <button onclick="openAccount()" class="flex items-center gap-2 h-10 pl-1 pr-1 md:pr-2.5 rounded-xl hover:bg-cream" aria-label="Twoje konto">${avatar(u, 'w-8 h-8 text-xs')}<span class="hidden md:inline text-sm font-semibold max-w-[120px] truncate">${esc(u.name)}</span></button>`
+    : `<button onclick="openAuth('login')" class="h-10 px-3.5 rounded-xl text-sm font-semibold text-ink hover:bg-cream">Zaloguj się</button>`;
   const unread = u ? C().notices.filter(n => n.userId === u.id && !n.read).length : 0;
   const bell = $('#bellBtn'); bell.classList.toggle('hidden', !u); bell.classList.toggle('grid', !!u);
   const bb = $('#bellBadge'); bb.textContent = unread; bb.classList.toggle('hidden', !unread); bb.classList.toggle('grid', !!unread);
   const txn = u ? myTxs().filter(t => (t.unread[u.id] || 0) > 0 || needsMyAction(t)).length : 0;
   document.querySelectorAll('[data-txbadge]').forEach(b => { b.textContent = txn; b.classList.toggle('hidden', !txn); b.classList.toggle('grid', !!txn); });
 }
-function renderCats() {
-  const chip = (id, label, icon) => {
-    const a = state.category === id;
-    return `<button onclick="selectCategory(${id ? `'${id}'` : 'null'})" class="shrink-0 h-10 px-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-1.5 border transition ${a ? 'bg-ink text-white border-ink' : 'bg-white text-slate-700 border-slate-200'}">${icon ? ic(icon) : ''}${label}</button>`;
-  };
-  $('#cats').innerHTML = chip(null, 'Wszystko', 'layout-grid') + CATEGORIES.map(c => chip(c.id, c.name, c.icon)).join('');
+
+/* ---------- Baner: licznik oszczędności + wymiany „na żywo” ---------- */
+const POPULAR = ["McDonald's", 'Uber', 'Żabka', 'Rossmann', 'IKEA', 'Zalando'];
+let tickI = 0;
+function communitySaved() { return (C().history || []).reduce((s, h) => s + (h.save || 0), 0) + C().txs.filter(t => t.status === 'confirmed').reduce((s, t) => s + ((getOffer(t.offerId) || {}).save || 0), 0); }
+function tickerItems() {
+  const conf = C().txs.filter(t => t.status === 'confirmed').map(t => { const o = getOffer(t.offerId) || {}; return { by: t.giverId, to: t.takerId, brand: o.brand || '', deal: dealOf(o), save: o.save, at: t.confirmedAt || t.createdAt }; });
+  return [...conf, ...(C().history || [])].sort((a, b) => b.at - a.at).slice(0, 12);
 }
+const tickerText = h => `<b class="text-ink font-semibold">${esc(userOf(h.to).name)}</b> skorzystał(a) z <b class="text-ink font-semibold">${esc(h.deal)}</b> · ${esc(h.brand)} <span class="text-slate-400">· ${timeAgo(h.at)}</span>`;
+function rotateTicker() { const el = $('#tickerText'); if (!el) return; const it = tickerItems(); if (!it.length) return; tickI = (tickI + 1) % it.length; el.innerHTML = tickerText(it[tickI]); el.classList.remove('tick-in'); void el.offsetWidth; el.classList.add('tick-in'); }
+function renderHero() {
+  const live = C().offers.filter(o => o.type === 'offer' && isLive(o));
+  const people = Object.values(C().users).filter(u => isVerified(u) && u.status === 'active' && u.role !== 'admin').length;
+  const cities = new Set(live.filter(o => !o.online).map(o => norm(o.city))).size;
+  const it = tickerItems();
+  $('#hero').innerHTML = `
+  <div class="relative overflow-hidden rounded-2xl bg-brand-700 text-white">
+    <div aria-hidden="true" class="absolute -right-24 -top-28 w-96 h-96 rounded-full bg-brand-600/70"></div>
+    <div aria-hidden="true" class="absolute right-48 -bottom-40 w-80 h-80 rounded-full bg-brand-800/60"></div>
+    <div class="relative p-5 sm:p-8 md:p-10 md:grid md:grid-cols-[1.25fr_1fr] md:gap-10 md:items-center">
+      <div>
+        <h1 class="font-display text-[30px] sm:text-[44px] leading-[1.04] font-extrabold tracking-tight">Zniżki, które ktoś już ma.</h1>
+        <p class="mt-3 text-[15px] sm:text-[17px] leading-relaxed text-white/80 max-w-lg">Kody, karty i kupony od ludzi z Twojej okolicy – za darmo albo za grosze. Rezerwujesz jednym kliknięciem, kod dostajesz w kilka minut.</p>
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <button onclick="startSearching()" class="h-12 px-5 rounded-xl bg-white text-brand-800 font-semibold inline-flex items-center gap-2 hover:bg-brand-50">${ic('search', 'w-[18px] h-[18px]')}Znajdź zniżkę</button>
+          <button onclick="openAdd('offer')" class="h-12 px-5 rounded-xl ring-1 ring-inset ring-white/40 font-semibold inline-flex items-center gap-2 hover:bg-white/10">${ic('plus', 'w-[18px] h-[18px]')}Oddaj swoją</button>
+        </div>
+        <div class="mt-7">
+          <div class="text-[11px] font-semibold uppercase tracking-[.08em] text-white/60">Popularne marki</div>
+          <div class="mt-2.5 flex flex-wrap gap-2">${POPULAR.map(b => `<button data-brand="${esc(b)}" onclick="pickBrand(this.dataset.brand)" class="h-9 pl-1.5 pr-3 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center gap-2 text-sm font-medium">${brandLogo(b, 'w-6 h-6 rounded-full')}${esc(b)}</button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="mt-8 md:mt-0">
+        <div class="rounded-2xl bg-white text-ink p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,.5)]">
+          <div class="text-sm text-slate-500">Użytkownicy Ulgowo zaoszczędzili już</div>
+          <div class="mt-1 font-display text-[40px] leading-none font-extrabold tracking-tight">${fmtZl(communitySaved())}</div>
+          <div class="mt-5 grid grid-cols-3 text-center divide-x divide-line">
+            <div><div class="text-lg font-bold">${live.length}</div><div class="text-[11px] text-slate-500">aktywnych ofert</div></div>
+            <div><div class="text-lg font-bold">${people}</div><div class="text-[11px] text-slate-500">zweryfikowanych</div></div>
+            <div><div class="text-lg font-bold">${cities}</div><div class="text-[11px] text-slate-500">miast + online</div></div>
+          </div>
+          ${it.length ? `<div class="mt-5 pt-4 border-t border-line flex items-center gap-2.5 text-[13px] text-slate-600"><span class="relative flex w-2 h-2 shrink-0"><span class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-green-500"></span></span><span id="tickerText" class="truncate">${tickerText(it[tickI % it.length])}</span></div>` : ''}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Kategorie ---------- */
+function renderCats() {
+  const tile = (id, name, icon) => { const a = state.category === id; return `<button onclick="selectCategory(${id ? `'${id}'` : 'null'})" class="shrink-0 w-[86px] flex flex-col items-center gap-2 py-3 rounded-xl border transition ${a ? 'bg-brand-50 border-brand-300 text-brand-800' : 'bg-white border-line text-slate-700 hover:border-slate-300'}"><span class="w-10 h-10 rounded-full grid place-items-center ${a ? 'bg-white text-brand-700' : 'bg-cream text-slate-600'}">${ic(icon, 'w-5 h-5')}</span><span class="text-[11.5px] font-medium leading-tight text-center px-1">${name}</span></button>`; };
+  $('#cats').innerHTML = tile(null, 'Wszystko', 'layout-grid') + CATEGORIES.map(c => tile(c.id, c.name, c.icon)).join('');
+}
+
+/* ---------- Dostępni teraz (stałe zniżki z włączonym dyżurem) ---------- */
+function renderNow() {
+  const list = C().offers.filter(o => o.type === 'offer' && o.standing && offerState(o) === 'active').slice(0, 10), el = $('#nowSection');
+  if (!list.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<h2 class="font-display text-[19px] font-extrabold tracking-tight flex items-center gap-2">Dostępni teraz <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-green-500"></span></span></h2>
+  <p class="text-xs text-slate-500 mt-0.5">Stałe zniżki – właściciel wyśle kod w kilka minut</p>
+  <div class="scroll-x flex gap-3 mt-3 -mx-4 px-4 pb-1">${list.map(o => { const u = userOf(o.ownerId); return `<button onclick="openDetail('${o.id}')" class="shrink-0 w-[256px] text-left bg-white border border-line rounded-2xl p-4 hover:border-slate-300 transition">
+    <div class="flex items-center gap-3">${brandLogo(o.brand, 'w-11 h-11 rounded-xl')}<div class="min-w-0 flex-1"><div class="font-semibold text-sm truncate">${esc(o.brand)}</div><div class="text-xs text-slate-500 truncate">${o.online ? 'Online' : esc(o.city)}</div></div><span class="font-display font-extrabold text-brand-700 text-[15px] shrink-0">${esc(dealOf(o))}</span></div>
+    <div class="mt-3 text-[13px] text-slate-700 line-clamp-2 min-h-[36px]">${esc(o.title)}</div>
+    <div class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">${avatar(u, 'w-5 h-5 text-[9px]')}<span class="truncate font-medium text-slate-700">${esc(u.name)}</span>${trustIcon(u)}<span class="ml-auto shrink-0">${recShort(u)}</span></div></button>`; }).join('')}</div>`;
+}
+
+/* ---------- Ranking polecanych ---------- */
+function renderRank() {
+  const top = Object.values(C().users).filter(u => u.status === 'active' && u.role !== 'admin' && u.exchanges >= 3 && recTotal(u) >= 2).sort((a, b) => recPct(b) - recPct(a) || b.exchanges - a.exchanges).slice(0, 5);
+  if (!top.length) { $('#rankSection').innerHTML = ''; return; }
+  $('#rankSection').innerHTML = `<h2 class="font-display text-[19px] font-extrabold tracking-tight">Najbardziej polecani</h2><p class="text-xs text-slate-500 mt-0.5">Ranking według opinii po zakończonych wymianach</p>
+  <div class="mt-3 bg-white border border-line rounded-2xl divide-y divide-line overflow-hidden">${top.map((u, i) => `<button onclick="openUser('${u.id}')" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-cream">
+    <span class="w-5 text-center font-display font-extrabold ${i < 3 ? 'text-brand-700' : 'text-slate-400'}">${i + 1}</span>${avatar(u, 'w-10 h-10')}
+    <div class="min-w-0 flex-1"><div class="font-semibold text-sm flex items-center gap-1"><span class="truncate">${esc(u.name)}</span>${trustIcon(u)}</div><div class="text-xs text-slate-500">${u.exchanges} ${plural(u.exchanges, 'transakcja', 'transakcje', 'transakcji')} · ${recTotal(u)} ${plural(recTotal(u), 'opinia', 'opinie', 'opinii')}</div></div>
+    <div class="w-28 hidden sm:block"><div class="h-1.5 rounded-full bg-cream overflow-hidden"><div class="h-full bg-green-500 rounded-full" style="width:${recPct(u)}%"></div></div></div>
+    <div class="text-right shrink-0"><div class="font-display font-extrabold ${recColor(recPct(u))}">${recPct(u)}%</div><div class="text-[10px] text-slate-400 -mt-0.5">poleca</div></div></button>`).join('')}</div>`;
+}
+
+/* ---------- Lista ogłoszeń ---------- */
 function renderTabs() {
-  const tb = (t, l) => `<button onclick="setTab('${t}')" class="h-9 px-3.5 rounded-xl text-sm font-bold transition ${state.tab === t ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}">${l}</button>`;
+  const tb = (t, l) => `<button onclick="setTab('${t}')" class="h-8 px-3.5 rounded-lg text-[13px] font-semibold transition ${state.tab === t ? 'bg-ink text-white' : 'text-slate-600 hover:text-ink'}">${l}</button>`;
   $('#tabs').innerHTML = tb('offer', 'Oferty') + tb('need', 'Prośby');
+  $('#listTitle').textContent = state.brand ? (state.tab === 'need' ? 'Prośby: ' : 'Zniżki: ') + state.brand : state.category ? CAT[state.category].name : state.q.trim() ? `Wyniki dla „${state.q.trim()}”` : state.tab === 'need' ? 'Prośby o zniżki' : 'Najnowsze zniżki';
 }
 function renderActiveFilters() {
-  const f = [], x = (l, c) => `<button onclick="${c}" class="inline-flex items-center gap-1 h-8 pl-3 pr-2 rounded-full bg-brand-50 text-brand-800 text-xs font-bold ring-1 ring-brand-200">${esc(l)}${ic('x', 'w-3.5 h-3.5')}</button>`;
-  if (state.q.trim()) f.push(x('„' + state.q.trim() + '”', 'clearSearch()'));
+  const f = [], x = (l, c, pre = '') => `<button onclick="${c}" class="inline-flex items-center gap-1.5 h-8 pl-2 pr-2 rounded-lg bg-white border border-line text-xs font-semibold text-slate-700 hover:border-slate-300">${pre}${esc(l)}${ic('x', 'w-3.5 h-3.5 text-slate-400')}</button>`;
+  if (state.brand) {
+    const w = isWatching(state.brand);
+    f.push(x(state.brand, 'clearSearch()', brandLogo(state.brand, 'w-5 h-5 rounded')));
+    f.push(`<button data-brand="${esc(state.brand)}" onclick="toggleWatch(this.dataset.brand)" class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold border ${w ? 'bg-brand-50 text-brand-700 border-brand-200' : 'bg-white border-line text-slate-700'}">${ic(w ? 'bell-ring' : 'bell-plus', 'w-3.5 h-3.5')}${w ? 'Obserwujesz' : 'Powiadamiaj o nowych'}</button>`);
+  } else if (state.q.trim()) f.push(x('„' + state.q.trim() + '”', 'clearSearch()'));
+  if (state.category) f.push(x(CAT[state.category].name, 'selectCategory(null)'));
   if (state.city) f.push(x(state.city === 'online' ? 'Tylko online' : state.city, "state.city='';renderAll()"));
   if (state.settlement) f.push(x(SETTLEMENTS[state.settlement].label, "state.settlement='';renderAll()"));
   if (state.ending) f.push(x('Kończą się wkrótce', "state.ending=false;renderAll()"));
-  if (state.sort !== 'new') f.push(x(state.sort === 'ending' ? 'Sort.: kończą się' : 'Sort.: najbardziej zaufani', "state.sort='new';renderAll()"));
+  if (state.sort !== 'new') f.push(x(state.sort === 'ending' ? 'Kończą się najpierw' : 'Najbardziej polecani', "state.sort='new';renderAll()"));
   $('#activeFilters').innerHTML = f.join('');
   const n = activeFilterCount(), fc = $('#filterCount'); fc.textContent = n; fc.classList.toggle('hidden', !n); fc.classList.toggle('grid', !!n);
 }
-const STUBS = ['bg-zest text-ink', 'bg-brand-600 text-white', 'bg-ink text-zest'];
-function dealOf(o) {
-  if (o.deal) return o.deal;
-  const m = String(o.title || '').match(/-\s?\d+\s?(%|zł)|\d\s?(za|\+)\s?\d|gratis/i);
-  return m ? m[0].replace(/\s+/g, ' ') : o.type === 'need' ? 'Szukam' : 'Zniżka';
-}
-const dealSize = d => d.length <= 4 ? 'text-[22px]' : d.length <= 7 ? 'text-base' : 'text-xs leading-tight';
 function cardHTML(o) {
   const u = userOf(o.ownerId), st = offerState(o), se = SETTLEMENTS[o.settlement] || SETTLEMENTS.free, need = o.type === 'need';
-  const urgent = st === 'active' && o.expiresAt - Date.now() < DAY, d = dealOf(o);
-  let h = 0; for (const ch of o.brand) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const stub = need ? 'bg-white text-ink ring-1 ring-inset ring-ink/10' : STUBS[h % STUBS.length];
-  const meta = [o.online ? 'Online' : esc(o.city), se.label + (o.settlement === 'paid' && o.price ? ' ' + fmtPrice(o.price) : '')].join(' · ');
-  const right = dimmed(o) ? oBadge(st) : `<span class="text-[11px] font-semibold shrink-0 ${urgent ? 'text-rose-600' : 'text-slate-400'}">${ic('clock', 'w-3 h-3 inline -mt-0.5')} <span data-left="${o.expiresAt}">${timeLeft(o.expiresAt)}</span></span>`;
-  return `<article onclick="openDetail('${o.id}')" class="ticket cursor-pointer transition hover:-translate-y-0.5 active:scale-[.99] ${dimmed(o) ? 'opacity-75' : ''}">
-    <div class="stub ${stub}">
-      ${need ? '<span class="text-[9px] font-extrabold uppercase tracking-wider opacity-60 mb-0.5">szukam</span>' : ''}
-      <span class="font-display font-bold text-center break-words ${dealSize(d)}">${esc(d)}</span>
-      ${o.standing ? '<span class="mt-1 text-[9px] font-extrabold uppercase tracking-wider opacity-70">stała</span>' : ''}
+  const left = o.expiresAt - Date.now(), urgent = st === 'active' && left < DAY;
+  const status = st === 'locked' ? '<span class="text-amber-700 font-medium">Zarezerwowana</span>' : st === 'away' ? '<span class="text-slate-400">Właściciel niedostępny</span>' : `<span class="${urgent ? 'text-rose-600 font-medium' : ''}">${urgent ? 'kończy się za ' : 'jeszcze '}<span data-left="${o.expiresAt}">${timeLeft(o.expiresAt)}</span></span>`;
+  return `<article onclick="openDetail('${o.id}')" class="group bg-white rounded-2xl border border-line p-4 cursor-pointer transition hover:border-slate-300 hover:shadow-[0_8px_24px_-16px_rgba(16,24,40,.3)] ${dimmed(o) ? 'opacity-60' : ''}">
+    <div class="flex items-start gap-3">
+      ${brandLogo(o.brand, 'w-12 h-12 rounded-xl')}
+      <div class="min-w-0 flex-1">
+        <div class="text-xs text-slate-500 truncate"><span class="font-semibold text-slate-700">${esc(o.brand)}</span> · ${o.online ? 'Online' : esc(o.city)}</div>
+        <h3 class="mt-0.5 font-semibold text-[15px] leading-snug line-clamp-2 group-hover:text-brand-700">${esc(o.title)}</h3>
+      </div>
+      ${need ? pill('Szukam', 'bg-cream text-slate-600') : `<span class="shrink-0 font-display font-extrabold text-[15px] text-brand-700 bg-brand-50 rounded-lg px-2 py-1">${esc(dealOf(o))}</span>`}
     </div>
-    <div class="perf"></div>
-    <div class="flex-1 min-w-0 py-3 pr-3.5 pl-3">
-      <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-500 truncate">${esc(o.brand)}</span>${right}</div>
-      <h3 class="mt-0.5 font-bold text-ink leading-snug line-clamp-2">${esc(o.title)}</h3>
-      <div class="mt-0.5 text-xs text-slate-500 truncate">${meta}</div>
-      <div class="mt-2 flex items-center gap-1.5 text-xs text-slate-600 min-w-0">${avatar(u, 'w-5 h-5 text-[9px]')}<span class="font-semibold truncate">${esc(u.name)}</span>${trustIcon(u)}${starTxt(u)}${o.standing && st === 'active' ? '<span class="ml-auto shrink-0 inline-flex items-center gap-1 text-[10px] font-bold text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>na dyżurze</span>' : ''}</div>
+    <div class="mt-3 flex items-center gap-2 text-xs text-slate-500">
+      <span>${se.label}${o.settlement === 'paid' && o.price ? ' · ' + fmtPrice(o.price) : ''}</span>${o.save && !need ? `<span class="text-green-700 font-medium">~${o.save} zł taniej</span>` : ''}
+      <span class="ml-auto shrink-0">${status}</span>
+    </div>
+    <div class="mt-3 pt-3 border-t border-line flex items-center gap-1.5 text-xs text-slate-500 min-w-0">
+      ${avatar(u, 'w-6 h-6 text-[10px]')}<span class="font-medium text-slate-700 truncate">${esc(u.name)}</span>${trustIcon(u)}
+      <span class="shrink-0">· ${recShort(u)}</span>
+      ${o.standing && st === 'active' ? '<span class="ml-auto shrink-0 inline-flex items-center gap-1 font-medium text-green-700"><span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Dostępny teraz</span>' : ''}
     </div>
   </article>`;
 }
 function renderList() {
   const list = filtered(), el = $('#list');
-  $('#resultInfo').textContent = list.length ? `${list.length} ${plural(list.length, 'wynik', 'wyniki', 'wyników')}` : '';
+  $('#resultInfo').textContent = list.length ? `${list.length} ${plural(list.length, 'ogłoszenie', 'ogłoszenia', 'ogłoszeń')}` : '';
   if (!list.length) {
-    const need = state.tab === 'need';
-    el.innerHTML = `<div class="sm:col-span-2 text-center bg-white rounded-3xl border border-dashed border-slate-300 py-10 px-6">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 grid place-items-center text-slate-400">${ic('search-x', 'w-7 h-7')}</div>
-      <h3 class="mt-3 font-extrabold text-slate-900">${need ? 'Brak próśb' : 'Nie ma jeszcze takiej zniżki'}</h3>
-      <p class="mt-1 text-sm text-slate-500">${need ? 'Masz zniżkę? Dodaj ofertę.' : 'Dodaj prośbę – osoby z taką zniżką odezwą się do Ciebie.'}</p>
-      <div class="mt-4 flex flex-wrap justify-center gap-2">
-        ${activeFilterCount() || state.q || state.category ? `<button onclick="clearFilters()" class="h-11 px-4 rounded-xl bg-slate-100 font-bold text-sm">Wyczyść filtry</button>` : ''}
-        <button onclick="openAdd('${need ? 'offer' : 'need'}', {brand: state.q.trim(), category: state.category || ''})" class="h-11 px-4 rounded-xl bg-brand-700 text-white font-bold text-sm">${need ? 'Dodaj ofertę' : 'Dodaj prośbę'}</button>
-        ${!need && state.q.trim() ? `<button onclick="toggleWatch(state.q.trim())" class="h-11 px-4 rounded-xl bg-ink text-white font-bold text-sm inline-flex items-center gap-1.5">${ic('bell-plus')}Powiadom mnie</button>` : ''}
+    const need = state.tab === 'need', b = state.brand || (state.q.trim() && findBrand(state.q) ? findBrand(state.q).n : '');
+    el.innerHTML = `<div class="md:col-span-2 lg:col-span-3 bg-white border border-line rounded-2xl px-6 py-10 text-center">
+      ${b ? brandLogo(b, 'w-14 h-14 rounded-2xl') : `<div class="w-14 h-14 mx-auto rounded-2xl bg-cream grid place-items-center text-slate-400">${ic('search', 'w-6 h-6')}</div>`}
+      <h3 class="mt-4 font-semibold text-[17px]">${b ? `Nikt jeszcze nie ${need ? 'szuka' : 'oddaje'} zniżki ${esc(b)}` : 'Brak wyników'}</h3>
+      <p class="mt-1 text-sm text-slate-500 max-w-sm mx-auto">${need ? 'Masz zniżkę? Dodaj ofertę – ktoś na pewno skorzysta.' : b ? 'Włącz powiadomienie – damy znać, gdy ktoś ją doda. Możesz też dodać prośbę.' : 'Spróbuj innej nazwy albo wyczyść filtry.'}</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-2">
+        ${!need && b ? `<button data-brand="${esc(b)}" onclick="toggleWatch(this.dataset.brand)" class="h-11 px-4 rounded-xl bg-brand-600 text-white font-semibold text-sm inline-flex items-center gap-1.5">${ic(isWatching(b) ? 'bell-ring' : 'bell-plus')}${isWatching(b) ? 'Powiadomienie włączone' : 'Powiadom mnie'}</button>` : ''}
+        <button data-brand="${esc(b || state.q.trim())}" onclick="openAdd('${need ? 'offer' : 'need'}', {brand: this.dataset.brand, category: state.category || ''})" class="h-11 px-4 rounded-xl bg-white border border-line font-semibold text-sm">${need ? 'Dodaj ofertę' : 'Dodaj prośbę'}</button>
+        ${activeFilterCount() || state.category ? `<button onclick="clearFilters()" class="h-11 px-4 rounded-xl text-sm font-semibold text-slate-600">Wyczyść filtry</button>` : ''}
       </div></div>`;
     icons(); return;
   }
-  el.innerHTML = list.map((o, i) => cardHTML(o) + (APP.adsEnabled && (i + 1) % 8 === 0 ? `<div data-ad-slot class="sm:col-span-2 text-center text-[11px] text-slate-400">Reklama</div>` : '')).join('');
+  el.innerHTML = list.map(cardHTML).join('');
   icons();
 }
+
+/* ---------- Wyszukiwarka z podpowiedziami marek ---------- */
+let suggIdx = -1, suggList = [];
+function bindSearch() {
+  const q = $('#q');
+  q.addEventListener('input', () => {
+    state.brand = ''; suggIdx = -1; $('#qClear').classList.toggle('hidden', !q.value); $('#qClear').classList.toggle('grid', !!q.value);
+    openSugg(); clearTimeout(bindSearch.t); bindSearch.t = setTimeout(() => { state.q = q.value; renderAll(); }, 200);
+  });
+  q.addEventListener('focus', () => { if (q.value && !state.brand) openSugg(); });
+  q.addEventListener('blur', () => setTimeout(closeSugg, 180));
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!suggList.length) return; e.preventDefault(); suggIdx = (suggIdx + (e.key === 'ArrowDown' ? 1 : -1) + suggList.length) % suggList.length; renderSugg(); }
+    else if (e.key === 'Enter') { e.preventDefault(); const pick = suggIdx >= 0 ? suggList[suggIdx] : findBrand(q.value); if (pick) pickBrand(pick.n); else { state.q = q.value; closeSugg(); renderAll(); q.blur(); } }
+    else if (e.key === 'Escape') { closeSugg(); q.blur(); }
+  });
+}
+function openSugg() { suggList = suggestBrands($('#q').value); renderSugg(); }
+function closeSugg() { $('#sugg').classList.add('hidden'); $('#q').setAttribute('aria-expanded', 'false'); }
+function renderSugg() {
+  const box = $('#sugg'), v = $('#q').value.trim();
+  if (!v) return closeSugg();
+  box.innerHTML = (suggList.length ? `<div class="px-3 pt-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-slate-400">Marki</div>` + suggList.map((b, i) => { const n = liveCount(b.n); return `<button type="button" role="option" aria-selected="${i === suggIdx}" data-i="${i}" class="w-full flex items-center gap-3 px-3 py-2 text-left ${i === suggIdx ? 'bg-cream' : 'hover:bg-cream'}">${brandLogo(b.n, 'w-9 h-9 rounded-lg')}<span class="flex-1 min-w-0"><span class="block text-sm font-semibold truncate">${esc(b.n)}</span><span class="block text-xs ${n ? 'text-green-700' : 'text-slate-400'}">${n ? `${n} ${plural(n, 'dostępna zniżka', 'dostępne zniżki', 'dostępnych zniżek')}` : 'Brak ofert – możesz włączyć powiadomienie'}</span></span>${ic('chevron-right', 'w-4 h-4 text-slate-300')}</button>`; }).join('') : '')
+    + `<button type="button" data-free class="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-cream ${suggList.length ? 'border-t border-line' : ''}"><span class="w-9 h-9 rounded-lg bg-cream grid place-items-center text-slate-500">${ic('search', 'w-4 h-4')}</span><span class="text-sm truncate">Szukaj „<b>${esc(v)}</b>” we wszystkich ofertach</span></button>`;
+  box.classList.remove('hidden'); $('#q').setAttribute('aria-expanded', 'true'); icons();
+  box.querySelectorAll('button').forEach(b => { b.onmousedown = e => e.preventDefault(); });
+  box.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => pickBrand(suggList[+b.dataset.i].n); });
+  box.querySelector('[data-free]').onclick = () => { state.q = v; closeSugg(); renderAll(); $('#q').blur(); };
+}
+function pickBrand(name) {
+  closeAllModals(); showView('home');
+  Object.assign(state, { brand: name, q: '' });
+  const q = $('#q'); q.value = name; $('#qClear').classList.remove('hidden'); $('#qClear').classList.add('grid');
+  closeSugg(); q.blur(); renderAll();
+  setTimeout(() => $('#listSection').scrollIntoView({ behavior: 'smooth' }), 30);
+}
+function clearSearch() { Object.assign(state, { q: '', brand: '' }); $('#q').value = ''; $('#qClear').classList.add('hidden'); $('#qClear').classList.remove('grid'); closeSugg(); renderAll(); }
+
+/* ---------- Nawigacja ---------- */
 function setTab(t) { state.tab = t; renderAll(); }
-function selectCategory(id) { state.category = id; renderAll(); $('#listSection').scrollIntoView({ behavior: 'smooth' }); }
-function clearSearch() { state.q = ''; $('#q').value = ''; renderAll(); }
-function clearFilters() { Object.assign(state, { city: '', settlement: '', ending: false, sort: 'new', q: '', category: null }); $('#q').value = ''; renderAll(); }
-function goHome() { closeAllModals(); showView('home'); Object.assign(state, { category: null, q: '' }); $('#q').value = ''; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function startSearching() { closeAllModals(); showView('home'); state.tab = 'offer'; renderAll(); $('#searchWrap').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#q').focus(), 250); }
+function selectCategory(id) { state.category = id; renderAll(); if (id) setTimeout(() => $('#listSection').scrollIntoView({ behavior: 'smooth' }), 30); }
+function clearFilters() { Object.assign(state, { city: '', settlement: '', ending: false, sort: 'new', category: null }); clearSearch(); }
+function goHome() { closeAllModals(); showView('home'); Object.assign(state, { category: null, q: '', brand: '' }); $('#q').value = ''; $('#qClear').classList.add('hidden'); $('#qClear').classList.remove('grid'); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function startSearching() { closeAllModals(); showView('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#q').focus(), 150); }
 function showView(v) {
   $('#homeView').classList.toggle('hidden', v !== 'home');
   $('#adminView').classList.toggle('hidden', v !== 'admin');
+  $('#searchBox').classList.toggle('invisible', v === 'admin');
   $('#bottomNav').classList.toggle('!hidden', v === 'admin');
 }
 
@@ -736,7 +961,7 @@ function doRegister(f) {
   if (pw.length < 8) return toast('Hasło: min. 8 znaków');
   if (!f.agree) return toast('Zaakceptuj Regulamin');
   const id = uid('u');
-  C().users[id] = { id, name, email, phone, pw: hashPw(pw), emailVerified: false, phoneVerified: false, idVerified: false, role: 'user', status: 'active', exchanges: 0, ratingSum: 0, ratingCount: 0, strikes: 0, noShows: 0, createdAt: Date.now(), city: '' };
+  C().users[id] = { id, name, email, phone, pw: hashPw(pw), emailVerified: false, phoneVerified: false, idVerified: false, role: 'user', status: 'active', exchanges: 0, recPos: 0, recNeg: 0, strikes: 0, noShows: 0, createdAt: Date.now(), city: '' };
   C().session = id; notice(id, 'Witaj w Ulgowo! 🎉', 'Zweryfikuj e-mail i telefon, aby móc dodawać oferty i robić wymiany.');
   audit('register', id); DB.save(); closeAllModals(); refreshAll();
   setTimeout(() => openVerify('Konto założone! Jeszcze tylko weryfikacja – dzięki niej wszyscy na Ulgowo są prawdziwymi osobami.'), 200);
@@ -798,123 +1023,89 @@ function sendAppeal() {
 }
 
 /* ---------- Konto ---------- */
-const switchHTML = (on, onclick, label) => `<button onclick="${onclick}" role="switch" aria-checked="${on}" aria-label="${label}" class="relative w-12 h-7 shrink-0 rounded-full transition ${on ? 'bg-green-500' : 'bg-slate-300'}"><span class="absolute top-0.5 ${on ? 'left-[22px]' : 'left-0.5'} w-6 h-6 rounded-full bg-white shadow transition-all"></span></button>`;
+const switchHTML = (on, onclick, label) => `<button onclick="${onclick}" role="switch" aria-checked="${on}" aria-label="${label}" class="relative w-11 h-6 shrink-0 rounded-full transition ${on ? 'bg-brand-600' : 'bg-slate-300'}"><span class="absolute top-0.5 ${on ? 'left-[22px]' : 'left-0.5'} w-5 h-5 rounded-full bg-white shadow transition-all"></span></button>`;
+function savedBy(id) { return (C().history || []).filter(h => h.by === id).reduce((s, h) => s + (h.save || 0), 0) + C().txs.filter(t => t.status === 'confirmed' && t.giverId === id).reduce((s, t) => s + ((getOffer(t.offerId) || {}).save || 0), 0); }
 function openAccount() {
   closeAllModals();
-  const u0 = me(); if (!u0) return openAuth('login');
+  if (!me()) return openAuth('login');
   openModal(() => {
-    const u = me(), t = trustOf(u), lim = limitsOf(u), mine = C().offers.filter(o => o.ownerId === u.id && o.status !== 'removed');
-    const avg = ratingOf(u), ageDays = Math.floor((Date.now() - u.createdAt) / DAY);
-    const toTrusted = [u.exchanges < 5 && `${5 - u.exchanges} ${plural(5 - u.exchanges, 'udana wymiana', 'udane wymiany', 'udanych wymian')}`, u.ratingCount && avg < 4.5 && 'średnia ocen min. 4,5', ageDays < 14 && `${14 - ageDays} dni stażu`, u.strikes > 0 && 'brak ostrzeżeń'].filter(Boolean);
-    const standing = mine.filter(o => o.standing && isLive(o)), watches = watchesOf(u.id);
-    const badges = [[u.exchanges >= 1, 'party-popper', 'Pierwsza wymiana'], [u.exchanges >= 5, 'trophy', '5 wymian'], [t.level === 'trusted', 'shield-check', 'Zaufany Dawca'], [u.ratingCount >= 3 && avg >= 4.8, 'star', 'Ulubieniec'], [standing.length > 0 && u.available, 'radio', 'Na dyżurze']].filter(b => b[0]);
-    const row = o => `<button onclick="openDetail('${o.id}')" class="w-full flex items-center gap-3 p-2.5 rounded-2xl hover:bg-slate-50 text-left">${brandBadge(o.brand, 'w-10 h-10 text-sm')}<div class="min-w-0 flex-1"><div class="text-sm font-bold text-ink truncate">${esc(o.title)}</div><div class="text-xs text-slate-500">${o.type === 'need' ? 'Prośba' : o.standing ? 'Stała zniżka' : 'Oferta'} · ${esc(o.brand)}</div></div>${oBadge(offerState(o))}</button>`;
-    const link = (icon, label, on, cls = '') => `<button onclick="${on}" class="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 ${cls}">${ic(icon, 'w-5 h-5 text-slate-500')}<span class="flex-1 text-sm font-semibold">${label}</span>${ic('chevron-right', 'w-4 h-4 text-slate-400')}</button>`;
-    return mHead('Twoje konto') + mBody(`
-      <div class="flex items-center gap-4">${avatar(u, 'w-16 h-16 text-xl')}<div class="min-w-0"><div class="text-lg font-extrabold text-ink truncate">${esc(u.name)}</div><div class="text-xs text-slate-500 truncate">${esc(u.email)}</div><div class="mt-1">${levelBadge(u)}</div></div></div>
-      ${u.status !== 'active' ? `<button onclick="openStatusInfo()" class="mt-3 w-full">${info('shield-alert', `<b>Konto ${u.status === 'banned' ? 'zablokowane' : 'zawieszone'}.</b> Zobacz powód i złóż odwołanie.`, 'bg-rose-50 text-rose-800 text-left')}</button>` : ''}
-      <div class="mt-4 rounded-3xl bg-ink text-white p-4">
-        <div class="flex items-end justify-between"><div><div class="text-xs text-white/50 font-semibold">Trust Score</div><div class="font-display text-4xl font-bold leading-none mt-1">${t.score}<span class="text-lg text-white/40">/100</span></div></div>
-        <div class="text-right text-xs text-white/70"><div><b class="text-white text-base">${u.exchanges}</b> wymian</div><div>${u.ratingCount ? `<b class="text-white text-base">${avg.toFixed(1)}</b> ★ (${u.ratingCount})` : 'brak ocen'}</div></div></div>
-        <div class="mt-3 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-zest" style="width:${t.score}%"></div></div>
-        <p class="mt-3 text-xs text-white/70">${t.level === 'new' ? 'Zweryfikuj e-mail i telefon, aby zacząć.' : t.level === 'trusted' ? 'Jesteś Zaufanym Dawcą – wyższe limity i lepsza pozycja ofert. 🏆' : toTrusted.length ? 'Do poziomu <b class="text-white">Zaufany Dawca</b> brakuje: ' + toTrusted.join(', ') + '.' : ''}</p>
-        <p class="mt-1 text-xs text-white/50">Limit: ${lim.offers} ofert, ${lim.resDay} rezerwacji dziennie (${lim.label}).</p>
-        ${badges.length ? `<div class="mt-3 flex flex-wrap gap-1.5">${badges.map(b => `<span class="inline-flex items-center gap-1 text-[11px] font-bold bg-white/10 text-zest px-2 py-1 rounded-full">${ic(b[1], 'w-3.5 h-3.5')}${b[2]}</span>`).join('')}</div>` : ''}
+    const u = me(), mine = C().offers.filter(o => o.ownerId === u.id && o.status !== 'removed'), standing = mine.filter(o => o.standing && isLive(o)), p = recPct(u);
+    const row = (icon, label, on, right = '') => `<button onclick="${on}" class="w-full flex items-center gap-3 px-5 h-14 text-left hover:bg-cream">${ic(icon, 'w-5 h-5 text-slate-500')}<span class="flex-1 text-[15px]">${label}</span>${right}${ic('chevron-right', 'w-4 h-4 text-slate-300')}</button>`;
+    const cnt = n => n ? `<span class="text-sm text-slate-400">${n}</span>` : '';
+    return mHead('Konto') + mBody(`
+      <div class="flex items-center gap-4">${avatar(u, 'w-14 h-14 text-lg')}<div class="min-w-0 flex-1"><div class="text-lg font-semibold truncate flex items-center gap-1.5">${esc(u.name)}${trustIcon(u)}</div><div class="text-sm text-slate-500 truncate">${esc(u.email)}</div></div><button onclick="openUser('${u.id}')" class="text-sm font-semibold text-brand-700 shrink-0">Mój profil</button></div>
+      ${u.status !== 'active' ? `<button onclick="openStatusInfo()" class="mt-4 w-full text-left">${info('shield-alert', `<b>Konto ${u.status === 'banned' ? 'zablokowane' : 'zawieszone'}.</b> Zobacz powód i złóż odwołanie.`, 'bg-rose-50 text-rose-800')}</button>` : ''}
+      <div class="mt-5 grid grid-cols-3 rounded-2xl border border-line divide-x divide-line text-center py-3">
+        <div><div class="text-lg font-semibold ${p == null ? 'text-slate-400' : recColor(p)}">${p == null ? '—' : p + '%'}</div><div class="text-[11px] text-slate-500">poleca Cię</div></div>
+        <div><div class="text-lg font-semibold">${u.exchanges}</div><div class="text-[11px] text-slate-500">transakcji</div></div>
+        <div><div class="text-lg font-semibold">${fmtZl(savedBy(u.id))}</div><div class="text-[11px] text-slate-500">zaoszczędzili inni</div></div>
       </div>
-      ${!isVerified(u) ? `<div class="mt-3">${btn('Zweryfikuj konto', 'openVerify()', 'badge-check', 'primary')}</div>` : ''}
-      ${u.role === 'admin' ? `<div class="mt-3">${btn('Panel admina', 'openAdmin()', 'shield-half', 'dark')}</div>` : ''}
-      <div class="mt-4 rounded-3xl ring-1 ring-black/5 bg-cream p-4">
-        <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl grid place-items-center shrink-0 ${u.available ? 'bg-green-100 text-green-700' : 'bg-white text-slate-500'}">${ic(u.available ? 'radio' : 'moon', 'w-6 h-6')}</span>
-        <div class="flex-1 min-w-0"><div class="font-extrabold text-ink">Dyżur 24/7</div><div class="text-xs text-slate-500">${standing.length ? `${standing.length} ${plural(standing.length, 'stała zniżka', 'stałe zniżki', 'stałych zniżek')}` : 'Dodaj „stałą zniżkę” – np. kartę lub kupon z aplikacji'}</div></div>
-        ${switchHTML(!!u.available, 'toggleDuty()', 'Dyżur')}</div>
-        <p class="mt-2 text-xs text-slate-500">Na dyżurze dostajesz powiadomienie od razu, gdy ktoś chce skorzystać. Masz ${APP.lockMinutes} min, żeby wysłać kod – wpisz go albo dodaj zrzut ekranu.</p>
-        ${standing.length ? '' : `<div class="mt-3">${btn('Dodaj stałą zniżkę', "openAdd('offer',{standing:true})", 'plus', 'ghost')}</div>`}
-        ${APP.demo && standing.length ? `<div class="mt-3">${btn('Demo: ktoś prosi o kod', `simulateTaker('${standing[0].id}')`, 'bell-ring', 'dark')}</div>` : ''}
+      ${!isVerified(u) ? `<div class="mt-4">${info('badge-check', '<b>Zweryfikuj konto</b>, aby dodawać oferty i robić wymiany. To zajmie minutę.', 'bg-brand-50 text-brand-900')}<div class="mt-2">${btn('Zweryfikuj teraz', 'openVerify()', '', 'primary')}</div></div>` : ''}
+      ${u.role === 'admin' ? `<div class="mt-4">${btn('Panel admina', 'openAdmin()', 'shield-half', 'dark')}</div>` : ''}
+      ${standing.length ? `<div class="mt-4 rounded-2xl border border-line p-4"><div class="flex items-center gap-3"><div class="flex-1 min-w-0"><div class="font-semibold">Dostępny dla próśb</div><div class="text-xs text-slate-500">Powiadomienie 24/7, gdy ktoś chce skorzystać z Twojej stałej zniżki</div></div>${switchHTML(!!u.available, 'toggleDuty()', 'Dostępny dla próśb')}</div>${APP.demo ? `<button onclick="simulateTaker('${standing[0].id}')" class="mt-3 text-sm font-semibold text-brand-700">Demo: zasymuluj prośbę →</button>` : ''}</div>` : ''}
+      <div class="mt-5 -mx-5 border-y border-line divide-y divide-line">
+        ${row('ticket', 'Moje ogłoszenia', 'openMyOffers()', cnt(mine.length))}
+        ${row('message-square', 'Wiadomości', 'openTxList()')}
+        ${row('bell-ring', 'Obserwowane marki', 'openWatches()', cnt(watchesOf(u.id).length))}
+        ${row('bell', 'Powiadomienia', 'openNotices()')}
+        ${row('shield-check', 'Bezpieczeństwo i zasady', 'openSafety()')}
+        ${row('download', 'Zainstaluj aplikację', 'installApp()')}
+        <div class="flex items-center gap-3 px-5 h-14">${ic('type', 'w-5 h-5 text-slate-500')}<span class="flex-1 text-[15px]">Większy tekst</span>${switchHTML(!!C().settings.bigText, 'toggleBig()', 'Większy tekst')}</div>
       </div>
-      <h4 class="mt-5 mb-1 font-extrabold text-ink">Obserwowane marki</h4>
-      ${watches.length ? `<div class="flex flex-wrap gap-2">${watches.map((w, i) => `<button onclick="unwatchIdx(${i})" class="inline-flex items-center gap-1 h-8 pl-3 pr-2 rounded-full bg-brand-50 text-brand-800 text-xs font-bold">${ic('bell-ring', 'w-3.5 h-3.5')}${esc(w)}${ic('x', 'w-3.5 h-3.5')}</button>`).join('')}</div>` : `<p class="text-sm text-slate-500">Kliknij „Powiadamiaj” przy ofercie – damy znać, gdy pojawi się nowa zniżka tej marki.</p>`}
-      <h4 class="mt-5 mb-1 font-extrabold text-ink">Moje ogłoszenia</h4>
-      ${mine.length ? mine.map(row).join('') : `<p class="text-sm text-slate-500">Brak ogłoszeń.</p>`}
-      <div class="mt-5 rounded-2xl ring-1 ring-black/5 divide-y divide-slate-100 overflow-hidden bg-white">
-        <div class="flex items-center gap-3 p-3">${ic('type', 'w-5 h-5 text-slate-500')}<span class="flex-1 text-sm font-semibold">Większy tekst</span>${switchHTML(!!C().settings.bigText, 'toggleBig()', 'Większy tekst')}</div>
-        ${link('message-circle', 'Czat i wymiany', 'openTxList()')}
-        ${link('bell', 'Powiadomienia', 'openNotices()')}
-        ${link('user-round-search', 'Mój profil publiczny', `openUser('${u.id}')`)}
-        ${link('download', 'Zainstaluj aplikację', 'installApp()')}
-        ${link('bell-ring', 'Powiadomienia na telefon', 'enableNotifications()')}
-        ${link('shield-check', 'Bezpieczeństwo i zasady', 'openSafety()')}
-        ${APP.demo ? link('rotate-ccw', 'Przywróć dane demo', 'resetDemo()') : ''}
-        ${link('log-out', 'Wyloguj się', 'logout()', 'text-rose-700')}
-      </div>`);
+      <div class="mt-5 space-y-2">${APP.demo ? btn('Przywróć dane demo', 'resetDemo()', 'rotate-ccw', 'ghost') : ''}${btn('Wyloguj się', 'logout()', 'log-out', 'danger')}</div>`);
+  }, { kind: 'account' });
+}
+function openMyOffers() {
+  openModal(() => {
+    const u = me(), mine = C().offers.filter(o => o.ownerId === u.id && o.status !== 'removed');
+    return mHead('Moje ogłoszenia', '', true) + `<div class="flex-1 min-h-0 overflow-y-auto">${mine.length ? mine.map(o => `<button onclick="openDetail('${o.id}')" class="w-full flex items-center gap-3 px-4 py-3 border-b border-line text-left hover:bg-cream">${brandLogo(o.brand, 'w-11 h-11 rounded-xl')}<div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${esc(o.title)}</div><div class="text-xs text-slate-500">${o.type === 'need' ? 'Prośba' : o.standing ? 'Stała zniżka' : 'Oferta'} · ${esc(dealOf(o))}</div></div>${oBadge(offerState(o))}</button>`).join('') : `<div class="p-8 text-center text-sm text-slate-500">Nie masz jeszcze ogłoszeń.</div>`}</div>` + mFoot(`<div class="pb-1">${btn('Dodaj zniżkę', "openAdd('offer')", 'plus', 'primary')}</div>`);
+  }, { kind: 'account' });
+}
+function openWatches() {
+  openModal(() => {
+    const list = watchesOf(me().id);
+    return mHead('Obserwowane marki', 'Powiadomimy Cię o każdej nowej zniżce', true) + `<div class="flex-1 min-h-0 overflow-y-auto">${list.length ? list.map((w, i) => { const b = findBrand(w), name = b ? b.n : w; return `<div class="flex items-center gap-3 px-4 py-3 border-b border-line">${brandLogo(name, 'w-10 h-10 rounded-xl')}<button data-brand="${esc(name)}" onclick="pickBrand(this.dataset.brand)" class="flex-1 text-left text-[15px] font-semibold">${esc(name)}</button><button onclick="unwatchIdx(${i})" class="h-9 px-3 rounded-lg border border-line text-sm text-slate-600">Usuń</button></div>`; }).join('') : `<div class="p-8 text-center text-sm text-slate-500">Wpisz markę w wyszukiwarce i kliknij „Powiadamiaj o nowych”.</div>`}</div>`;
   }, { kind: 'account' });
 }
 function toggleDuty() {
   const u = me(); if (!u) return openAuth('login');
   u.available = !u.available;
   if (u.available && window.Notification && Notification.permission === 'default') enableNotifications();
-  toast(u.available ? 'Dyżur włączony – powiadomimy Cię o każdej prośbie 🔔' : 'Dyżur wyłączony – nikt nie zarezerwuje Twoich stałych zniżek');
+  toast(u.available ? 'Jesteś dostępny – powiadomimy Cię o każdej prośbie' : 'Jesteś niedostępny – nikt nie zarezerwuje Twoich stałych zniżek');
   refreshAll();
 }
 function toggleBig() { C().settings.bigText = !C().settings.bigText; applySettings(); DB.save(); refreshLayers('account'); }
-/* ---------- Obserwowane marki (alerty o nowych zniżkach) ---------- */
+/* ---------- Obserwowane marki (powiadomienia o nowych zniżkach) ---------- */
 const watchesOf = id => (C().watches[id] = C().watches[id] || []);
-const isWatching = brand => { const m = me(); return !!m && watchesOf(m.id).includes(norm(brand)); };
+const isWatching = brand => { const m = me(); return !!m && watchesOf(m.id).includes(norm(canonicalBrand(brand))); };
 function toggleWatchOffer(id) { const o = getOffer(id); if (o) toggleWatch(o.brand); }
-function unwatchIdx(i) { const m = me(); watchesOf(m.id).splice(i, 1); DB.save(); refreshLayers('account', 'detail'); }
+function unwatchIdx(i) { watchesOf(me().id).splice(i, 1); DB.save(); refreshLayers('account', 'detail'); renderAll(); }
 function toggleWatch(brand) {
-  const m = me(); if (!m) return openAuth('login', 'Zaloguj się, aby dostawać alerty o zniżkach.');
-  const list = watchesOf(m.id), k = norm(brand); if (!k) return;
+  const m = me(); if (!m) return openAuth('login', 'Zaloguj się, aby dostawać powiadomienia o zniżkach.');
+  const name = canonicalBrand(String(brand || '').trim()), list = watchesOf(m.id), k = norm(name); if (!k) return;
   const i = list.indexOf(k);
-  if (i >= 0) { list.splice(i, 1); toast('Nie obserwujesz już: ' + brand); }
+  if (i >= 0) { list.splice(i, 1); toast('Wyłączono powiadomienia: ' + name); }
   else {
-    list.push(k); toast(`🔔 Damy znać, gdy ktoś doda zniżkę: ${brand}`);
+    list.push(k); toast(`Powiadomimy Cię o nowych zniżkach: ${name}`);
     if (window.Notification && Notification.permission === 'default') enableNotifications();
-    if (APP.demo && !C().offers.some(o => norm(o.brand) === k && o.type === 'offer' && offerState(o) === 'active')) setTimeout(() => demoNewOffer(brand), 7000);
+    if (APP.demo && !C().offers.some(o => sameBrand(o.brand, name) && o.type === 'offer' && offerState(o) === 'active')) setTimeout(() => demoNewOffer(name), 7000);
   }
-  DB.save(); refreshLayers('detail', 'account');
+  DB.save(); refreshLayers('detail', 'account'); renderAll();
 }
 function notifyWatchers(o) {
   if (o.type !== 'offer' || o.status !== 'active') return;
   Object.entries(C().watches).forEach(([uidv, list]) => {
-    if (uidv === o.ownerId || !list.includes(norm(o.brand))) return;
-    notice(uidv, `🔔 Nowa zniżka: ${o.brand}`, o.title, 'watch', { offerId: o.id });
-    if (C().session === uidv) { toast(`🔔 Nowa zniżka: ${o.brand} – ${o.title}`, 5000); notify(`Nowa zniżka: ${o.brand}`, o.title); }
+    if (uidv === o.ownerId || !list.includes(norm(canonicalBrand(o.brand)))) return;
+    notice(uidv, `Nowa zniżka: ${o.brand}`, o.title, 'watch', { offerId: o.id });
+    if (C().session === uidv) { toast(`Nowa zniżka: ${o.brand} – ${o.title}`, 5000); notify(`Nowa zniżka: ${o.brand}`, o.title); }
   });
   DB.save(); renderHeader();
 }
 function demoNewOffer(brand) {
-  const o = { id: uid('o'), type: 'offer', brand: brand.slice(0, 40), title: `Kod rabatowy ${brand.slice(0, 30)} – oddam`, category: BRAND_CAT[norm(brand)] || 'other', online: true, city: '', settlement: 'free', price: 0, delivery: 'code', secret: 'DEMO-' + (1000 + Math.floor(Math.random() * 8999)), description: 'Nie wykorzystam – niech się przyda.', expiresAt: Date.now() + 7 * DAY, createdAt: Date.now(), ownerId: 'u_tomek', status: 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: false, featured: false, hiddenReason: '', deal: 'Kod', standing: false };
+  const o = { id: uid('o'), type: 'offer', brand: brand.slice(0, 40), title: `Kod rabatowy ${brand.slice(0, 30)} – oddam`, category: (findBrand(brand) || {}).c || 'other', online: true, city: '', settlement: 'free', price: 0, delivery: 'code', secret: 'DEMO-' + (1000 + Math.floor(Math.random() * 8999)), description: 'Nie wykorzystam – niech się przyda.', expiresAt: Date.now() + 7 * DAY, createdAt: Date.now(), ownerId: 'u_tomek', status: 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: false, featured: false, hiddenReason: '', deal: 'Kod', standing: false, save: 10 };
   if (moderateLocal(o.title).verdict !== 'ALLOW') return;
   C().offers.unshift(o); notifyWatchers(o); refreshAll();
 }
-/* ---------- Ekran powitalny (pierwsze wejście) ---------- */
-const SLIDES = [
-  { icon: 'ticket-percent', bg: 'bg-zest text-ink', t: 'Ktoś ma zniżkę, której potrzebujesz', d: 'Ludzie oddają kody, vouchery i karty rabatowe, których nie wykorzystają – za darmo, za grosze albo na wymianę.' },
-  { icon: 'bell-ring', bg: 'bg-brand-600 text-white', t: 'Rezerwujesz jednym kliknięciem', d: 'Oferta jest Twoja przez 15 minut. Właściciel od razu dostaje powiadomienie i wysyła Ci kod.' },
-  { icon: 'shield-check', bg: 'bg-ink text-zest', t: 'Handlują tylko zweryfikowani', d: 'Każdy ma potwierdzony e-mail i telefon. Kod czeka w sejfie, a AI blokuje prośby o BLIK, hasła i fałszywe linki.' },
-  { icon: 'heart-handshake', bg: 'bg-white text-ink ring-1 ring-ink/10', t: 'Uczciwie o zasadach', d: 'Dokładamy wszelkich starań, by każda wymiana była bezpieczna. Ulgowo łączy ludzi, ale nie jest stroną wymian i nie dochodzi roszczeń między użytkownikami. Kto łamie zasady – traci konto.' },
-];
-function openOnboarding() {
-  openModal(L => {
-    const i = L.data.i, sl = SLIDES[i], last = i === SLIDES.length - 1;
-    return `<div class="relative px-6 pt-10 pb-4 flex-1 overflow-y-auto">
-      <button onclick="finishOnboarding()" class="absolute right-4 top-4 text-sm font-bold text-slate-400">Pomiń</button>
-      <div class="mx-auto w-36 h-36 relative"><div class="absolute inset-0 rounded-[36px] rotate-6 bg-brand-100"></div><div class="absolute inset-0 rounded-[36px] ${sl.bg} grid place-items-center shadow-xl fade-in">${ic(sl.icon, 'w-16 h-16')}</div></div>
-      <h2 class="mt-8 font-display text-[22px] font-bold text-ink text-center leading-tight">${sl.t}</h2>
-      <p class="mt-3 text-center text-[15px] text-slate-600 leading-relaxed">${sl.d}</p>
-      <div class="mt-6 flex justify-center gap-1.5">${SLIDES.map((_, k) => `<span class="h-2 rounded-full transition-all ${k === i ? 'w-6 bg-ink' : 'w-2 bg-slate-300'}"></span>`).join('')}</div>
-    </div>` + mFoot(`<div class="pb-1">${last ? btn('Rozumiem, zaczynam', 'finishOnboarding()', 'arrow-right', 'primary') : btn('Dalej', 'onbNext(1)', 'arrow-right', 'dark')}</div>`);
-  }, {
-    kind: 'onb', data: { i: 0 },
-    after: el => {
-      let x0 = null; const p = el.querySelector('[data-panel]');
-      p.ontouchstart = e => { x0 = e.touches[0].clientX; };
-      p.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (dx < -50) onbNext(1); else if (dx > 50) onbNext(-1); };
-    },
-  });
-}
-function onbNext(d) { const L = layers.find(l => l.kind === 'onb'); if (!L) return; L.data.i = Math.max(0, Math.min(SLIDES.length - 1, L.data.i + d)); L.refresh(); }
-function finishOnboarding() { C().settings.onboarded = true; DB.save(); closeModal(); }
 function resetDemo() { confirmBox('Przywrócić dane demo?', 'Wszystkie zmiany na tym urządzeniu zostaną usunięte.', 'Przywróć', () => { DB.reset(); closeAllModals(); showView('home'); refreshAll(); toast('Przywrócono dane demo'); }); }
 
 function openNotices() {
@@ -929,25 +1120,25 @@ function openNotices() {
   }, { kind: 'notices' });
 }
 
-/* ---------- Profil publiczny (wizytówka zaufania) ---------- */
+/* ---------- Profil publiczny: % poleceń, transakcje, opinie ---------- */
 function openUser(id) {
   const u = userOf(id);
   openModal(() => {
-    const t = trustOf(u), revs = C().ratings.filter(r => r.targetId === id && r.comment).slice(0, 5);
-    const live = C().offers.filter(o => o.ownerId === id && isLive(o));
-    const ck = (ok, label) => `<div class="flex items-center gap-2 text-sm ${ok ? 'text-slate-800' : 'text-slate-400'}">${ic(ok ? 'circle-check' : 'circle', 'w-4 h-4 ' + (ok ? 'text-brand-600' : ''))}${label}</div>`;
+    const p = recPct(u), revs = C().ratings.filter(r => r.targetId === id).slice(0, 30), live = C().offers.filter(o => o.ownerId === id && isLive(o));
+    const ck = (ok, label) => `<span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-md ${ok ? 'bg-green-50 text-green-800' : 'bg-cream text-slate-400'}">${ic(ok ? 'check' : 'minus', 'w-3.5 h-3.5')}${label}</span>`;
     return mHead('Profil', '', true) + mBody(`
-      <div class="flex items-center gap-4">${avatar(u, 'w-16 h-16 text-xl')}<div><div class="text-lg font-extrabold text-slate-900">${esc(u.name)}</div><div class="mt-1">${levelBadge(u)}</div></div></div>
-      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
-        <div class="rounded-2xl bg-slate-50 p-3"><div class="text-xl font-extrabold">${t.score}</div><div class="text-[11px] text-slate-500">Trust Score</div></div>
-        <div class="rounded-2xl bg-slate-50 p-3"><div class="text-xl font-extrabold">${u.exchanges}</div><div class="text-[11px] text-slate-500">udanych wymian</div></div>
-        <div class="rounded-2xl bg-slate-50 p-3"><div class="text-xl font-extrabold">${u.ratingCount ? ratingOf(u).toFixed(1) : '–'}</div><div class="text-[11px] text-slate-500">${u.ratingCount} ${plural(u.ratingCount, 'ocena', 'oceny', 'ocen')}</div></div>
+      <div class="flex items-center gap-4">${avatar(u, 'w-16 h-16 text-xl')}<div class="min-w-0"><div class="text-lg font-semibold flex items-center gap-1.5">${esc(u.name)}${trustIcon(u)}</div><div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">${levelBadge(u, true)}<span>na Ulgowo od ${fmtDate(u.createdAt)}</span></div></div></div>
+      <div class="mt-5 grid grid-cols-3 rounded-2xl border border-line divide-x divide-line text-center py-3">
+        <div><div class="text-xl font-semibold ${p == null ? 'text-slate-400' : recColor(p)}">${p == null ? '—' : p + '%'}</div><div class="text-[11px] text-slate-500">poleca</div></div>
+        <div><div class="text-xl font-semibold">${u.exchanges}</div><div class="text-[11px] text-slate-500">${plural(u.exchanges, 'transakcja', 'transakcje', 'transakcji')}</div></div>
+        <div><div class="text-xl font-semibold">${fmtZl(savedBy(id))}</div><div class="text-[11px] text-slate-500">zaoszczędzili inni</div></div>
       </div>
-      <div class="mt-4 space-y-1.5">${ck(u.emailVerified, 'E-mail potwierdzony')}${ck(u.phoneVerified, 'Telefon potwierdzony')}${ck(u.idVerified, 'Tożsamość potwierdzona')}${ck(!(u.strikes > 0), 'Brak ostrzeżeń od moderacji')}</div>
-      <p class="mt-3 text-xs text-slate-500">Na Ulgowo od ${fmtDate(u.createdAt)}</p>
-      ${revs.length ? `<h4 class="mt-4 mb-1 font-extrabold text-slate-900">Opinie</h4>${revs.map(r => `<div class="py-2 border-b border-slate-100"><div class="text-amber-500 text-sm">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div><div class="text-sm text-slate-700">${esc(r.comment)}</div></div>`).join('')}` : ''}
-      ${live.length ? `<h4 class="mt-4 mb-1 font-extrabold text-slate-900">Aktywne ogłoszenia</h4>${live.map(o => `<button onclick="openDetail('${o.id}')" class="w-full text-left py-2 text-sm font-semibold text-slate-800 border-b border-slate-100">${esc(o.brand)} – ${esc(o.title)}</button>`).join('')}` : ''}
-      ${me() && me().id !== id ? `<button onclick="openReport('user','${id}')" class="mt-5 w-full flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-rose-600 py-2">${ic('flag', 'w-4 h-4')}Zgłoś użytkownika</button>` : ''}`);
+      ${recTotal(u) ? `<div class="mt-4"><div class="h-2 rounded-full bg-rose-100 overflow-hidden"><div class="h-full bg-green-500 rounded-full" style="width:${p}%"></div></div><div class="mt-1.5 flex justify-between text-xs text-slate-500"><span class="inline-flex items-center gap-1">${ic('thumbs-up', 'w-3.5 h-3.5 text-green-600')}${u.recPos || 0} poleca</span><span class="inline-flex items-center gap-1">${u.recNeg || 0} nie poleca${ic('thumbs-down', 'w-3.5 h-3.5 text-rose-500')}</span></div></div>` : ''}
+      <div class="mt-4 flex flex-wrap gap-1.5">${ck(u.emailVerified, 'E-mail')}${ck(u.phoneVerified, 'Telefon')}${ck(u.idVerified, 'Tożsamość')}${ck(!(u.strikes > 0), 'Bez ostrzeżeń')}</div>
+      <h4 class="mt-6 font-semibold">Opinie <span class="text-slate-400 font-normal">(${revs.length})</span></h4>
+      ${revs.length ? revs.map(r => `<div class="py-3 border-b border-line last:border-0"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full grid place-items-center shrink-0 ${r.positive ? 'bg-green-50 text-green-700' : 'bg-rose-50 text-rose-600'}">${ic(r.positive ? 'thumbs-up' : 'thumbs-down', 'w-3.5 h-3.5')}</span><span class="text-sm font-semibold truncate">${esc(userOf(r.by).name)}</span><span class="text-xs text-slate-400 ml-auto shrink-0">${timeAgo(r.at)}</span></div>${r.offer ? `<div class="text-xs text-slate-500 mt-1 pl-8 truncate">${esc(r.offer)}</div>` : ''}${r.comment ? `<p class="text-sm text-slate-700 mt-1 pl-8">${esc(r.comment)}</p>` : ''}</div>`).join('') : '<p class="text-sm text-slate-500 mt-2">Brak opinii – to nowa osoba na Ulgowo.</p>'}
+      ${live.length ? `<h4 class="mt-6 font-semibold">Aktywne ogłoszenia</h4><div class="mt-2 space-y-2">${live.map(o => `<button onclick="openDetail('${o.id}')" class="w-full flex items-center gap-3 p-2.5 rounded-xl border border-line text-left hover:bg-cream">${brandLogo(o.brand, 'w-10 h-10 rounded-lg')}<div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">${esc(o.title)}</div><div class="text-xs text-slate-500">${esc(o.brand)}</div></div><span class="font-display font-extrabold text-brand-700 text-sm">${esc(dealOf(o))}</span></button>`).join('')}</div>` : ''}
+      ${me() && me().id !== id ? `<button onclick="openReport('user','${id}')" class="mt-6 w-full flex items-center justify-center gap-1.5 text-sm font-medium text-slate-400 hover:text-rose-600 py-2">${ic('flag', 'w-4 h-4')}Zgłoś użytkownika</button>` : ''}`);
   }, { kind: 'user' });
 }
 
@@ -964,52 +1155,53 @@ function detailHTML(o) {
   const se = SETTLEMENTS[o.settlement] || SETTLEMENTS.free, dl = DELIVERY[o.delivery] || DELIVERY.code, cat = CAT[o.category] || CAT.other;
   const open = ['ask', 'locked', 'handed', 'disputed'];
   const myTx = m && C().txs.find(t => t.offerId === o.id && (t.takerId === m.id || t.giverId === m.id) && open.includes(t.status));
-  let actions = '';
+  let foot = '', manage = '';
   if (mine) {
-    if (['pending', 'hidden'].includes(st)) actions += info('shield-alert', st === 'pending' ? '<b>Oferta czeka na weryfikację</b> – system bezpieczeństwa poprosił o sprawdzenie. Zwykle trwa to kilka godzin.' : `<b>Oferta ukryta.</b> ${esc(o.hiddenReason || '')}`, 'bg-amber-50 text-amber-900');
-    if (o.standing) actions += `<button onclick="toggleDuty()" class="w-full flex items-center gap-3 rounded-2xl p-3 text-left ${m.available ? 'bg-green-50 text-green-900' : 'bg-slate-100 text-slate-700'}">${ic(m.available ? 'radio' : 'moon', 'w-5 h-5 shrink-0')}<span class="flex-1 text-sm font-bold">${m.available ? 'Jesteś na dyżurze – dostaniesz powiadomienie o każdej prośbie' : 'Jesteś poza dyżurem – nikt nie może zarezerwować'}</span><span class="text-xs font-extrabold underline">${m.available ? 'Wyłącz' : 'Włącz'}</span></button>`;
-    C().txs.filter(t => t.offerId === o.id && open.includes(t.status)).forEach(t => { actions += btn(`${TXSTATUS[t.status].label}: ${esc(userOf(t.giverId === m.id ? t.takerId : t.giverId).name)}`, `openTx('${t.id}')`, 'message-circle', t.status === 'locked' ? 'primary' : 'ghost'); });
-    if (['active', 'expired', 'away'].includes(st)) actions += btn('Przedłuż o 7 dni', `extend('${o.id}')`, 'calendar-plus', 'ghost');
-    if (APP.demo && ['active', 'away'].includes(st)) actions += btn('Demo: ktoś prosi o kod', `simulateTaker('${o.id}')`, 'bell-ring', 'ghost');
-    actions += btn('Usuń ogłoszenie', `delOffer('${o.id}')`, 'trash-2', 'danger');
+    if (['pending', 'hidden'].includes(st)) manage += info('shield-alert', st === 'pending' ? '<b>Ogłoszenie czeka na weryfikację.</b> Zwykle trwa to kilka godzin.' : `<b>Ogłoszenie ukryte.</b> ${esc(o.hiddenReason || '')}`, 'bg-amber-50 text-amber-900');
+    if (o.standing) manage += `<div class="flex items-center gap-3 rounded-xl border border-line p-3"><div class="flex-1 text-sm"><div class="font-semibold">Dostępny dla próśb</div><div class="text-xs text-slate-500">Powiadomienie 24/7 o każdej rezerwacji</div></div>${switchHTML(!!m.available, 'toggleDuty()', 'Dostępny')}</div>`;
+    C().txs.filter(t => t.offerId === o.id && open.includes(t.status)).forEach(t => { const ou = userOf(t.giverId === m.id ? t.takerId : t.giverId); manage += `<button onclick="openTx('${t.id}')" class="w-full flex items-center gap-3 rounded-xl border border-line p-3 text-left hover:bg-cream">${avatar(ou, 'w-9 h-9 text-xs')}<div class="flex-1 min-w-0"><div class="text-sm font-semibold truncate">${esc(ou.name)}</div><div class="text-xs text-slate-500">${TXSTATUS[t.status].label}</div></div>${ic('chevron-right', 'w-4 h-4 text-slate-300')}</button>`; });
+    const sm = (l, on, icon, cls = '') => `<button onclick="${on}" class="h-10 px-3.5 rounded-xl border border-line bg-white text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-cream ${cls}">${ic(icon)}${l}</button>`;
+    manage += `<div class="flex flex-wrap gap-2">${['active', 'expired', 'away'].includes(st) ? sm('Przedłuż o 7 dni', `extend('${o.id}')`, 'calendar-plus') : ''}${APP.demo && ['active', 'away'].includes(st) ? sm('Demo: zasymuluj prośbę', `simulateTaker('${o.id}')`, 'bell-ring') : ''}${sm('Usuń', `delOffer('${o.id}')`, 'trash-2', 'text-rose-700 border-rose-200')}</div>`;
+    foot = btn('Udostępnij ogłoszenie', `shareOffer('${o.id}')`, 'share-2', 'ghost');
   } else if (myTx && myTx.status !== 'ask') {
-    actions = btn('Otwórz swoją wymianę', `openTx('${myTx.id}')`, 'arrow-left-right', 'primary');
+    foot = btn('Przejdź do wymiany', `openTx('${myTx.id}')`, 'message-square', 'primary');
   } else {
-    if (st === 'active') actions = btn(need ? 'Mam to dla Ciebie' : 'Chcę skorzystać', `startTx('${o.id}')`, need ? 'hand-heart' : 'lock', 'primary')
-      + `<p class="text-xs text-center text-slate-500">${need ? 'Zarezerwujesz prośbę i otworzysz bezpieczny pokój wymiany.' : `Zarezerwujemy ją dla Ciebie na ${APP.lockMinutes} min${o.standing ? ' – właściciel od razu dostanie powiadomienie' : ''}.`}</p>`;
-    else if (st === 'away') actions = btn('Właściciel jest teraz poza dyżurem', '', 'moon', 'disabled');
-    else if (st === 'locked') actions = btn('Ktoś właśnie z niej korzysta', '', 'lock', 'disabled') + `<p class="text-xs text-center text-slate-500">Jeśli wymiana nie dojdzie do skutku, oferta wróci za <span data-left="${o.lockedUntil}" data-long="1">${timeLeft(o.lockedUntil, true)}</span>.</p>`;
-    else actions = btn(OSTATUS[st].label, '', 'circle-x', 'disabled');
-    if (isLive(o)) actions += btn(myTx ? 'Wróć do rozmowy' : `Zapytaj ${esc(u.name)}`, `openAsk('${o.id}')`, 'message-circle', 'ghost');
+    const primary = st === 'active' ? btn(need ? 'Mam to dla Ciebie' : 'Chcę skorzystać', `startTx('${o.id}')`, need ? 'hand-heart' : 'lock', 'primary')
+      : btn(st === 'away' ? 'Właściciel niedostępny' : st === 'locked' ? 'Zarezerwowana' : OSTATUS[st].label, '', st === 'locked' ? 'lock' : 'circle-slash', 'disabled');
+    const chat = isLive(o) ? btn(myTx ? 'Rozmowa' : 'Napisz', `openAsk('${o.id}')`, 'message-square', 'ghost') : '';
+    foot = `<div class="grid ${chat ? 'grid-cols-[1fr_1.5fr]' : ''} gap-2">${chat}${primary}</div>`
+      + (st === 'active' && !need ? `<p class="mt-2 text-[11px] text-center text-slate-500">Rezerwacja na ${APP.lockMinutes} min${o.settlement === 'paid' ? ' · płacisz dopiero po sprawdzeniu kodu' : ''}</p>` : st === 'locked' ? `<p class="mt-2 text-[11px] text-center text-slate-500">Jeśli wymiana nie dojdzie do skutku, oferta wróci za <span data-left="${o.lockedUntil}" data-long="1">${timeLeft(o.lockedUntil, true)}</span></p>` : '');
   }
-  const row = (icon, label, val) => `<div class="flex items-center gap-3 py-2.5 border-b border-slate-100 last:border-0"><span class="w-9 h-9 rounded-xl bg-slate-50 grid place-items-center text-slate-500 shrink-0">${ic(icon, 'w-4 h-4')}</span><span class="text-sm text-slate-500 w-28 shrink-0">${label}</span><span class="text-sm font-bold text-ink min-w-0">${val}</span></div>`;
-  const watching = isWatching(o.brand);
+  const fact = (label, val) => `<div class="rounded-xl bg-cream px-3 py-2.5"><div class="text-[11px] text-slate-500">${label}</div><div class="text-sm font-semibold mt-0.5">${val}</div></div>`;
+  const p = recPct(u), w = isWatching(o.brand);
   return `
-  <div class="relative flex items-center justify-between px-4 pt-4 pb-2"><div class="sm:hidden absolute left-1/2 -translate-x-1/2 top-1.5 w-10 h-1.5 rounded-full bg-slate-200"></div>
-    <div class="flex items-center gap-2">${oBadge(st)}${need ? pill('Prośba', 'bg-ink text-white') : ''}${o.standing ? pill('Stała zniżka', 'bg-zest text-ink') : ''}</div>
+  <div class="relative flex items-center justify-between px-3 pt-3 pb-1 shrink-0"><div class="sm:hidden absolute left-1/2 -translate-x-1/2 top-1.5 w-9 h-1 rounded-full bg-slate-300"></div>
+    <div class="flex items-center gap-1.5 pl-2">${oBadge(st)}${need ? pill('Prośba', 'bg-cream text-slate-600') : ''}${o.standing ? pill('Stała zniżka', 'bg-green-50 text-green-800') : ''}</div>
     <div class="flex">${iconBtn('share-2', `shareOffer('${o.id}')`, 'Udostępnij')}${iconBtn('x', 'closeModal()', 'Zamknij')}</div></div>
   <div class="flex-1 min-h-0 overflow-y-auto px-5 pb-5">
-    <div class="flex items-center gap-3">${brandBadge(o.brand, 'w-14 h-14 text-lg')}<div class="min-w-0 flex-1"><div class="font-extrabold text-ink">${esc(o.brand)}</div><div class="text-sm text-slate-500">${cat.name}</div></div>
-      <span class="shrink-0 font-display font-bold text-xl bg-zest text-ink px-3 py-1.5 rounded-xl -rotate-2">${esc(dealOf(o))}</span></div>
-    <h2 class="mt-3 text-xl font-extrabold text-ink leading-tight">${esc(o.title)}</h2>
-    ${o.description ? `<p class="mt-2 text-[15px] text-slate-600 whitespace-pre-line leading-relaxed">${esc(o.description)}</p>` : ''}
-    <div class="mt-3">
-      ${row(o.online ? 'globe' : 'map-pin', 'Gdzie', o.online ? 'Online' : esc(o.city))}
-      ${row(se.icon, need ? 'W zamian' : 'Zasady', se.label + (o.settlement === 'paid' && o.price ? ' · ' + fmtPrice(o.price) : ''))}
-      ${row(dl.icon, 'Przekazanie', dl.label)}
-      ${o.standing ? row('repeat', 'Rodzaj', 'Stała – działa wiele razy') : ''}
-      ${row('timer', 'Ważna jeszcze', `<span data-left="${o.expiresAt}" data-long="1">${timeLeft(o.expiresAt, true)}</span>`)}
+    <div class="flex items-center gap-4 mt-2">${brandLogo(o.brand, 'w-16 h-16 rounded-2xl')}<div class="min-w-0"><div class="text-lg font-semibold">${esc(o.brand)}</div><div class="text-sm text-slate-500">${cat.name}</div></div></div>
+    <h2 class="mt-4 font-display text-[22px] leading-tight font-extrabold tracking-tight">${esc(o.title)}</h2>
+    <div class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-display font-extrabold text-[24px] text-brand-700">${esc(dealOf(o))}</span>${o.save && !need ? `<span class="text-sm text-green-700 font-medium">oszczędzasz ok. ${o.save} zł</span>` : ''}</div>
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      ${fact('Gdzie', o.online ? 'Online' : esc(o.city))}
+      ${fact(need ? 'W zamian' : 'Zasady', se.label + (o.settlement === 'paid' && o.price ? ' · ' + fmtPrice(o.price) : ''))}
+      ${fact('Przekazanie', dl.label)}
+      ${fact('Ważna jeszcze', `<span data-left="${o.expiresAt}" data-long="1">${timeLeft(o.expiresAt, true)}</span>`)}
     </div>
-    <button onclick="openUser('${u.id}')" class="mt-3 w-full flex items-center gap-3 rounded-2xl ring-1 ring-black/5 bg-cream p-3 text-left">
-      ${avatar(u, 'w-11 h-11')}
-      <div class="min-w-0 flex-1"><div class="font-bold text-ink truncate">${esc(u.name)}${mine ? ' (Ty)' : ''}</div><div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">${levelBadge(u, true)}<span>${u.exchanges} wymian</span>${starTxt(u)}</div></div>
-      <div class="text-right"><div class="text-lg font-extrabold text-ink">${trustOf(u).score}</div><div class="text-[10px] text-slate-400 -mt-1">Trust</div></div>
-    </button>
-    ${!need && o.settlement === 'paid' ? `<div class="mt-3">${info('shield-check', 'Płacisz dopiero, gdy kod zadziała. <b>Nigdy z góry.</b>', 'bg-brand-50 text-brand-900')}</div>` : ''}
-    <div class="mt-4 space-y-2">${actions}</div>
-    ${!mine && !need ? `<button onclick="toggleWatchOffer('${o.id}')" class="mt-2 w-full flex items-center justify-center gap-1.5 text-sm font-bold py-2 ${watching ? 'text-brand-700' : 'text-slate-500'}">${ic(watching ? 'bell-ring' : 'bell-plus', 'w-4 h-4')}${watching ? 'Obserwujesz' : 'Powiadamiaj o nowych zniżkach'}: ${esc(o.brand)}</button>` : ''}
-    ${!mine ? `<button onclick="openReport('offer','${o.id}')" class="w-full flex items-center justify-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-rose-600 py-2">${ic('flag', 'w-4 h-4')}Zgłoś ogłoszenie</button>` : ''}
-  </div>`;
+    ${o.standing && !mine ? `<div class="mt-3">${info('zap', st === 'active' ? '<b>Właściciel jest teraz dostępny</b> – kod zwykle w kilka minut.' : '<b>Właściciel jest teraz niedostępny.</b> Możesz do niego napisać.', st === 'active' ? 'bg-green-50 text-green-900' : 'bg-cream text-slate-600')}</div>` : ''}
+    ${o.description ? `<h4 class="mt-5 text-sm font-semibold">Opis</h4><p class="mt-1 text-[15px] text-slate-700 whitespace-pre-line leading-relaxed">${esc(o.description)}</p>` : ''}
+    <div class="mt-5 rounded-2xl border border-line p-4">
+      <div class="flex items-center gap-3">${avatar(u, 'w-12 h-12')}<div class="min-w-0 flex-1"><div class="font-semibold flex items-center gap-1"><span class="truncate">${esc(u.name)}${mine ? ' (Ty)' : ''}</span>${trustIcon(u)}</div><div class="text-xs text-slate-500">na Ulgowo od ${fmtDate(u.createdAt)}</div></div></div>
+      <div class="mt-3 grid grid-cols-3 text-center divide-x divide-line">
+        <div><div class="font-semibold ${p == null ? 'text-slate-400' : recColor(p)}">${p == null ? '—' : p + '%'}</div><div class="text-[11px] text-slate-500">poleca</div></div>
+        <div><div class="font-semibold">${u.exchanges}</div><div class="text-[11px] text-slate-500">transakcji</div></div>
+        <div><div class="font-semibold">${recTotal(u)}</div><div class="text-[11px] text-slate-500">opinii</div></div>
+      </div>
+      <button onclick="openUser('${u.id}')" class="mt-3 w-full h-10 rounded-xl bg-cream text-sm font-semibold hover:bg-slate-200">Zobacz opinie i profil</button>
+    </div>
+    ${manage ? `<div class="mt-5 space-y-2">${manage}</div>` : ''}
+    ${!mine ? `<div class="mt-4 flex items-center justify-between gap-3 text-sm">${!need ? `<button onclick="toggleWatchOffer('${o.id}')" class="inline-flex items-center gap-1.5 font-medium ${w ? 'text-brand-700' : 'text-slate-500'}">${ic(w ? 'bell-ring' : 'bell-plus')}${w ? 'Obserwujesz markę' : 'Powiadamiaj o tej marce'}</button>` : '<span></span>'}<button onclick="openReport('offer','${o.id}')" class="inline-flex items-center gap-1.5 font-medium text-slate-400 hover:text-rose-600">${ic('flag')}Zgłoś</button></div>` : ''}
+  </div>` + mFoot(foot);
 }
 function extend(id) { const o = getOffer(id); o.expiresAt = Math.max(Date.now(), o.expiresAt) + 7 * DAY; if (o.status === 'done') o.status = 'active'; refreshAll(); toast('Przedłużono o 7 dni'); }
 function delOffer(id) { confirmBox('Usunąć ogłoszenie?', 'Tego nie da się cofnąć.', 'Usuń', () => { const o = getOffer(id); o.status = 'removed'; audit('delete_offer', id, 'przez autora'); closeModal(2); refreshAll(); toast('Usunięto'); }); }
@@ -1024,7 +1216,7 @@ function openAdd(type = 'offer', pre = {}) {
   requireVerified(u => {
     const lim = limitsOf(u), active = C().offers.filter(o => o.ownerId === u.id && (isLive(o) || o.status === 'pending')).length;
     if (active >= lim.offers) return openModal(() => mHead('Osiągnięto limit') + mBody(info('gauge', `Możesz mieć maks. <b>${lim.offers}</b> ${plural(lim.offers, 'aktywną ofertę', 'aktywne oferty', 'aktywnych ofert')} (${lim.label}). Nowe konta mają niższe limity – to chroni wszystkich przed spamem. Każda udana wymiana podnosi limit.`, 'bg-amber-50 text-amber-900')) + mFoot(`<div class="pb-1">${btn('Rozumiem', 'closeModal()', '', 'ghost')}</div>`));
-    const t = { type, brand: '', title: '', deal: '', standing: false, category: '', where: 'online', city: '', settlement: 'free', price: '', delivery: type === 'need' ? 'code' : 'code', expires: '', description: '', secret: '', ...pre };
+    const t = { type, brand: '', title: '', deal: '', save: '', standing: false, category: '', where: 'online', city: '', settlement: 'free', price: '', delivery: type === 'need' ? 'code' : 'code', expires: '', description: '', secret: '', ...pre };
     openModal(L => addHTML(t), { kind: 'add', after: (el, L) => bindAdd(el, L, t) });
   }, 'Załóż konto, aby dodać ogłoszenie.');
 }
@@ -1035,10 +1227,11 @@ function addHTML(t) {
   return mHead(need ? 'Nowa prośba' : 'Nowa oferta') + mBody(`
   <form id="addForm" class="space-y-5" novalidate>
     <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-2xl">${seg('offer', 'Mam zniżkę')}${seg('need', 'Szukam zniżki')}</div>
-    <div>${fLabel('Marka lub sklep')}<input name="brand" list="brandList" maxlength="40" value="${esc(t.brand)}" placeholder="np. Uber, Zalando, IKEA" class="${inputCls}" autocomplete="off" /></div>
+    <div>${fLabel('Marka lub sklep')}<input name="brand" maxlength="40" value="${esc(t.brand)}" placeholder="Zacznij pisać, np. mcd, uber, ikea" class="${inputCls}" autocomplete="off" /><div id="brandSugg" class="flex flex-wrap gap-2 mt-2 empty:hidden"></div></div>
     <div>${fLabel(need ? 'Czego szukasz?' : 'Co oferujesz?')}<input name="title" maxlength="80" value="${esc(t.title)}" placeholder="${need ? 'np. Kod na pierwszy przejazd' : 'np. Kod -20% na pierwsze zakupy'}" class="${inputCls}" /></div>
     <div>${fLabel(need ? 'Jaka zniżka?' : 'Zniżka w skrócie', '(widać ją na bilecie)')}<input name="deal" maxlength="12" value="${esc(t.deal)}" placeholder="np. -20%, 2 za 1, 0 zł dostawy" class="${inputCls} font-display font-bold" autocomplete="off" />
-      <div class="flex flex-wrap gap-2 mt-2">${['-10%', '-20%', '2 za 1', '1+1', 'Gratis'].map(d => `<button type="button" data-deal="${d}" class="h-8 px-3 rounded-full bg-zest/60 text-ink text-xs font-bold">${d}</button>`).join('')}</div></div>
+      <div class="flex flex-wrap gap-2 mt-2">${['-10%', '-20%', '2 za 1', '1+1', 'Gratis'].map(d => `<button type="button" data-deal="${d}" class="h-8 px-3 rounded-full bg-brand-50 text-brand-800 text-xs font-semibold">${d}</button>`).join('')}</div></div>
+    ${need ? '' : `<div>${fLabel('Ile mniej więcej oszczędza?', '(zł, opcjonalnie)')}<input name="save" type="number" inputmode="numeric" min="0" max="2000" value="${esc(t.save || '')}" placeholder="np. 15" class="${inputCls}" /></div>`}
     <div>${fLabel('Kategoria')}<select name="category" class="${inputCls}"><option value="">Wybierz…</option>${CATEGORIES.map(c => `<option value="${c.id}" ${t.category === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}</select></div>
     <div>${fLabel('Gdzie?')}<div class="grid grid-cols-2 gap-2">${opt('where', 'online', 'Online', t.where === 'online')}${opt('where', 'local', 'W moim mieście', t.where === 'local')}</div>
       <input name="city" list="cityList" maxlength="40" value="${esc(t.city)}" placeholder="Miasto" class="${inputCls} mt-2 ${t.where === 'local' ? '' : 'hidden'}" autocomplete="off" /></div>
@@ -1058,11 +1251,20 @@ function addHTML(t) {
 }
 function bindAdd(el, L, t) {
   const f = el.querySelector('#addForm');
-  const collect = () => { const d = new FormData(f); ['brand', 'title', 'deal', 'category', 'where', 'city', 'settlement', 'price', 'delivery', 'expires', 'description', 'secret'].forEach(k => { if (d.has(k)) t[k] = String(d.get(k)); }); t.standing = !!(f.standing && f.standing.checked); };
+  const collect = () => { const d = new FormData(f); ['brand', 'title', 'deal', 'save', 'category', 'where', 'city', 'settlement', 'price', 'delivery', 'expires', 'description', 'secret'].forEach(k => { if (d.has(k)) t[k] = String(d.get(k)); }); t.standing = !!(f.standing && f.standing.checked); };
   el.querySelectorAll('[data-deal]').forEach(b => b.onclick = () => { f.deal.value = b.dataset.deal; });
   el.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { collect(); t.type = b.dataset.type; L.refresh(); });
   let touched = !!t.category; f.category.onchange = () => touched = true;
-  f.brand.oninput = () => { const c = BRAND_CAT[norm(f.brand.value)]; if (c && !touched) f.category.value = c; };
+  const bs = el.querySelector('#brandSugg');
+  f.brand.oninput = () => {
+    const v = f.brand.value.trim(), exact = findBrand(v);
+    bs.innerHTML = !v ? '' : exact && norm(exact.n) === norm(v) ? `<span class="inline-flex items-center gap-2 text-xs font-semibold text-green-700">${brandLogo(exact.n, 'w-6 h-6 rounded-md')}Rozpoznano markę: ${esc(exact.n)}</span>`
+      : suggestBrands(v).slice(0, 4).map(b => `<button type="button" data-b="${esc(b.n)}" class="h-8 pl-1 pr-3 rounded-full bg-white border border-line inline-flex items-center gap-1.5 text-xs font-semibold hover:border-brand-300">${brandLogo(b.n, 'w-6 h-6 rounded-full')}${esc(b.n)}</button>`).join('');
+    bs.querySelectorAll('[data-b]').forEach(x => x.onclick = () => { f.brand.value = x.dataset.b; f.brand.oninput(); });
+    icons();
+    const c = (exact && exact.c) || BRAND_CAT[norm(v)]; if (c && !touched) f.category.value = c;
+  };
+  if (f.brand.value) f.brand.oninput();
   f.querySelectorAll('[name=where]').forEach(r => r.onchange = () => { f.city.classList.toggle('hidden', f.where.value !== 'local'); if (f.where.value === 'local') f.city.focus(); });
   f.querySelectorAll('[name=settlement]').forEach(r => r.onchange = () => el.querySelector('[data-price]').classList.toggle('hidden', f.settlement.value !== 'paid'));
   f.delivery.onchange = () => el.querySelector('[data-secret]')?.classList.toggle('hidden', !['code', 'referral', 'voucher'].includes(f.delivery.value));
@@ -1071,7 +1273,7 @@ function bindAdd(el, L, t) {
 }
 async function submitAdd(f, t) {
   const u = me(), need = t.type === 'need';
-  const brand = t.brand.trim(), title = t.title.trim(), description = t.description.trim(), online = t.where !== 'local', city = t.city.trim(), secret = need ? '' : t.secret.trim(), deal = t.deal.trim(), standing = !need && t.standing;
+  const brand = canonicalBrand(t.brand.trim()), title = t.title.trim(), description = t.description.trim(), online = t.where !== 'local', city = t.city.trim(), secret = need ? '' : t.secret.trim(), deal = t.deal.trim(), standing = !need && t.standing;
   const bad = (m, k) => { toast(m); if (k && f[k]) f[k].focus(); };
   if (brand.length < 2) return bad('Podaj markę lub sklep', 'brand');
   if (title.length < 5) return bad('Opisz krótko ofertę (min. 5 znaków)', 'title');
@@ -1097,7 +1299,7 @@ async function submitAdd(f, t) {
   }
   const warn = mod.verdict === 'WARN' || modSecret.verdict === 'WARN';
   const trusted = trustOf(u).level === 'trusted';
-  const o = { id: uid('o'), type: t.type, brand, title, category: t.category, online, city: online ? '' : city, settlement: t.settlement, price: t.settlement === 'paid' ? price : 0, delivery: t.delivery, secret, description, expiresAt, createdAt: Date.now(), ownerId: u.id, status: warn && !trusted ? 'pending' : 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: t.delivery === 'referral' || standing, featured: false, hiddenReason: '', deal, standing };
+  const o = { id: uid('o'), type: t.type, brand, title, category: t.category, online, city: online ? '' : city, settlement: t.settlement, price: t.settlement === 'paid' ? price : 0, delivery: t.delivery, secret, description, expiresAt, createdAt: Date.now(), ownerId: u.id, status: warn && !trusted ? 'pending' : 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: t.delivery === 'referral' || standing, featured: false, hiddenReason: '', deal, standing, save: Math.max(0, Math.min(2000, Math.round(+t.save || 0))) };
   if (standing && !u.available) u.available = true;
   C().offers.unshift(o);
   if (warn) { const m = mod.verdict === 'WARN' ? mod : modSecret; C().flags.unshift({ id: uid('f'), kind: 'offer', refId: o.id, text: `${title} — ${description}${secret ? ' [sejf: ' + secret + ']' : ''}`, authorId: u.id, at: Date.now(), status: 'open', mod: m }); }
@@ -1184,6 +1386,7 @@ function openTx(id) {
         inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); el.querySelector('#chatForm').requestSubmit(); } };
         el.querySelector('#chatForm').onsubmit = e => { e.preventDefault(); const v = inp.value; L.data.draft = ''; sendMsg(id, v); };
       }
+      el.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendMsg(id, b.dataset.quick));
       const box = el.querySelector('#chatBox'); if (box) box.scrollTop = box.scrollHeight;
       const t = getTx(id); if (t && t.unread[me().id]) { t.unread[me().id] = 0; DB.save(); renderHeader(); }
     },
@@ -1192,69 +1395,85 @@ function openTx(id) {
 const secretOf = t => { const o = getOffer(t.offerId); return t.code || (o && o.secret && !o.standing ? o.secret : '') || ''; };
 const safeImg = v => typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
 function txHTML(t) {
-  const m = me(), o = getOffer(t.offerId) || { brand: '?', title: 'Usunięte', settlement: 'free', ownerId: '' }, amGiver = t.giverId === m.id, amOwner = o.ownerId === m.id, other = userOf(amGiver ? t.takerId : t.giverId);
-  const steps = ['Rezerwacja', 'Przekazanie', 'Sprawdzenie', 'Ocena'];
-  const idx = { locked: 0, handed: 2, confirmed: 3, disputed: 2 }[t.status] ?? -1;
-  const stepper = idx < 0 ? '' : `<div class="flex items-center gap-1 px-4 py-2 bg-white border-b border-slate-100">${steps.map((s, i) => `<div class="flex-1"><div class="h-1.5 rounded-full ${i <= idx ? (t.status === 'disputed' ? 'bg-rose-500' : 'bg-brand-600') : 'bg-slate-200'}"></div><div class="mt-1 text-[10px] font-bold ${i <= idx ? 'text-ink' : 'text-slate-400'}">${s}</div></div>`).join('')}</div>`;
-  const paidNote = o.settlement === 'paid' && o.price ? `<p class="text-xs text-slate-500 mt-2">${ic('shield-check', 'w-3.5 h-3.5 inline -mt-0.5 text-brand-700')} Kwota ${fmtPrice(o.price)} – płatność dopiero po sprawdzeniu kodu. Nie płać z góry.</p>` : '';
-  let panel = '';
-  if (t.status === 'ask') {
-    const st = offerState(o);
-    panel = amOwner
-      ? `<div class="font-bold text-ink">${esc(other.name)} pyta o Twoje ogłoszenie 💬</div><p class="text-sm text-slate-600">Odpowiedz w czacie. Gdy się dogadacie, zarezerwuj ofertę dla tej osoby.</p><div class="mt-3">${btn('Zarezerwuj dla tej osoby', `convertAsk('${t.id}')`, 'lock', 'primary')}</div>`
-      : `<div class="font-bold text-ink">Rozmowa przed rezerwacją 💬</div><p class="text-sm text-slate-600">${st === 'active' ? 'Dopytaj o szczegóły. Gdy będziesz gotów – zarezerwuj.' : st === 'away' ? 'Właściciel jest teraz poza dyżurem – odpowie, gdy wróci.' : 'Oferta jest teraz niedostępna.'}</p>${st === 'active' ? `<div class="mt-3">${btn(o.type === 'need' ? 'Mam to – rezerwuję' : 'Chcę skorzystać', `convertAsk('${t.id}')`, 'lock', 'primary')}</div>` : ''}`;
-  } else if (t.status === 'locked') {
-    panel = amGiver
-      ? `<div class="font-bold text-ink">${esc(other.name)} czeka na zniżkę</div><p class="text-sm text-slate-600">Zostało <b data-left="${t.lockedUntil}" data-long="1">${timeLeft(t.lockedUntil, true)}</b> na przekazanie.</p>
-         <div class="mt-3 grid gap-2">${btn(o.secret && !o.standing ? 'Przekaż kod z sejfu' : 'Wyślij kod teraz', `handOver('${t.id}')`, 'send', 'primary')}${btn('Odrzuć rezerwację', `cancelTx('${t.id}')`, '', 'ghost')}</div>${paidNote}`
-      : `<div class="font-bold text-ink">Zarezerwowane dla Ciebie 🔒</div><p class="text-sm text-slate-600">${esc(other.name)} ma <b data-left="${t.lockedUntil}" data-long="1">${timeLeft(t.lockedUntil, true)}</b> na przekazanie i dostał(a) powiadomienie.</p>${paidNote}<div class="mt-3">${btn('Anuluj rezerwację', `cancelTx('${t.id}')`, '', 'ghost')}</div>`;
-  } else if (t.status === 'handed') {
-    const until = (t.handedAt || t.createdAt) + APP.confirmHours * HOUR, secret = secretOf(t), img = safeImg(t.image), vault = !!(secret || img);
-    if (amGiver) panel = `<div class="font-bold text-ink">Przekazane ✔</div><p class="text-sm text-slate-600">Czekamy, aż ${esc(other.name)} sprawdzi zniżkę. Automatyczne zakończenie za <b data-left="${until}" data-long="1">${timeLeft(until, true)}</b>.</p>`;
-    else {
-      const box = `<div class="mt-2 rounded-2xl bg-ink text-white p-3"><div class="text-[11px] text-white/50 font-bold">TWÓJ KOD</div>${secret ? `<div class="font-mono text-lg font-bold break-all select-all text-zest">${esc(secret)}</div><button onclick="copySecret('${t.id}')" class="mt-2 h-9 px-3 rounded-xl bg-white/10 text-sm font-bold">Kopiuj</button>` : ''}${img ? `<img src="${img}" alt="Kod od dawcy" class="mt-2 rounded-xl max-h-72 mx-auto bg-white">` : ''}</div>`;
-      panel = `<div class="font-bold text-ink">${vault ? (t.revealed ? 'Gotowe do użycia' : 'Kod czeka w sejfie 🔐') : 'Zniżka przekazana'}</div>
-        ${vault && !t.revealed ? `<p class="text-sm text-slate-600">Odkryj, gdy możesz go od razu użyć. Odkrycie zapisujemy w dzienniku.</p><div class="mt-3">${btn('Odkryj kod', `revealCode('${t.id}')`, 'lock-keyhole-open', 'dark')}</div>` : vault ? box : ''}
-        ${!vault || t.revealed ? `<p class="text-sm text-slate-600 mt-2">Sprawdź, czy działa. Masz <b data-left="${until}" data-long="1">${timeLeft(until, true)}</b> na zgłoszenie problemu.</p>${paidNote}
-        <div class="mt-3 grid grid-cols-2 gap-2">${btn('Działa', `confirmTx('${t.id}')`, 'circle-check', 'primary')}${btn('Mam problem', `openDispute('${t.id}')`, 'triangle-alert', 'warn')}</div>` : ''}`;
+  const m = me(), o = getOffer(t.offerId) || { id: '', brand: '?', title: 'Ogłoszenie usunięte', settlement: 'free', ownerId: '' };
+  const amGiver = t.giverId === m.id, amOwner = o.ownerId === m.id, other = userOf(amGiver ? t.takerId : t.giverId), se = SETTLEMENTS[o.settlement] || SETTLEMENTS.free;
+  const T = ts => `<b data-left="${ts}" data-long="1">${timeLeft(ts, true)}</b>`;
+  const paid = o.settlement === 'paid' && o.price ? ' Zapłać dopiero po sprawdzeniu kodu.' : '';
+  const small = (l, on, style = 'primary') => `<button onclick="${on}" class="shrink-0 h-9 px-3.5 rounded-lg text-[13px] font-semibold ${style === 'primary' ? 'bg-brand-600 text-white hover:bg-brand-700' : 'bg-white border border-line text-ink hover:bg-cream'}">${l}</button>`;
+  const link = (l, on) => `<button onclick="${on}" class="font-semibold underline underline-offset-2">${l}</button>`;
+  let line = '', tone = 'text-slate-600', icon = 'info', action = '', extra = '';
+  switch (t.status) {
+    case 'ask': {
+      const st = offerState(o); icon = 'message-square';
+      if (amOwner) { line = 'Pytanie o Twoje ogłoszenie'; action = small('Zarezerwuj', `convertAsk('${t.id}')`); }
+      else if (st === 'active') { line = 'Oferta nie jest jeszcze zarezerwowana'; action = small(o.type === 'need' ? 'Rezerwuję' : 'Chcę skorzystać', `convertAsk('${t.id}')`); }
+      else line = st === 'away' ? 'Właściciel jest teraz niedostępny' : 'Oferta jest teraz niedostępna';
+      break;
     }
-  } else if (t.status === 'confirmed') {
-    const secret = secretOf(t);
-    panel = t.ratings[m.id] ? `<div class="font-bold text-ink">Wymiana zakończona ✅</div><p class="text-sm text-slate-600">Dzięki za uczciwą wymianę!</p>${!amGiver && secret ? `<p class="mt-2 text-xs text-slate-500 font-mono break-all">Kod: ${esc(secret)}</p>` : ''}`
-      : `<div class="font-bold text-ink">Oceń ${esc(other.name)}</div><div class="flex gap-1 mt-2">${[1, 2, 3, 4, 5].map(n => `<button onclick="rateTx('${t.id}',${n})" class="p-1 text-amber-400" aria-label="${n} gwiazdek">${ic('star', 'w-9 h-9 fill-current')}</button>`).join('')}</div>`;
-  } else if (t.status === 'disputed') {
-    panel = `<div class="font-bold text-rose-700">Problem zgłoszony</div><p class="text-sm text-slate-600">Administrator sprawdzi czat i dziennik. Jeśli ktoś złamał Regulamin, jego konto zostanie zablokowane. Ulgowo nie dochodzi roszczeń między użytkownikami. Nie przelewaj żadnych pieniędzy.</p>`;
-  } else panel = `<div class="font-bold text-ink">${t.status === 'expired' ? 'Rezerwacja wygasła' : 'Wymiana zamknięta'}</div><p class="text-sm text-slate-600">${esc(t.cancelReason || 'Oferta wróciła na listę.')}</p>`;
-  const EV = { ask: 'Rozpoczęto rozmowę', locked: 'Rezerwacja oferty', handed: 'Dawca przekazał zniżkę', revealed: 'Biorca odkrył kod z sejfu', confirmed: 'Biorca potwierdził: działa', auto_confirmed: 'Automatyczne zakończenie (48 h)', disputed: 'Zgłoszono problem', cancelled: 'Anulowano', expired: 'Rezerwacja wygasła', resolved: 'Decyzja administratora', mod_cancel: 'Anulowano przez administratora' };
+    case 'locked':
+      icon = 'timer'; tone = 'text-amber-700';
+      if (amGiver) { line = `Zarezerwowane – zostało ${T(t.lockedUntil)} na przekazanie · ${link('Odrzuć', `cancelTx('${t.id}')`)}`; action = small(o.secret && !o.standing ? 'Przekaż kod' : 'Wyślij kod', `handOver('${t.id}')`); }
+      else line = `Zarezerwowane dla Ciebie · ${esc(other.name)} ma ${T(t.lockedUntil)} na przekazanie · ${link('Anuluj', `cancelTx('${t.id}')`)}`;
+      break;
+    case 'handed': {
+      const until = (t.handedAt || t.createdAt) + APP.confirmHours * HOUR, secret = secretOf(t), img = safeImg(t.image), vault = !!(secret || img);
+      if (amGiver) { line = `Przekazane – czekamy na potwierdzenie (${T(until)})`; icon = 'check'; }
+      else if (vault && !t.revealed) { line = 'Kod czeka w sejfie – odkryj go, gdy możesz z niego skorzystać'; icon = 'lock-keyhole'; tone = 'text-brand-700'; action = small('Odkryj kod', `revealCode('${t.id}')`); }
+      else {
+        line = `Sprawdź kod – masz ${T(until)} na zgłoszenie problemu.${paid}`; icon = 'shield-check';
+        extra = (vault ? codeCard(t, secret, img) : '') + `<div class="mt-2 grid grid-cols-2 gap-2"><button onclick="confirmTx('${t.id}')" class="h-9 rounded-lg bg-brand-600 text-white text-[13px] font-semibold">Działa – zakończ</button><button onclick="openDispute('${t.id}')" class="h-9 rounded-lg border border-line bg-white text-[13px] font-semibold">Zgłoś problem</button></div>`;
+      }
+      break;
+    }
+    case 'confirmed': {
+      const secret = secretOf(t), img = safeImg(t.image);
+      icon = 'circle-check'; tone = 'text-green-700';
+      if (!t.ratings[m.id]) { line = `Wymiana zakończona. Polecasz ${esc(other.name)}?`; extra = `<div class="mt-2 grid grid-cols-2 gap-2"><button onclick="rateTx('${t.id}',true)" class="h-9 rounded-lg border border-green-200 bg-green-50 text-green-800 text-[13px] font-semibold inline-flex items-center justify-center gap-1.5">${ic('thumbs-up', 'w-4 h-4')}Polecam</button><button onclick="rateTx('${t.id}',false)" class="h-9 rounded-lg border border-line bg-white text-slate-700 text-[13px] font-semibold inline-flex items-center justify-center gap-1.5">${ic('thumbs-down', 'w-4 h-4')}Nie polecam</button></div>`; }
+      else line = 'Wymiana zakończona – dziękujemy za opinię';
+      if (!amGiver && (secret || img)) extra += codeCard(t, secret, img);
+      break;
+    }
+    case 'disputed': line = 'Zgłoszono problem – administrator sprawdza rozmowę. Nie przelewaj pieniędzy.'; icon = 'triangle-alert'; tone = 'text-rose-700'; break;
+    default: line = t.status === 'expired' ? 'Rezerwacja wygasła – oferta wróciła na listę' : esc(t.cancelReason || 'Wymiana zamknięta'); icon = 'circle-slash'; tone = 'text-slate-500';
+  }
   const canChat = ['ask', 'locked', 'handed', 'disputed', 'confirmed'].includes(t.status);
-  const msgs = t.messages.map(x => {
-    const mine = x.from === m.id;
-    if (x.state === 'blocked') return mine ? `<div class="flex justify-end"><div class="max-w-[85%] px-3 py-2 rounded-2xl bg-rose-50 text-rose-800 ring-1 ring-rose-200 text-sm"><div class="font-bold text-xs flex items-center gap-1">${ic('shield-x', 'w-3.5 h-3.5')}Nie wysłano</div><div class="line-through opacity-70 break-words">${esc(x.text)}</div><div class="text-xs mt-1">${esc(x.mod?.userMessage || '')}</div></div></div>` : '';
-    if (x.from === 'system') return `<div class="text-center"><span class="inline-block text-[11px] text-slate-500 bg-white rounded-full px-3 py-1 ring-1 ring-slate-200">${esc(x.text)}</span></div>`;
-    return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[82%]">
-      ${x.state === 'warned' && !mine ? `<div class="mb-1 text-[11px] font-bold text-amber-800 bg-amber-50 rounded-xl px-2.5 py-1.5 flex gap-1">${ic('triangle-alert', 'w-3.5 h-3.5 shrink-0')}Ulgowo: ${esc((x.mod?.reasons || [])[0] || 'ta wiadomość może być próbą oszustwa')}</div>` : ''}
-      <div class="px-3.5 py-2 rounded-2xl text-[15px] leading-snug ${mine ? 'bg-brand-600 text-white rounded-br-md' : 'bg-white text-slate-800 ring-1 ring-slate-200 rounded-bl-md'}"><div class="whitespace-pre-line break-words">${esc(x.text)}</div><div class="text-[10px] mt-0.5 text-right ${mine ? 'text-white/60' : 'text-slate-400'}">${fmtTime(x.at)}</div></div></div></div>`;
-  }).join('');
   return `
-  <div class="flex items-center gap-2 px-3 py-2.5 border-b border-slate-100">
+  <div class="flex items-center gap-1 px-2 h-14 border-b border-line shrink-0">
     ${iconBtn('arrow-left', 'closeModal()', 'Wróć')}
-    <button onclick="openUser('${other.id}')" class="flex items-center gap-2 min-w-0 flex-1 text-left">${avatar(other, 'w-10 h-10')}<div class="min-w-0"><div class="font-bold text-ink flex items-center gap-1"><span class="truncate">${esc(other.name)}</span>${trustIcon(other)}</div><div class="text-xs text-slate-500 truncate">${esc(o.brand)} · ${esc(o.title)}</div></div></button>
-    ${pill(TXSTATUS[t.status].label, TXSTATUS[t.status].cls)}
-    ${iconBtn('flag', `openReport('user','${other.id}','${t.id}')`, 'Zgłoś')}
+    <button onclick="openUser('${other.id}')" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">${avatar(other, 'w-9 h-9 text-xs')}<div class="min-w-0"><div class="text-[15px] font-semibold flex items-center gap-1"><span class="truncate">${esc(other.name)}</span>${trustIcon(other)}</div><div class="text-xs text-slate-500 truncate">${recLine(other)}</div></div></button>
+    ${iconBtn('flag', `openReport('user','${other.id}','${t.id}')`, 'Zgłoś użytkownika')}
   </div>
-  ${stepper}
-  <div class="flex-1 min-h-0 overflow-y-auto bg-cream" id="chatBox">
-    <div class="m-3 rounded-2xl bg-white ring-1 ring-black/5 p-4">${panel}</div>
-    <details class="mx-3 mb-2 text-xs text-slate-500"><summary class="cursor-pointer font-semibold">Dziennik (${t.events.length})</summary><div class="mt-1 space-y-0.5">${t.events.map(e => `<div>${fmtDT(e.at)} · ${EV[e.type] || e.type}</div>`).join('')}</div></details>
-    <div class="px-3 pb-3 space-y-2">
-      <div class="text-center"><span class="inline-flex items-center gap-1 text-[11px] text-slate-500 bg-white rounded-full px-3 py-1 ring-1 ring-slate-200">${ic('scan-eye', 'w-3 h-3')}Czat chroniony – AI blokuje próby wyłudzeń</span></div>
-      ${msgs}
-      ${t._typing ? `<div class="flex"><div class="px-4 py-3 rounded-2xl bg-white ring-1 ring-slate-200 flex gap-1"><span class="dot w-2 h-2 rounded-full bg-slate-400"></span><span class="dot w-2 h-2 rounded-full bg-slate-400"></span><span class="dot w-2 h-2 rounded-full bg-slate-400"></span></div></div>` : ''}
+  <div class="px-3 py-2.5 border-b border-line bg-white shrink-0">
+    <div class="flex items-center gap-3">
+      <button onclick="openDetail('${o.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">${brandLogo(o.brand, 'w-11 h-11 rounded-lg')}<div class="min-w-0"><div class="text-sm font-semibold truncate">${esc(o.title)}</div><div class="text-xs text-slate-500 truncate"><b class="text-brand-700">${esc(dealOf(o))}</b> · ${se.label}${o.settlement === 'paid' && o.price ? ' ' + fmtPrice(o.price) : ''}</div></div></button>
+      ${action}
     </div>
+    ${line ? `<div class="mt-2 flex items-start gap-1.5 text-xs leading-snug ${tone}">${ic(icon, 'w-3.5 h-3.5 mt-px shrink-0')}<span>${line}</span></div>` : ''}
+    ${extra}
   </div>
-  ${canChat ? `<form id="chatForm" class="flex items-end gap-2 px-3 pt-2 border-t border-slate-100" style="padding-bottom:max(.6rem, env(safe-area-inset-bottom))">
-    <textarea id="chatInput" rows="1" maxlength="500" placeholder="Wiadomość…" class="flex-1 resize-none rounded-2xl border border-slate-200 px-4 py-3 text-base outline-none focus:ring-2 focus:ring-brand-600 max-h-32"></textarea>
-    <button class="w-12 h-12 rounded-2xl bg-brand-600 text-white grid place-items-center shrink-0" aria-label="Wyślij">${ic('send', 'w-5 h-5')}</button></form>` : ''}`;
+  <div id="chatBox" class="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1.5 bg-cream">${renderMessages(t, m)}</div>
+  ${canChat ? `<form id="chatForm" class="flex items-end gap-2 px-2 pt-2 border-t border-line bg-white shrink-0" style="padding-bottom:max(.5rem, env(safe-area-inset-bottom))">
+    <textarea id="chatInput" rows="1" maxlength="500" placeholder="Napisz wiadomość…" aria-label="Wiadomość" class="flex-1 resize-none rounded-2xl bg-cream px-4 py-2.5 text-[15px] leading-snug outline-none focus:bg-white focus:ring-2 focus:ring-brand-200 max-h-32"></textarea>
+    <button class="w-10 h-10 mb-0.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white grid place-items-center shrink-0" aria-label="Wyślij">${ic('send-horizontal', 'w-[18px] h-[18px]')}</button></form>` : ''}`;
+}
+function codeCard(t, secret, img) {
+  return `<div class="mt-2 rounded-xl border border-dashed border-brand-300 bg-brand-50 p-2.5">${secret ? `<div class="flex items-center gap-2"><span class="font-mono text-[15px] font-bold text-brand-900 break-all select-all flex-1">${esc(secret)}</span><button onclick="copySecret('${t.id}')" class="shrink-0 h-8 px-3 rounded-lg bg-white border border-brand-200 text-xs font-semibold text-brand-700">Kopiuj</button></div>` : ''}${img ? `<img src="${img}" alt="Kod od drugiej osoby" class="${secret ? 'mt-2' : ''} rounded-lg max-h-64 mx-auto bg-white">` : ''}</div>`;
+}
+const QUICK_REPLIES = ['Czy oferta jest aktualna?', 'Kiedy możesz przekazać kod?', 'Dziękuję!'];
+function renderMessages(t, m) {
+  const today = new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
+  let out = `<div class="text-center text-[11px] text-slate-400 pb-2">${ic('shield-check', 'w-3 h-3 inline -mt-0.5')} Rozmowa chroniona · nigdy nie podawaj BLIK, haseł ani danych karty</div>`, lastDay = '';
+  t.messages.forEach(x => {
+    const day = new Date(x.at).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' });
+    if (day !== lastDay) { out += `<div class="text-center text-[11px] font-medium text-slate-400 py-1">${day === today ? 'Dziś' : day}</div>`; lastDay = day; }
+    const mine = x.from === m.id;
+    if (x.from === 'system') { out += `<div class="text-center py-1"><span class="inline-block text-xs text-slate-500 bg-white border border-line rounded-full px-3 py-1">${esc(x.text)}</span></div>`; return; }
+    if (x.state === 'blocked') { if (mine) out += `<div class="flex justify-end"><div class="max-w-[80%] rounded-2xl rounded-br-md border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm text-rose-800"><div class="line-through opacity-70 break-words">${esc(x.text)}</div><div class="text-xs mt-1">Nie wysłano: ${esc((x.mod?.reasons || [])[0] || 'naruszenie zasad')}</div></div></div>`; return; }
+    out += `<div class="flex ${mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[80%]">${x.state === 'warned' && !mine ? `<div class="mb-1 text-xs text-amber-700 flex gap-1">${ic('triangle-alert', 'w-3.5 h-3.5 shrink-0 mt-px')}<span>${esc((x.mod?.reasons || [])[0] || 'Uważaj na tę wiadomość')}</span></div>` : ''}<div class="px-3.5 py-2 rounded-2xl text-[15px] leading-snug ${mine ? 'bg-brand-600 text-white rounded-br-md' : 'bg-white text-ink border border-line rounded-bl-md'}"><span class="whitespace-pre-line break-words">${esc(x.text)}</span><span class="ml-2 inline-block align-bottom text-[10px] ${mine ? 'text-white/70' : 'text-slate-400'}">${fmtTime(x.at)}</span></div></div></div>`;
+  });
+  if (t._typing) out += `<div class="flex"><div class="px-4 py-3 rounded-2xl rounded-bl-md bg-white border border-line flex gap-1"><span class="dot w-2 h-2 rounded-full bg-slate-400"></span><span class="dot w-2 h-2 rounded-full bg-slate-400"></span><span class="dot w-2 h-2 rounded-full bg-slate-400"></span></div></div>`;
+  if (!t.messages.some(x => x.from === m.id) && ['ask', 'locked'].includes(t.status)) out += `<div class="pt-3 flex flex-wrap justify-center gap-2">${QUICK_REPLIES.map(q => `<button type="button" data-quick="${esc(q)}" class="h-8 px-3 rounded-full bg-white border border-line text-[13px] text-slate-700 hover:border-brand-300">${esc(q)}</button>`).join('')}</div>`;
+  return out;
 }
 function txEvent(t, type, by = me()?.id) { t.events.push({ at: Date.now(), type, by }); }
 function sysMsg(t, text) { t.messages.push({ id: uid('m'), from: 'system', text, at: Date.now(), state: 'ok' }); }
@@ -1323,15 +1542,29 @@ function cancelTx(id, reason) {
   const other = t.giverId === m.id ? t.takerId : t.giverId; notice(other, 'Wymiana anulowana', `${m.name} anulował(a) wymianę.`, 'tx', { txId: t.id });
   refreshTx(); toast('Anulowano – oferta wróciła na listę');
 }
-function rateTx(id, stars) {
-  const t = getTx(id), m = me(), target = t.giverId === m.id ? t.takerId : t.giverId;
-  openModal(() => mHead(`Ocena: ${'★'.repeat(stars)}`, 'Dodaj krótki komentarz (opcjonalnie)') + mBody(`<textarea id="rateC" maxlength="200" rows="3" class="w-full rounded-2xl border border-slate-200 p-3 text-base outline-none focus:ring-2 focus:ring-brand-600" placeholder="np. Szybko i uczciwie!"></textarea>`) + mFoot(`<div class="pb-1">${btn('Zapisz ocenę', '', 'check', 'primary')}</div>`), {
-    after: el => el.querySelector('button.w-full').onclick = () => {
-      const c = el.querySelector('#rateC').value.trim();
-      if (c && moderateLocal(c).verdict === 'BLOCK') return toast('Komentarz zawiera niedozwolone treści');
-      t.ratings[m.id] = stars; const u = C().users[target]; if (u) { u.ratingSum += stars; u.ratingCount++; }
-      C().ratings.unshift({ id: uid('rt'), txId: t.id, targetId: target, by: m.id, stars, comment: c, at: Date.now() });
-      closeModal(); refreshTx(); toast('Dziękujemy za ocenę!');
+function rateTx(id, positive) {
+  const t = getTx(id), m = me(), target = t.giverId === m.id ? t.takerId : t.giverId, o = getOffer(t.offerId) || {};
+  let pos = !!positive;
+  openModal(L => mHead(`Opinia o ${esc(userOf(target).name)}`) + mBody(`
+    <div class="grid grid-cols-2 gap-2">
+      <button data-v="1" class="h-12 rounded-xl border text-sm font-semibold inline-flex items-center justify-center gap-2 ${pos ? 'border-green-300 bg-green-50 text-green-800' : 'border-line text-slate-600'}">${ic('thumbs-up', 'w-5 h-5')}Polecam</button>
+      <button data-v="0" class="h-12 rounded-xl border text-sm font-semibold inline-flex items-center justify-center gap-2 ${!pos ? 'border-rose-300 bg-rose-50 text-rose-800' : 'border-line text-slate-600'}">${ic('thumbs-down', 'w-5 h-5')}Nie polecam</button>
+    </div>
+    <label class="block mt-4 text-sm font-semibold mb-1.5">Komentarz <span class="font-normal text-slate-400">(widoczny w profilu)</span></label>
+    <textarea id="rateC" maxlength="200" rows="3" class="w-full rounded-xl border border-line p-3 text-base outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100" placeholder="${pos ? 'np. Szybko i bez problemów' : 'Co poszło nie tak?'}">${esc(L.data.c || '')}</textarea>`) + mFoot(`<div class="pb-1" data-save>${btn('Wystaw opinię', '', '', 'primary')}</div>`), {
+    data: {},
+    after: (el, L) => {
+      el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { L.data.c = el.querySelector('#rateC').value; pos = b.dataset.v === '1'; L.refresh(); });
+      el.querySelector('[data-save] button').onclick = () => {
+        const c = el.querySelector('#rateC').value.trim();
+        if (c && moderateLocal(c).verdict === 'BLOCK') return toast('Komentarz zawiera niedozwolone treści');
+        if (!pos && c.length < 5) return toast('Napisz krótko, co poszło nie tak');
+        if (t.ratings[m.id]) return closeModal();
+        t.ratings[m.id] = pos ? 1 : -1;
+        const u = C().users[target]; if (u) { if (pos) u.recPos = (u.recPos || 0) + 1; else u.recNeg = (u.recNeg || 0) + 1; }
+        C().ratings.unshift({ id: uid('rt'), txId: t.id, targetId: target, by: m.id, positive: pos, comment: c, offer: `${o.brand || ''} · ${o.title || ''}`, at: Date.now() });
+        closeModal(); refreshTx(); toast('Dziękujemy za opinię');
+      };
     },
   });
 }
@@ -1371,7 +1604,7 @@ function simulateCounterparty(t, ev) {
   if (ev === 'ask') { typing(800); say(otherIsGiver ? 'Cześć! Tak, aktualne 🙂 Kliknij „Chcę skorzystać”, a od razu wyślę kod.' : 'Hej! Super, chętnie skorzystam 🙏', 2300); }
   if (ev === 'start' && otherIsGiver) { typing(900); say('Cześć! 👋 Już generuję kod…', 2600, tx => { if (tx.status === 'locked') { const o = getOffer(tx.offerId); applyHanded(tx, otherId, !o?.secret || o?.standing ? { code: 'DEMO-' + (1000 + Math.floor(Math.random() * 8999)) } : {}); } }); }
   if (ev === 'start' && !otherIsGiver) { typing(900); say('Super, dziękuję! 🙏 Jak mi to przekażesz?', 2400); }
-  if (ev === 'handed' && !otherIsGiver) { typing(1200); say('Mam! Sprawdzam…', 2600); say('Działa, dzięki wielkie! ⭐', 5200, tx => { if (tx.status === 'handed') { finishTx(tx, 'confirmed'); tx.events[tx.events.length - 1].by = otherId; tx.ratings[otherId] = 5; const u = C().users[m.id]; u.ratingSum += 5; u.ratingCount++; C().ratings.unshift({ id: uid('rt'), txId: tx.id, targetId: m.id, by: otherId, stars: 5, comment: 'Błyskawicznie i uczciwie, polecam!', at: Date.now() }); } }); }
+  if (ev === 'handed' && !otherIsGiver) { typing(1200); say('Mam! Sprawdzam…', 2600); say('Działa, dzięki wielkie! ⭐', 5200, tx => { if (tx.status === 'handed') { finishTx(tx, 'confirmed'); tx.events[tx.events.length - 1].by = otherId; tx.ratings[otherId] = 1; const u = C().users[m.id]; u.recPos = (u.recPos || 0) + 1; const o2 = getOffer(tx.offerId) || {}; C().ratings.unshift({ id: uid('rt'), txId: tx.id, targetId: m.id, by: otherId, positive: true, comment: 'Błyskawicznie i uczciwie, polecam!', offer: `${o2.brand || ''} · ${o2.title || ''}`, at: Date.now() }); } }); }
   if (ev === 'reply' && otherIsGiver && t.status === 'handed') { typing(800); say('Daj znać, czy zadziałało 🙂', 2200); }
 }
 // DEMO: ktoś rezerwuje Twoją ofertę → alert jak powiadomienie 24/7
@@ -1394,25 +1627,37 @@ function showIncoming(t) {
     <div class="flex items-center gap-3"><span class="relative w-12 h-12 rounded-2xl bg-zest text-ink grid place-items-center shrink-0">${ic('bell-ring', 'w-6 h-6')}<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-rose-500 animate-ping"></span></span>
     <div class="min-w-0 flex-1"><div class="font-extrabold">Ktoś chce skorzystać!</div><div class="text-sm text-white/70 truncate">${esc(u.name)} · ${esc(o.title)}</div></div></div>
     <div class="mt-2 text-xs text-white/60">Masz <b class="text-zest" data-left="${t.lockedUntil}" data-long="1">${timeLeft(t.lockedUntil, true)}</b> na wysłanie kodu.</div>
-    <div class="grid grid-cols-2 gap-2 mt-3"><button data-a="later" class="h-11 rounded-xl bg-white/10 font-bold text-sm">Później</button><button data-a="go" class="h-11 rounded-xl bg-zest text-ink font-extrabold text-sm">Wyślij kod</button></div></div>`;
+    <div class="grid grid-cols-2 gap-2 mt-3"><button data-a="later" class="h-11 rounded-xl bg-white/10 font-bold text-sm">Później</button><button data-a="go" class="h-11 rounded-xl bg-white text-ink font-bold text-sm">Wyślij kod</button></div></div>`;
   document.body.appendChild(el); icons();
   el.querySelector('[data-a=later]').onclick = () => el.remove();
   el.querySelector('[data-a=go]').onclick = () => { el.remove(); openTx(t.id); handOver(t.id); };
   setTimeout(() => el.remove(), 90000);
 }
+const lastAt = t => Math.max(t.createdAt, ...t.messages.map(x => x.at), ...t.events.map(e => e.at));
+function shortTime(ts) { const d = new Date(ts); return d.toDateString() === new Date().toDateString() ? fmtTime(ts) : d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }); }
+function actionText(t, u) {
+  if (t.status === 'locked' && t.giverId === u.id) return 'Ktoś czeka na kod – wyślij';
+  if (t.status === 'handed' && t.takerId === u.id) return 'Kod czeka – sprawdź go';
+  if (t.status === 'confirmed' && !t.ratings[u.id]) return 'Wystaw opinię';
+  return '';
+}
 function openTxList() {
   closeAllModals();
-  const u = me(); if (!u) return openAuth('login', 'Zaloguj się, aby zobaczyć swoje wymiany.');
+  const u = me(); if (!u) return openAuth('login', 'Zaloguj się, aby zobaczyć wiadomości.');
   openModal(() => {
-    const list = myTxs().sort((a, b) => (needsMyAction(b) - needsMyAction(a)) || b.createdAt - a.createdAt);
-    return mHead('Czat i wymiany') + mBody(list.length ? list.map(t => {
-      const o = getOffer(t.offerId) || { brand: '?', title: '—' }, other = userOf(t.giverId === u.id ? t.takerId : t.giverId), last = [...t.messages].reverse().find(x => x.state !== 'blocked'), act = needsMyAction(t), un = t.unread[u.id] || 0;
-      return `<button onclick="openTx('${t.id}')" class="w-full flex items-center gap-3 p-2.5 rounded-2xl hover:bg-slate-50 text-left">
-        <div class="relative">${brandBadge(o.brand, 'w-12 h-12 text-sm')}${act || un ? '<span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-500 ring-2 ring-white"></span>' : ''}</div>
-        <div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="font-bold text-slate-900 truncate">${esc(o.title)}</span></div>
-        <div class="text-xs text-slate-500 truncate">${t.status === 'ask' ? 'Rozmowa' : t.giverId === u.id ? 'Dajesz' : 'Dostajesz'} · ${esc(other.name)}</div>
-        <div class="text-sm truncate ${act ? 'font-bold text-brand-800' : 'text-slate-500'}">${act ? 'Twój ruch →' : last ? esc(last.text) : ''}</div></div>${pill(TXSTATUS[t.status].label, TXSTATUS[t.status].cls)}</button>`;
-    }).join('') : `<div class="text-center py-10"><div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 grid place-items-center text-slate-400">${ic('arrow-left-right', 'w-7 h-7')}</div><h4 class="mt-3 font-extrabold">Brak rozmów</h4><p class="text-sm text-slate-500">Kliknij „Zapytaj” lub „Chcę skorzystać” przy ofercie.</p></div>`);
+    const list = myTxs().sort((a, b) => lastAt(b) - lastAt(a));
+    return mHead('Wiadomości') + `<div class="flex-1 min-h-0 overflow-y-auto">${list.length ? list.map(t => {
+      const o = getOffer(t.offerId) || { brand: '?', title: 'Ogłoszenie usunięte' }, other = userOf(t.giverId === u.id ? t.takerId : t.giverId);
+      const last = [...t.messages].reverse().find(x => x.from !== 'system' && (x.state !== 'blocked' || x.from === u.id)), un = t.unread[u.id] || 0, act = actionText(t, u);
+      const preview = act ? `<span class="text-brand-700 font-semibold">${act}</span>` : last ? esc((last.from === u.id ? 'Ty: ' : '') + last.text) : `<span class="text-slate-400">${TXSTATUS[t.status].label}</span>`;
+      return `<button onclick="openTx('${t.id}')" class="w-full flex items-center gap-3 px-4 py-3 border-b border-line text-left hover:bg-cream">
+        <div class="relative shrink-0">${brandLogo(o.brand, 'w-12 h-12 rounded-xl')}<span class="absolute -bottom-1 -right-1 rounded-full ring-2 ring-white">${avatar(other, 'w-6 h-6 text-[9px]')}</span></div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2"><span class="text-[15px] truncate ${un ? 'font-bold' : 'font-semibold'}">${esc(other.name)}</span><span class="ml-auto text-xs text-slate-400 shrink-0">${shortTime(lastAt(t))}</span></div>
+          <div class="text-xs text-slate-500 truncate">${esc(o.title)}</div>
+          <div class="flex items-center gap-2 mt-0.5"><span class="text-sm truncate flex-1 ${un ? 'text-ink font-semibold' : 'text-slate-500'}">${preview}</span>${un ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-brand-600 text-white text-[11px] font-bold grid place-items-center">${un}</span>` : ''}</div>
+        </div></button>`;
+    }).join('') : `<div class="px-6 py-14 text-center"><div class="w-14 h-14 mx-auto rounded-2xl bg-cream grid place-items-center text-slate-400">${ic('message-square', 'w-6 h-6')}</div><h4 class="mt-3 font-semibold">Brak wiadomości</h4><p class="text-sm text-slate-500 mt-1">Kliknij „Napisz” przy ogłoszeniu, aby zapytać o szczegóły.</p></div>`}</div>`;
   }, { kind: 'txlist' });
 }
 
@@ -1530,7 +1775,7 @@ function renderAdmin() {
       ${pendingOffers.length ? `<h3 class="font-extrabold text-slate-900 mt-6 mb-2">Oferty w weryfikacji</h3><p class="text-sm text-slate-500 mb-2">Decyzje podejmiesz w zakładce „Flagi AI”.</p>` : ''}
       <h3 class="font-extrabold text-slate-900 mt-6 mb-2">Odwołania</h3>${appeals.length ? appeals.map(a => { const u = userOf(a.userId); return `<div class="rounded-2xl bg-white border border-slate-200 p-4 mb-3"><div class="font-bold">${esc(u.name)} ${levelBadge(u, true)}</div><p class="text-sm text-slate-600 mt-1">„${esc(a.text)}”</p><div class="text-xs text-slate-400">${timeAgo(a.at)} · powód blokady: ${esc(u.statusReason || '')}</div><div class="mt-3 flex flex-wrap gap-2">${aBtn('Uwzględnij – przywróć konto', `adminAppeal('${a.id}',true)`, 'user-check', 'primary')}${aBtn('Odrzuć odwołanie', `adminAppeal('${a.id}',false)`, 'x', 'ghost')}</div></div>`; }).join('') : empty('Brak odwołań')}`;
   } else if (adminState.tab === 'ai') {
-    body = `<div class="grid lg:grid-cols-[1fr,380px] gap-4 items-start"><div>${openFlags.length ? openFlags.map(f => flagCard(f)).join('') : empty('Brak flag do decyzji 🎉')}</div>${aiTester()}</div>`;
+    body = `<div class="grid lg:grid-cols-[1fr_380px] gap-4 items-start"><div>${openFlags.length ? openFlags.map(f => flagCard(f)).join('') : empty('Brak flag do decyzji 🎉')}</div>${aiTester()}</div>`;
   } else if (adminState.tab === 'disputes') {
     body = `<p class="text-sm text-slate-500 mb-3">Ulgowo nie rozstrzyga roszczeń między użytkownikami. Twoje narzędzia: ostrzeżenie, blokada konta, zamknięcie zgłoszenia.</p>` + (disputes.length ? disputes.map(t => { const o = getOffer(t.offerId) || { title: '?' }, g = userOf(t.giverId), k = userOf(t.takerId);
       return `<div class="rounded-2xl bg-white border border-amber-300 p-4 mb-3"><div class="font-bold text-slate-900">${esc(o.title)}</div>
@@ -1662,7 +1907,7 @@ function openFilters() {
       <div>${fLabel('Zasady')}<div class="flex flex-wrap gap-2">${ch('settlement', '', 'Wszystkie')}${Object.entries(SETTLEMENTS).map(([k, s]) => ch('settlement', k, s.label)).join('')}</div></div>
       <div>${fLabel('Ważność')}<div class="flex flex-wrap gap-2">${ch('ending', false, 'Dowolna')}${ch('ending', true, 'Kończą się w 3 dni')}</div></div>
       <div>${fLabel('Kolejność')}<div class="flex flex-wrap gap-2">${ch('sort', 'new', 'Najnowsze')}${ch('sort', 'ending', 'Kończą się')}${ch('sort', 'trust', 'Najbardziej zaufani')}</div></div></div>`)
-      + mFoot(`<div class="grid grid-cols-[auto,1fr] gap-2 pb-1"><button type="button" data-clear class="h-12 px-5 rounded-2xl bg-slate-100 font-bold">Wyczyść</button><button type="button" data-apply class="h-12 rounded-2xl bg-brand-700 text-white font-bold">Pokaż ${n} ${plural(n, 'wynik', 'wyniki', 'wyników')}</button></div>`);
+      + mFoot(`<div class="grid grid-cols-[auto_1fr] gap-2 pb-1"><button type="button" data-clear class="h-12 px-5 rounded-2xl bg-slate-100 font-bold">Wyczyść</button><button type="button" data-apply class="h-12 rounded-2xl bg-brand-700 text-white font-bold">Pokaż ${n} ${plural(n, 'wynik', 'wyniki', 'wyników')}</button></div>`);
   }, {
     after: (el, L) => {
       el.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { const v = b.dataset.val; t[b.dataset.set] = v === 'true' ? true : v === 'false' ? false : v; L.refresh(); });
@@ -1679,21 +1924,22 @@ function openFilters() {
 function openPage(title, html) { openModal(() => mHead(title) + mBody(`<div class="doc">${html}</div>`), { wide: true }); }
 function openSafety() {
   closeAllModals();
-  const item = (icon, t, d) => `<div class="flex gap-3 py-3 border-b border-slate-100 last:border-0"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center shrink-0">${ic(icon, 'w-5 h-5')}</span><div><div class="font-bold text-ink">${t}</div><div class="text-sm text-slate-600">${d}</div></div></div>`;
-  openModal(() => mHead('Jak to działa') + mBody(`
-    <div class="grid grid-cols-3 gap-2 text-center">
-      ${[['search', 'Znajdź zniżkę', 'bg-zest text-ink'], ['lock', 'Zarezerwuj na 15 min', 'bg-brand-600 text-white'], ['circle-check', 'Odbierz kod i oceń', 'bg-ink text-zest']].map(([i, l, c]) => `<div class="rounded-2xl bg-cream p-3"><div class="w-11 h-11 mx-auto rounded-2xl ${c} grid place-items-center">${ic(i, 'w-5 h-5')}</div><div class="mt-2 text-xs font-bold text-ink">${l}</div></div>`).join('')}
-    </div>
-    <h4 class="mt-5 font-extrabold text-ink">Jak dbamy o bezpieczeństwo</h4>
-    ${item('badge-check', 'Tylko zweryfikowane konta', 'Wymieniać się mogą osoby z potwierdzonym e-mailem i telefonem.')}
-    ${item('gauge', 'Trust Score i limity', 'Każdy ma wynik zaufania 0–100. Nowe konta mają niskie limity, Zaufani Dawcy – wyższe.')}
-    ${item('lock', 'Rezerwacja na 15 minut', 'Po kliknięciu „Chcę skorzystać” oferta jest tylko Twoja.')}
-    ${item('lock-keyhole', 'Sejf na kody', 'Kod jest ukryty do chwili przekazania, a każde odkrycie trafia do dziennika.')}
-    ${item('scan-eye', 'Nadzór AI nad treściami', 'Ogłoszenia, wiadomości i nicki są sprawdzane. Blokujemy prośby o BLIK, hasła, dane kart, fałszywe linki, wulgaryzmy i przedpłaty.')}
-    ${item('timer-reset', '48 godzin na sprawdzenie', 'Za opłatą płacisz dopiero po sprawdzeniu kodu – nigdy z góry.')}
-    ${item('flag', 'Zgłoszenia i blokady', `Po ${APP.reportThreshold} zgłoszeniach od różnych osób oferta lub konto są od razu blokowane do sprawdzenia przez administratora.`)}
-    <div class="mt-4">${info('info', '<b>Ważne:</b> dokładamy wszelkich starań, aby wymiany przebiegały bezpiecznie. Ulgowo łączy użytkowników, ale <b>nie jest stroną wymian i nie dochodzi roszczeń między użytkownikami</b>. Gdy ktoś łamie zasady, możemy zablokować jego konto i ogłoszenia oraz – na żądanie uprawnionych organów – przekazać dziennik wymiany.', 'bg-cream text-ink ring-1 ring-black/5')}</div>
-    <div class="mt-3">${info('triangle-alert', '<b>Ulgowo nigdy nie poprosi Cię o BLIK, hasło ani dane karty</b> i nie wysyła linków „do odbioru płatności”. Ktoś tak pisze? To oszustwo – zgłoś go.', 'bg-amber-50 text-amber-900')}</div>`), { kind: 'safety', wide: true });
+  const step = (n, t, d) => `<div class="flex gap-3"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold shrink-0">${n}</span><div><div class="font-semibold">${t}</div><div class="text-sm text-slate-600">${d}</div></div></div>`;
+  const li = (icon, t) => `<li class="flex gap-2.5 text-sm text-slate-700">${ic(icon, 'w-[18px] h-[18px] text-brand-600 shrink-0 mt-px')}<span>${t}</span></li>`;
+  openModal(() => mHead('Jak to działa') + mBody(`<div class="space-y-4">
+      ${step(1, 'Znajdź markę', 'Wpisz nazwę sklepu lub aplikacji albo wybierz kategorię.')}
+      ${step(2, 'Zarezerwuj', `Oferta jest Twoja przez ${APP.lockMinutes} minut. Możesz też najpierw napisać do właściciela.`)}
+      ${step(3, 'Odbierz kod', 'Kod czeka w sejfie. Sprawdź go, potwierdź i wystaw opinię.')}</div>
+    <h4 class="mt-6 font-semibold">Bezpieczeństwo</h4>
+    <ul class="mt-3 space-y-2.5">
+      ${li('badge-check', 'Wymieniać się mogą tylko konta z potwierdzonym e-mailem i telefonem.')}
+      ${li('thumbs-up', 'Przy każdej osobie widzisz % poleceń, liczbę transakcji i opinie innych.')}
+      ${li('lock-keyhole', 'Kod jest ukryty do chwili przekazania, a każde odkrycie zapisujemy.')}
+      ${li('scan-eye', 'System pilnuje treści – blokuje prośby o BLIK, hasła, dane kart, fałszywe linki i wulgaryzmy.')}
+      ${li('flag', `Zgłoszenia od ${APP.reportThreshold} osób od razu blokują ogłoszenie lub konto do sprawdzenia.`)}
+    </ul>
+    <div class="mt-5">${info('info', 'Dokładamy wszelkich starań, aby wymiany były bezpieczne. Ulgowo nie jest stroną wymian i nie dochodzi roszczeń między użytkownikami – możemy natomiast blokować konta, które łamią Regulamin.')}</div>
+    <div class="mt-3">${info('triangle-alert', '<b>Nigdy nie podawaj kodu BLIK, haseł ani danych karty.</b> Ulgowo nigdy o nie nie prosi.', 'bg-amber-50 text-amber-900')}</div>`), { kind: 'safety' });
 }
 function openRules() {
   openPage('Regulamin Ulgowo', `
@@ -1768,15 +2014,14 @@ function init() {
   $('#year').textContent = new Date().getFullYear();
   $('#brandList').innerHTML = BRANDS.map(b => `<option value="${esc(b)}">`).join('');
   $('#cityList').innerHTML = CITIES.map(c => `<option value="${esc(c)}">`).join('');
-  let qT; $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; renderAll(); }, 160); });
-  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  bindSearch();
   sweep(); renderAll();
   setInterval(tick, 1000);
   setInterval(() => { sweep(); layers.forEach(l => { if (l.kind === 'detail' && offerState(getOffer(l.offerId)) !== l.last) l.refresh(); }); }, 5000);
   setInterval(() => { if (!layers.length) renderList(); }, 30000);
   window.addEventListener('storage', e => { if (e.key === APP.storageKey) { DB.init(); refreshAll(); } }); // synchronizacja między kartami
   handleHash(); showCookieBar();
-  if (!C().settings.onboarded && !layers.length) setTimeout(openOnboarding, 350);
+  setInterval(rotateTicker, 4500);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 init();

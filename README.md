@@ -1,33 +1,31 @@
-# Ulgowo 3.0 – zniżki od ludzi, dla ludzi 🎟️
+# Ulgowo 4.0 – zniżki od ludzi, dla ludzi 🎟️
 
-Ludzie oddają i odbierają zniżki, kody, vouchery, karty rabatowe i linki polecające. Każda wymiana ma rezerwację na 15 minut, sejf na kod, czat pod nadzorem AI i panel admina.
+Ludzie oddają i odbierają zniżki, kody, vouchery, karty rabatowe i linki polecające. Każda wymiana ma rezerwację na 15 minut, sejf na kod, czat pod nadzorem i panel admina.
 
-## Co nowego w 3.0
-- **Nowy wygląd** – fiolet + limonka, karty w kształcie biletów z dużą zniżką („-20%”, „2 za 1”), animowany ekran startowy.
-- **Ekran powitalny** dla nowych osób (4 slajdy: jak to działa, bezpieczeństwo, uczciwe zasady).
-- **Czat przed rezerwacją** – przycisk „Zapytaj”: dopytujesz o szczegóły, a z tej samej rozmowy rezerwujesz.
-- **Stałe zniżki i Dyżur 24/7** – np. karta lub kupon w aplikacji. Gdy ktoś rezerwuje, właściciel dostaje alert „Ktoś chce skorzystać!” i od ręki wysyła kod (wpisuje go albo dodaje zrzut ekranu QR). Przełącznik „Dyżur / Offline” jest zawsze w nagłówku.
-- **Alerty o markach** – „Powiadamiaj o nowych zniżkach: Starbucks” → powiadomienie, gdy ktoś doda taką zniżkę.
-- **Nadzór nad treściami** – wulgaryzmy i słowa z listy admina blokowane od razu, limit wiadomości na minutę, wykrywanie duplikatów ogłoszeń.
-- **Panel admina** (zamiast „moderatora”) z zakładką **Ustawienia**: lista słów zakazanych, czas rezerwacji, próg automatycznej blokady.
-- **Jasne zasady odpowiedzialności**: dokładamy starań o bezpieczeństwo, ale nie dochodzimy roszczeń między użytkownikami – możemy blokować konta (Regulamin §9, ekran powitalny, stopka).
-- **Większy tekst** w ustawieniach konta – wygodnie dla starszych osób.
+## Co nowego w 4.0
+- **Nowy, spokojny wygląd** – biel + jeden niebieski kolor, czytelna typografia, mniej tekstu. Bez ekranu powitalnego.
+- **Nowy baner** – „Zniżki, które ktoś już ma.”, licznik „Użytkownicy zaoszczędzili już X zł”, popularne marki i pasek wymian na żywo.
+- **Logo marek** przy ofertach, w wynikach i w czacie (ikonka ze strony marki, a gdy jej brak – kolorowy skrót, np. „MC”).
+- **Podpowiedzi w wyszukiwarce** – wpisz „mc”, „mcd” albo „maczek” → McDonald’s z logo i liczbą dostępnych zniżek. Tak samo w formularzu dodawania.
+- **Polecenia w %** zamiast gwiazdek – przy każdej osobie: „96% poleca · 27 transakcji”, profil z paskiem poleceń i **komentarzami innych**. Na głównej **ranking najbardziej polecanych**.
+- **Czat jak na OLX** – u góry osoba i ogłoszenie, jeden przycisk akcji, proste dymki, daty, szybkie odpowiedzi; lista rozmów z logo marki i podglądem ostatniej wiadomości.
+- **„Ile oszczędza?”** – nowe pole przy ofercie (np. ~15 zł taniej).
 
 ## Jak przetestować (tryb demo)
 Dane są tylko w Twojej przeglądarce. **Zaloguj się** → na dole:
-- **Użytkownik** (demo@ulgowo.pl / demo123) – ma stałą zniżkę i Dyżur,
+- **Użytkownik** (demo@ulgowo.pl / demo123) – ma stałą zniżkę Rossmann,
 - **Admin** (admin@ulgowo.pl / admin123) – Panel admina.
 
 Spróbuj:
-1. Oferta IKEA → **Zapytaj** → napisz coś → **Chcę skorzystać** → druga strona wyśle kod → **Odkryj kod** → **Działa** → oceń.
-2. Konto → Dyżur 24/7 → **Demo: ktoś prosi o kod** → na górze wyskoczy alert → **Wyślij kod** → wpisz dowolny kod.
-3. Przy dowolnej ofercie kliknij **Powiadamiaj o nowych zniżkach** (np. wpisz „Starbucks” w wyszukiwarce → Powiadom mnie) – po kilku sekundach przyjdzie alert.
-4. W czacie napisz „Prześlij BLIK” albo wulgaryzm – zobaczysz blokadę.
-5. Jako Admin: Flagi AI, Zgłoszenia, Problemy, Ustawienia (dopisz słowo zakazane), Tester AI.
+1. Wpisz w wyszukiwarce **mcd** → wybierz McDonald’s z listy.
+2. Oferta Zalando → **Napisz** → kliknij szybkie pytanie → **Chcę skorzystać** → **Odkryj kod** → **Działa – zakończ** → **Polecam** + komentarz.
+3. Kliknij czyjeś imię → zobaczysz % poleceń, transakcje i opinie.
+4. Konto → **Demo: zasymuluj prośbę** → na górze wyskoczy alert → **Wyślij kod**.
+5. W czacie napisz „Prześlij BLIK” albo wulgaryzm – zobaczysz blokadę.
 6. Konto → **Przywróć dane demo**, żeby zacząć od nowa.
 
 ## Wrzucenie na GitHub
-Repo `ulgowo` → **Add file → Upload files** → wrzuć `index.html` i `sw.js` (podmienią stare) → **Commit changes**. Telefon pokazuje starą wersję? Odśwież 2 razy.
+Repo `ulgowo` → **Add file → Upload files** → wrzuć `index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png` (podmienią stare) → **Commit changes**. Telefon pokazuje starą wersję? Odśwież 2 razy.
 Folder `supabase` (wersja serwerowa) najłatwiej wrzucić z komputera – rozpakuj ZIP i przeciągnij folder.
 
 ## Etap 2 – prawdziwi użytkownicy (Supabase, 0 zł na start)
