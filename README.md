@@ -1,15 +1,14 @@
-# Ulgowo 4.0 – zniżki od ludzi, dla ludzi 🎟️
+# Ulgowo 5.0 – osobiste zniżki od ludzi 🎟️
 
-Ludzie oddają i odbierają zniżki, kody, vouchery, karty rabatowe i linki polecające. Każda wymiana ma rezerwację na 15 minut, sejf na kod, czat pod nadzorem i panel admina.
+Ktoś ma zniżkę, której nie użyje – Ty płacisz mniej. Na Ulgowo są **tylko osobiste, jednorazowe kody**: kupony z aplikacji, rabaty pracownicze, karty stałego klienta, kody z banku/abonamentu, bony urodzinowe i kupony z paragonu. Kodów z internetu nie publikujemy.
 
-## Co nowego w 4.0
-- **Nowy, spokojny wygląd** – biel + jeden niebieski kolor, czytelna typografia, mniej tekstu. Bez ekranu powitalnego.
-- **Nowy baner** – „Zniżki, które ktoś już ma.”, licznik „Użytkownicy zaoszczędzili już X zł”, popularne marki i pasek wymian na żywo.
-- **Logo marek** przy ofertach, w wynikach i w czacie (ikonka ze strony marki, a gdy jej brak – kolorowy skrót, np. „MC”).
-- **Podpowiedzi w wyszukiwarce** – wpisz „mc”, „mcd” albo „maczek” → McDonald’s z logo i liczbą dostępnych zniżek. Tak samo w formularzu dodawania.
-- **Polecenia w %** zamiast gwiazdek – przy każdej osobie: „96% poleca · 27 transakcji”, profil z paskiem poleceń i **komentarzami innych**. Na głównej **ranking najbardziej polecanych**.
-- **Czat jak na OLX** – u góry osoba i ogłoszenie, jeden przycisk akcji, proste dymki, daty, szybkie odpowiedzi; lista rozmów z logo marki i podglądem ostatniej wiadomości.
-- **„Ile oszczędza?”** – nowe pole przy ofercie (np. ~15 zł taniej).
+## Co nowego w 5.0
+- **Nowy baner**: hasło „Ktoś ma zniżkę, której nie użyje. Ty płacisz mniej.”, popularne marki i **animowany przykład wymiany** z ceną przed i po (McDonald’s, rabat pracowniczy w Reserved, kino 2 za 1 z banku).
+- **„Jakie zniżki tu znajdziesz”** – 6 rodzajów kodów, każdy to też filtr.
+- **Każde ogłoszenie ma rodzaj kodu** („Z aplikacji”, „Rabat pracowniczy”…) i potwierdzenie: kod jest mój, nieużyty, nie z internetu.
+- **Rabat pracowniczy** – nowy sposób przekazania „Kupię za Ciebie ze swoim rabatem” + ostrzeżenie o regulaminie pracodawcy.
+- **Blokada kodów z internetu**: słowa typu „z internetu”, „z gazetki”, „od influencera” oraz ten sam kod u dwóch osób → ogłoszenie odrzucone.
+- Nowe sekcje: „Twój kupon i tak przepadnie” (dla dawców), „Jak działa wymiana”, opinie po wymianach, pytania i odpowiedzi, okno „Jakie kody są dozwolone”, nowy §3a Regulaminu.
 
 ## Jak przetestować (tryb demo)
 Dane są tylko w Twojej przeglądarce. **Zaloguj się** → na dole:
@@ -17,8 +16,8 @@ Dane są tylko w Twojej przeglądarce. **Zaloguj się** → na dole:
 - **Admin** (admin@ulgowo.pl / admin123) – Panel admina.
 
 Spróbuj:
-1. Wpisz w wyszukiwarce **mcd** → wybierz McDonald’s z listy.
-2. Oferta Zalando → **Napisz** → kliknij szybkie pytanie → **Chcę skorzystać** → **Odkryj kod** → **Działa – zakończ** → **Polecam** + komentarz.
+1. Wpisz w wyszukiwarce **mcd** → wybierz McDonald’s z listy. Albo kliknij kafelek „Rabaty pracownicze”.
+2. Oferta „Bon urodzinowy -20%” (Zalando) → **Napisz** → kliknij szybkie pytanie → **Chcę skorzystać** → **Odkryj kod** → **Działa – zakończ** → **Polecam** + komentarz.
 3. Kliknij czyjeś imię → zobaczysz % poleceń, transakcje i opinie.
 4. Konto → **Demo: zasymuluj prośbę** → na górze wyskoczy alert → **Wyślij kod**.
 5. W czacie napisz „Prześlij BLIK” albo wulgaryzm – zobaczysz blokadę.

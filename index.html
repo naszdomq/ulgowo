@@ -35,6 +35,12 @@
   .dot { animation: blink 1.2s infinite both; } .dot:nth-child(2) { animation-delay: .2s } .dot:nth-child(3) { animation-delay: .4s }
   @keyframes blink { 0%,80%,100% { opacity: .2 } 40% { opacity: 1 } }
   /* Logo marki: inicjały jako tło, ikona strony marki na wierzchu (gdy się wczyta) */
+  .hero-bg { background: radial-gradient(120% 80% at 100% 0%, #DDE7FF 0%, rgba(221,231,255,0) 55%), radial-gradient(90% 70% at 0% 100%, #E7F8EE 0%, rgba(231,248,238,0) 60%), #FFFFFF; }
+  .mark { color: #2752DE; }
+  .demo-step { opacity: .35; transition: opacity .35s ease; } .demo-step.on { opacity: 1; }
+  .demo-swap { transition: opacity .35s ease, transform .35s ease; } .demo-swap.out { opacity: 0; transform: translateY(6px); }
+  details.faq summary { list-style: none; cursor: pointer; } details.faq summary::-webkit-details-marker { display: none; }
+  details.faq[open] .faq-ic { transform: rotate(45deg); }
   .logo { position: relative; display: inline-grid; place-items: center; overflow: hidden; flex: none; }
   .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 15%; background: #fff; }
   .logo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(16,24,40,.08); pointer-events: none; }
@@ -58,7 +64,7 @@
     <div id="searchBox" class="order-3 md:order-2 w-full md:w-auto md:flex-1 md:max-w-2xl md:mx-6 relative">
       <div class="flex items-center gap-2 h-11 rounded-xl bg-cream border border-transparent px-3 focus-within:bg-white focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100 transition">
         <i data-lucide="search" class="w-[18px] h-[18px] text-slate-400 shrink-0"></i>
-        <input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" aria-label="Szukaj marki" placeholder="Szukaj marki – np. McDonald's, Uber, IKEA" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden" />
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" aria-label="Szukaj marki" placeholder="Gdzie chcesz zapłacić mniej? np. McDonald's" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden" />
         <button id="qClear" type="button" onclick="clearSearch()" class="hidden w-7 h-7 place-items-center rounded-full text-slate-400 hover:bg-slate-200" aria-label="Wyczyść"><i data-lucide="x" class="w-4 h-4"></i></button>
         <span class="w-px h-5 bg-line"></span>
         <button type="button" onclick="openFilters()" class="relative w-8 h-8 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-200" aria-label="Filtry"><i data-lucide="sliders-horizontal" class="w-[18px] h-[18px]"></i><span id="filterCount" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brand-600 text-white text-[10px] font-bold place-items-center"></span></button>
@@ -68,7 +74,7 @@
     <div class="order-2 md:order-3 ml-auto flex items-center gap-1">
       <button onclick="openTxList()" class="hidden md:grid relative w-10 h-10 place-items-center rounded-xl text-slate-600 hover:bg-cream" aria-label="Wiadomości"><i data-lucide="message-square" class="w-5 h-5"></i><span data-txbadge class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
       <button onclick="openNotices()" id="bellBtn" class="hidden relative w-10 h-10 place-items-center rounded-xl text-slate-600 hover:bg-cream" aria-label="Powiadomienia"><i data-lucide="bell" class="w-5 h-5"></i><span id="bellBadge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold place-items-center"></span></button>
-      <button onclick="openAdd('offer')" class="hidden md:inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold"><i data-lucide="plus" class="w-4 h-4"></i>Dodaj zniżkę</button>
+      <button onclick="openAdd('offer')" class="hidden md:inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold"><i data-lucide="plus" class="w-4 h-4"></i>Dodaj kod</button>
       <div id="accountBtn" class="flex items-center gap-1.5"></div>
     </div>
   </div>
@@ -76,34 +82,23 @@
 
 <!-- ================= STRONA GŁÓWNA ================= -->
 <main id="homeView" class="max-w-6xl mx-auto px-4 pb-6">
-  <section id="hero" class="mt-4 md:mt-6"></section>
-  <section id="catSection" class="mt-7">
-    <h2 class="font-display text-[19px] font-extrabold tracking-tight">Kategorie</h2>
-    <div id="cats" class="scroll-x flex gap-2.5 mt-3 -mx-4 px-4 pb-1"></div>
-  </section>
-  <section id="nowSection" class="mt-8"></section>
-  <section id="listSection" class="mt-8 scroll-mt-32">
+  <section id="hero" class="-mx-4 md:mx-0 md:mt-6"></section>
+  <section id="sourceSection" class="mt-10"></section>
+  <section id="nowSection" class="mt-10"></section>
+  <section id="listSection" class="mt-10 scroll-mt-32">
     <div class="flex items-end justify-between gap-3">
-      <div class="min-w-0"><h2 id="listTitle" class="font-display text-[19px] font-extrabold tracking-tight truncate">Najnowsze zniżki</h2><p id="resultInfo" class="text-xs text-slate-500 mt-0.5"></p></div>
+      <div class="min-w-0"><h2 id="listTitle" class="font-display text-[21px] font-extrabold tracking-tight truncate">Najnowsze kody</h2><p id="resultInfo" class="text-xs text-slate-500 mt-0.5"></p></div>
       <div id="tabs" class="inline-flex shrink-0 bg-white border border-line p-0.5 rounded-xl"></div>
     </div>
+    <div id="cats" class="scroll-x flex gap-2 mt-3 -mx-4 px-4 pb-1"></div>
     <div id="activeFilters" class="flex flex-wrap gap-2 mt-3 empty:hidden"></div>
     <div id="list" class="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
   </section>
-  <section id="rankSection" class="mt-12"></section>
-  <section id="howSection" class="mt-12">
-    <h2 class="font-display text-[19px] font-extrabold tracking-tight">Jak to działa</h2>
-    <div class="mt-3 grid sm:grid-cols-3 gap-3">
-      <div class="bg-white border border-line rounded-2xl p-5"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">1</span><div class="mt-3 font-semibold">Znajdź markę</div><p class="mt-1 text-sm text-slate-600">Wpisz nazwę sklepu lub aplikacji. Zobaczysz zniżki od ludzi z Twojej okolicy.</p></div>
-      <div class="bg-white border border-line rounded-2xl p-5"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">2</span><div class="mt-3 font-semibold">Zarezerwuj</div><p class="mt-1 text-sm text-slate-600">Oferta jest Twoja przez 15 minut. Możesz też najpierw napisać do właściciela.</p></div>
-      <div class="bg-white border border-line rounded-2xl p-5"><span class="w-8 h-8 rounded-full bg-brand-600 text-white grid place-items-center text-sm font-semibold">3</span><div class="mt-3 font-semibold">Odbierz kod</div><p class="mt-1 text-sm text-slate-600">Kod czeka w sejfie. Sprawdzasz go, potwierdzasz i wystawiasz opinię.</p></div>
-    </div>
-    <div class="mt-3 bg-white border border-line rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-      <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
-      <p class="text-sm text-slate-600 flex-1"><b class="text-ink font-semibold">Każda wymiana jest chroniona.</b> Wymieniają się tylko zweryfikowane konta, kod czeka w sejfie, a system pilnuje treści czatu.</p>
-      <button onclick="openSafety()" class="text-sm font-semibold text-brand-700 shrink-0 text-left">Zasady bezpieczeństwa →</button>
-    </div>
-  </section>
+  <section id="giveSection" class="mt-14"></section>
+  <section id="howSection" class="mt-14"></section>
+  <section id="rankSection" class="mt-14"></section>
+  <section id="reviewsSection" class="mt-14"></section>
+  <section id="faqSection" class="mt-14"></section>
 </main>
 
 <!-- ================= PANEL ADMINA ================= -->
@@ -113,11 +108,12 @@
   <div class="max-w-6xl mx-auto px-4 pt-6 pb-28 md:pb-8 text-sm text-slate-500">
     <div class="flex flex-wrap gap-x-5 gap-y-2 font-medium">
       <button onclick="openSafety()" class="hover:text-ink">Jak to działa</button>
+      <button onclick="openAllowed()" class="hover:text-ink">Jakie kody są dozwolone</button>
       <button onclick="openRules()" class="hover:text-ink">Regulamin</button>
       <button onclick="openPrivacy()" class="hover:text-ink">Prywatność</button>
       <span>kontakt@ulgowo.pl</span>
     </div>
-    <p class="mt-3 text-xs leading-relaxed max-w-3xl">© <span id="year"></span> Ulgowo. Dokładamy wszelkich starań o bezpieczeństwo wymian, ale nie jesteśmy ich stroną i nie dochodzimy roszczeń między użytkownikami. Marki z ogłoszeń nie są powiązane z Ulgowo – ich nazwy i ikony służą wyłącznie oznaczeniu oferty.</p>
+    <p class="mt-3 text-xs leading-relaxed max-w-3xl">© <span id="year"></span> Ulgowo. Dokładamy wszelkich starań o bezpieczeństwo wymian, ale nie jesteśmy ich stroną i nie dochodzimy roszczeń między użytkownikami. Marki z ogłoszeń nie są powiązane z Ulgowo – ich nazwy i ikony służą wyłącznie oznaczeniu oferty. Na Ulgowo nie publikujemy kodów ogólnodostępnych w internecie.</p>
   </div>
 </footer>
 
@@ -170,7 +166,6 @@ const CATEGORIES = [
   { id: 'groceries', name: 'Spożywcze i drogerie', icon: 'shopping-basket' },
   { id: 'transport', name: 'Transport', icon: 'car' },
   { id: 'fun', name: 'Kino i rozrywka', icon: 'ticket' },
-  { id: 'referral', name: 'Polecenia i bonusy', icon: 'gift' },
   { id: 'services', name: 'Subskrypcje i usługi', icon: 'repeat' },
   { id: 'beauty', name: 'Uroda i zdrowie', icon: 'sparkles' },
   { id: 'sport', name: 'Sport', icon: 'dumbbell' },
@@ -191,12 +186,22 @@ const SETTLEMENTS = {
   swap: { label: 'Wymiana', icon: 'arrow-left-right' },
 };
 const DELIVERY = {
-  code: { label: 'Kod (w sejfie Ulgowo)', icon: 'lock-keyhole' },
-  referral: { label: 'Link polecający', icon: 'link' },
-  voucher: { label: 'Voucher / bilet', icon: 'ticket' },
-  meet: { label: 'Spotkanie na miejscu', icon: 'handshake' },
-  order: { label: 'Zamówię dla Ciebie', icon: 'smartphone' },
+  code: { label: 'Kod w sejfie Ulgowo', icon: 'lock-keyhole' },
+  order: { label: 'Wygeneruję kod w aplikacji', icon: 'smartphone' },
+  voucher: { label: 'Bon lub bilet (kod / zrzut ekranu)', icon: 'ticket' },
+  meet: { label: 'Zeskanuję kartę przy kasie', icon: 'scan-line' },
+  together: { label: 'Kupię za Ciebie ze swoim rabatem', icon: 'shopping-cart' },
 };
+/* Skąd pochodzi kod – serce Ulgowo: tylko osobiste, jednorazowe zniżki, nie kody z internetu */
+const SOURCES = {
+  app: { label: 'Kupony z aplikacji', short: 'Z aplikacji', icon: 'smartphone', desc: 'Kupony przypisane do Twojego konta w aplikacji sklepu lub lokalu.', ex: "McDonald's, Żabka, KFC, Rossmann" },
+  employee: { label: 'Rabaty pracownicze', short: 'Rabat pracowniczy', icon: 'briefcase', desc: 'Pracujesz w sieci? Kupujesz komuś produkt ze swoim rabatem.', ex: 'Moda, elektronika, gastronomia' },
+  card: { label: 'Karty stałego klienta', short: 'Karta klienta', icon: 'credit-card', desc: 'Ceny klubowe i punkty – właściciel skanuje kartę przy kasie.', ex: 'IKEA Family, Hebe, Orlen' },
+  bank: { label: 'Z banku i abonamentu', short: 'Z banku/abonamentu', icon: 'landmark', desc: 'Kody, które dostajesz od banku, operatora lub w benefitach.', ex: 'Kino 2 za 1, bilety, rabaty' },
+  gift: { label: 'Bony urodzinowe', short: 'Bon osobisty', icon: 'cake', desc: 'Jednorazowe bony wysłane tylko do Ciebie – urodzinowe, powitalne.', ex: 'Sephora, Douglas, Zalando' },
+  receipt: { label: 'Z paragonu i ankiety', short: 'Z paragonu', icon: 'receipt', desc: 'Kupony na kolejne zakupy z paragonu albo za wypełnioną ankietę.', ex: 'Fast food, drogerie, stacje' },
+};
+const srcPill = o => { const S = SOURCES[o.source]; return S ? `<span class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-cream rounded-md px-1.5 py-0.5">${ic(S.icon, 'w-3 h-3')}${S.short}</span>` : ''; };
 const OSTATUS = {
   active: { label: 'Dostępna', cls: 'bg-brand-50 text-brand-700', dot: 'bg-brand-500' },
   locked: { label: 'Zarezerwowana', cls: 'bg-amber-50 text-amber-700', dot: 'bg-amber-500' },
@@ -226,7 +231,7 @@ const TXSTATUS = {
 };
 const CITIES = ['Warszawa','Kraków','Wrocław','Łódź','Poznań','Gdańsk','Gdynia','Sopot','Szczecin','Bydgoszcz','Lublin','Katowice','Białystok','Rzeszów','Toruń','Kielce','Olsztyn','Opole','Gliwice','Częstochowa','Radom','Otwock','Piaseczno','Zator'];
 const BRANDS = ["McDonald's",'KFC','Burger King','Starbucks','Pizza Hut','Pyszne.pl','Glovo','Wolt','Bolt Food','Uber Eats','Too Good To Go','Uber','Bolt','FreeNow','PKP Intercity','FlixBus','Ryanair','Booking.com','Airbnb','Cinema City','Multikino','Helios','Empik','Energylandia','Zalando','Allegro','Amazon','Answear','Reserved','H&M','Sinsay','CCC','Decathlon','IKEA','Leroy Merlin','Castorama','Media Expert','RTV Euro AGD','x-kom','MediaMarkt','Rossmann','Hebe','Żabka','Biedronka','Lidl','Kaufland','Frisco','Notino','Sephora','Douglas','Orlen','BP','Circle K','Revolut','Zooplus','Maxi Zoo','Spotify','Storytel','Duolingo','Smyk'];
-const BRAND_CAT = { mcdonalds:'food', kfc:'food', 'burger king':'food', starbucks:'food', glovo:'food', wolt:'food', 'bolt food':'food', 'uber eats':'food', pysznepl:'food', 'too good to go':'food', uber:'transport', bolt:'transport', freenow:'transport', 'pkp intercity':'transport', flixbus:'transport', ryanair:'transport', bookingcom:'stay', airbnb:'stay', 'cinema city':'fun', multikino:'fun', helios:'fun', empik:'fun', energylandia:'fun', zalando:'shopping', allegro:'shopping', amazon:'shopping', answear:'shopping', reserved:'shopping', hm:'shopping', sinsay:'shopping', ccc:'shopping', decathlon:'sport', ikea:'home', 'leroy merlin':'home', castorama:'home', 'media expert':'tech', 'rtv euro agd':'tech', xkom:'tech', mediamarkt:'tech', rossmann:'groceries', hebe:'groceries', zabka:'groceries', biedronka:'groceries', lidl:'groceries', kaufland:'groceries', frisco:'groceries', notino:'beauty', sephora:'beauty', douglas:'beauty', orlen:'fuel', bp:'fuel', 'circle k':'fuel', revolut:'referral', zooplus:'pets', 'maxi zoo':'pets', spotify:'services', storytel:'services', duolingo:'edu', smyk:'kids' };
+const BRAND_CAT = { mcdonalds:'food', kfc:'food', 'burger king':'food', starbucks:'food', glovo:'food', wolt:'food', 'bolt food':'food', 'uber eats':'food', pysznepl:'food', 'too good to go':'food', uber:'transport', bolt:'transport', freenow:'transport', 'pkp intercity':'transport', flixbus:'transport', ryanair:'transport', bookingcom:'stay', airbnb:'stay', 'cinema city':'fun', multikino:'fun', helios:'fun', empik:'fun', energylandia:'fun', zalando:'shopping', allegro:'shopping', amazon:'shopping', answear:'shopping', reserved:'shopping', hm:'shopping', sinsay:'shopping', ccc:'shopping', decathlon:'sport', ikea:'home', 'leroy merlin':'home', castorama:'home', 'media expert':'tech', 'rtv euro agd':'tech', xkom:'tech', mediamarkt:'tech', rossmann:'groceries', hebe:'groceries', zabka:'groceries', biedronka:'groceries', lidl:'groceries', kaufland:'groceries', frisco:'groceries', notino:'beauty', sephora:'beauty', douglas:'beauty', orlen:'fuel', bp:'fuel', 'circle k':'fuel', revolut:'services', zooplus:'pets', 'maxi zoo':'pets', spotify:'services', storytel:'services', duolingo:'edu', smyk:'kids' };
 
 /* ---------- Narzędzia ---------- */
 const $ = s => document.querySelector(s);
@@ -336,7 +341,7 @@ const BRAND_DIR = [
   ['BP', 'bp.com', 'fuel', 'bp'],
   ['Circle K', 'circlek.pl', 'fuel', 'circlek|circle'],
   ['Shell', 'shell.pl', 'fuel', 'shell'],
-  ['Revolut', 'revolut.com', 'referral', 'revolut'],
+  ['Revolut', 'revolut.com', 'services', 'revolut'],
   ['Zooplus', 'zooplus.pl', 'pets', 'zooplus'],
   ['Maxi Zoo', 'maxizoo.pl', 'pets', 'maxizoo|maxi zoo'],
   ['Spotify', 'spotify.com', 'services', 'spotify'],
@@ -359,7 +364,7 @@ const liveCount = n => DB.c ? DB.c.offers.filter(o => o.type === 'offer' && isLi
 // Ikona marki: najpierw inicjały, potem ikona ze strony marki (jeśli się wczyta). Nie kopiujemy logotypów – pobieramy ikonę strony.
 function brandLogo(name, cls = 'w-12 h-12 rounded-xl') {
   const b = findBrand(name);
-  return `<span class="logo ${cls} ${colorFor(name)}"><span class="text-white font-bold text-[13px] leading-none">${esc(initials(name))}</span>${b && b.d ? `<img src="https://www.google.com/s2/favicons?domain=${b.d}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+  return `<span class="logo ${cls} ${colorFor(name)}"><span class="text-white font-bold text-[13px] leading-none">${esc(initials(name))}</span>${b && b.d ? `<img src="https://www.google.com/s2/favicons?domain=${b.d}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" style="opacity:0;transition:opacity .2s" onload="if(this.naturalWidth>24)this.style.opacity=1;else this.remove()" onerror="this.remove()">` : ''}</span>`;
 }
 
 /* =====================================================================
@@ -382,6 +387,7 @@ const MOD_RULES = [
   ['OFF_PLATFORM', 35, /(\+?48[\s-]?)?\b[4-8]\d{2}[\s-]?\d{3}[\s-]?\d{3}\b/, 'Numer telefonu w treści – kontakt poza platformą.', false],
   ['OFF_PLATFORM', 25, /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i, 'Adres e-mail w treści – kontakt poza platformą.', false],
   ['SUSPICIOUS_LINK', 45, /\b(bit\.ly|tinyurl\.com|t\.co|goo\.gl|cutt\.ly|is\.gd|shorturl\.at|rb\.gy|tiny\.cc|t\.ly)\//i, 'Skrócony link – nie wiadomo, dokąd prowadzi.', false],
+  ['PUBLIC_CODE', 80, /(z\s+internetu|z\s+neta|z\s+necie|ogólnodostępn|ogolnodostepn|publiczn\w*\s+kod|kod\w*\s+publiczn|każdy\s+może\s+(go\s+|z\s+niego\s+)?(użyć|skorzystać)|dla\s+wszystkich\s+klientów|z\s+peppera?\b|z\s+newslettera|z\s+gazetki|kod\w*\s+(od\s+)?influencer|kod\w*\s+z\s+(insta|instagrama|youtube|tiktoka|reklamy))/i, 'To wygląda na kod ogólnodostępny. Na Ulgowo są tylko osobiste, jednorazowe kody.', true],
   ['ACCOUNT_SHARING', 45, /((odsprzedam|udostępnię|sprzedam|wynajmę)\s+konto|konto\s+premium|wspólne\s+konto|współdziel\w*\s+kont)/i, 'Udostępnianie kont zwykle łamie regulaminy marek.', false],
   ['PROHIBITED', 60, /(alkohol|papieros|e-?papieros|tytoń|\bvape|leki?\s+na\s+recept|bukmacher|kasyn)/i, 'Kategoria zakazana Regulaminem.', false],
   ['PRESSURE', 15, /(tylko\s+dziś|ostatnia\s+szansa|pilne|szybko,?\s+bo|natychmiast)/i, 'Presja czasu – typowy element manipulacji.', false],
@@ -443,7 +449,7 @@ const DB = {
   c: null,
   init() {
     try { this.c = JSON.parse(localStorage.getItem(APP.storageKey) || 'null'); } catch (e) { this.c = null; }
-    if (!this.c || this.c.v !== 4) this.c = seedData();
+    if (!this.c || this.c.v !== 5) this.c = seedData();
     this.save();
   },
   save() { try { localStorage.setItem(APP.storageKey, JSON.stringify(this.c)); } catch (e) {} },
@@ -474,37 +480,37 @@ function seedData() {
   U('u_scam', 'SzybkiKod24', { createdAt: now - 2 * DAY, status: 'suspended', statusReason: 'Automatyczne zawieszenie: 2 zgłoszenia od różnych osób.' });
 
   const O = p => {
-    const o = Object.assign({ id: uid('o'), type: 'offer', online: false, city: '', settlement: 'free', price: 0, delivery: 'code', secret: '', status: 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: false, featured: false, hiddenReason: '', deal: '', standing: false }, p);
-    if (o.delivery === 'referral' || o.standing) o.multi = true;
+    const o = Object.assign({ id: uid('o'), type: 'offer', source: '', online: false, city: '', settlement: 'free', price: 0, delivery: 'code', secret: '', status: 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: false, featured: false, hiddenReason: '', deal: '', standing: false }, p);
+    if (o.standing) o.multi = true;
     o.createdAt = now - (p.ago || 1) * HOUR; o.expiresAt = now + p.exp * DAY; delete o.ago; delete o.exp; return o;
   };
   const offers = [
-    O({ id: 'o_mc', brand: "McDonald's", category: 'food', city: 'Warszawa', settlement: 'split', delivery: 'order', standing: true, ownerId: 'u_marek', ago: 2, exp: 60, title: 'Kod z mojej karty zniżkowej – na każde zamówienie', description: 'Mam stałą zniżkę w aplikacji. Zarezerwuj, a w kilka minut wyślę Ci kod do kiosku. Oddajesz połowę oszczędności.' }),
-    O({ id: 'o_demo', brand: 'Rossmann', category: 'groceries', online: false, city: 'Warszawa', settlement: 'free', delivery: 'order', standing: true, ownerId: 'u_demo', ago: 30, exp: 90, title: 'Kupon z mojej aplikacji – kiedy potrzebujesz', description: 'Generuję kupon w aplikacji i wysyłam Ci kod lub zrzut ekranu. Za darmo.' }),
-    O({ id: 'o_uber', brand: 'Uber', category: 'transport', online: true, delivery: 'referral', secret: 'https://uber.com/invite/demo-ania', ownerId: 'u_ania', ago: 5, exp: 20, title: 'Zniżka na pierwsze przejazdy Uber (polecenie)', description: 'Dla nowych kont. Link odblokuje się w sejfie po rezerwacji.' }),
-    O({ id: 'o_cc', brand: 'Cinema City', category: 'fun', city: 'Kraków', settlement: 'paid', price: 15, delivery: 'voucher', secret: 'CC-2ZA1-DEMO-4471', ownerId: 'u_tomek', ago: 20, exp: 1.3, title: '2 bilety 2D w cenie 1 – Bonarka', description: 'Pon–czw, seanse 2D. Płacisz dopiero, gdy sprawdzisz kod w kasie.' }),
-    O({ id: 'o_zal', brand: 'Zalando', category: 'shopping', online: true, secret: 'ZAL20-DEMO-KASIA', ownerId: 'u_kasia', ago: 30, exp: 12, title: 'Kod -20% na pierwsze zakupy', description: 'Jednorazowy, dla nowych klientów.' }),
-    O({ id: 'o_bf', brand: 'Bolt Food', category: 'food', online: true, delivery: 'referral', secret: 'https://bolt.eu/r/food-demo', ownerId: 'u_piotr', ago: 3, exp: 25, title: 'Darmowa dostawa ×3 dla nowych', description: 'Link polecający, cała Polska.' }),
-    O({ id: 'o_ikea', brand: 'IKEA', category: 'home', city: 'Gdańsk', delivery: 'meet', standing: true, ownerId: 'u_ania', ago: 48, exp: 30, title: 'Zakupy z moją kartą IKEA Family', description: 'Bywam w IKEA Gdańsk w soboty – zeskanuję kartę przy kasie. Za darmo.' }),
-    O({ id: 'o_zabka', brand: 'Żabka', category: 'groceries', city: 'Wrocław', settlement: 'split', delivery: 'order', ownerId: 'u_ola', ago: 4, exp: 0.4, title: 'Kawa 1+1 z aplikacji Żappka', description: 'Kupię przy Tobie, oddasz połowę ceny. Okolice Rynku.' }),
-    O({ id: 'o_rev', brand: 'Revolut', category: 'referral', online: true, delivery: 'referral', secret: 'https://revolut.com/referral/demo-piotr', ownerId: 'u_piotr', ago: 72, exp: 40, title: 'Bonus za konto z polecenia', description: 'Warunki promocji sprawdź w aplikacji Revolut.' }),
-    O({ id: 'o_zoo', brand: 'Zooplus', category: 'pets', online: true, secret: 'ZOO10-DEMO', ownerId: 'u_marek', ago: 26, exp: 15, title: 'Kod -10% na pierwsze zamówienie', description: 'Dla nowych klientów.' }),
-    O({ id: 'o_en', brand: 'Energylandia', category: 'fun', city: 'Zator', settlement: 'paid', price: 40, delivery: 'voucher', secret: 'EL-25-DEMO-889', ownerId: 'u_kasia', ago: 100, exp: 60, title: 'Voucher -25% na 2 bilety', description: 'Nie wykorzystam w tym sezonie.' }),
-    O({ id: 'o_duo', brand: 'Duolingo', category: 'edu', online: true, delivery: 'referral', secret: 'https://duolingo.com/invite/demo', ownerId: 'u_zuza', ago: 1, exp: 10, title: 'Tydzień Duolingo Super za darmo', description: 'Zaproszenie dla nowych.' }),
-    O({ id: 'o_book', brand: 'Booking.com', category: 'stay', online: true, delivery: 'referral', secret: 'https://booking.com/s/demo', ownerId: 'u_ania', ago: 50, exp: 30, title: 'Bonus na pierwszy nocleg (polecenie)', description: 'Zwrot na konto Booking po pobycie.' }),
-    O({ id: 'o_dec', brand: 'Decathlon', category: 'sport', city: 'Łódź', settlement: 'swap', delivery: 'meet', ownerId: 'u_marek', ago: 15, exp: 9, title: 'Wymienię kupon -15% na kod do kina', description: 'Kupon na zakupy stacjonarne.' }),
-    O({ id: 'o_glovo', brand: 'Glovo', category: 'food', online: true, secret: 'GLOVO-OLD', ownerId: 'u_ola', ago: 120, exp: -1, title: 'Kod -25 zł na zamówienie', description: 'Od 50 zł.' }),
-    // Prośby
-    O({ id: 'n_bolt', type: 'need', brand: 'Bolt', category: 'transport', online: true, ownerId: 'u_zuza', ago: 2, exp: 14, title: 'Szukam kodu na pierwsze przejazdy', description: 'Zakładam konto, chętnie skorzystam z polecenia.' }),
+    O({ id: 'o_mc', source: 'app', brand: "McDonald's", category: 'food', city: 'Warszawa', settlement: 'split', delivery: 'order', standing: true, ownerId: 'u_marek', ago: 2, exp: 60, title: 'Kupon -30% z mojej aplikacji – generuję na żądanie', description: 'Mam w aplikacji kupony, z których sam nie korzystam. Zarezerwuj – w kilka minut wygeneruję kod do kiosku albo okienka. Oddajesz połowę oszczędności.' }),
+    O({ id: 'o_demo', source: 'app', brand: 'Rossmann', category: 'groceries', online: false, city: 'Warszawa', settlement: 'free', delivery: 'order', standing: true, ownerId: 'u_demo', ago: 30, exp: 90, title: 'Kupon -40% z mojej aplikacji Rossmann', description: 'Generuję kupon w aplikacji i wysyłam Ci kod lub zrzut ekranu. Za darmo.' }),
+    O({ id: 'o_res', source: 'employee', brand: 'Reserved', category: 'shopping', city: 'Warszawa', settlement: 'split', delivery: 'together', standing: true, ownerId: 'u_ania', ago: 5, exp: 40, title: 'Rabat pracowniczy -30% – kupię za Ciebie', description: 'Pracuję w salonie w Arkadii. Wybierz rzecz online lub w sklepie, kupię ją ze swoim rabatem i oddam przy odbiorze. Płacisz cenę po rabacie + połowę oszczędności.' }),
+    O({ id: 'o_cc', source: 'bank', brand: 'Cinema City', category: 'fun', city: 'Kraków', settlement: 'paid', price: 10, delivery: 'voucher', secret: 'CC-2ZA1-DEMO-4471', ownerId: 'u_tomek', ago: 20, exp: 1.3, title: 'Bilety 2 za 1 z aplikacji mojego banku', description: 'Jednorazowy kod z programu rabatowego banku. Pon–czw, seanse 2D. Płacisz dopiero po sprawdzeniu w kasie.' }),
+    O({ id: 'o_zal', source: 'gift', brand: 'Zalando', category: 'shopping', online: true, secret: 'ZAL20-DEMO-KASIA', ownerId: 'u_kasia', ago: 30, exp: 12, title: 'Bon urodzinowy -20% – nie wykorzystam', description: 'Jednorazowy bon przysłany na moje urodziny. Nieużyty, działa na każde konto.' }),
+    O({ id: 'o_kfc', source: 'receipt', brand: 'KFC', category: 'food', online: false, city: 'Poznań', secret: 'KFC-ANK-DEMO-552', ownerId: 'u_piotr', ago: 3, exp: 6, title: 'Kupon z ankiety: kubełek -25%', description: 'Kod z paragonu za wypełnioną ankietę. Jednorazowy, ważny w restauracjach w Polsce.' }),
+    O({ id: 'o_ikea', source: 'card', brand: 'IKEA', category: 'home', city: 'Gdańsk', delivery: 'meet', standing: true, ownerId: 'u_ania', ago: 48, exp: 30, title: 'Ceny klubowe z moją kartą IKEA Family', description: 'Bywam w IKEA Gdańsk w soboty – zeskanuję kartę przy kasie. Za darmo.' }),
+    O({ id: 'o_zabka', source: 'app', brand: 'Żabka', category: 'groceries', city: 'Wrocław', settlement: 'split', delivery: 'order', ownerId: 'u_ola', ago: 4, exp: 0.4, title: 'Kawa 1+1 z mojej Żappki', description: 'Kupon kończy się dziś. Pokażę kod przy kasie albo wyślę zrzut. Okolice Rynku.' }),
+    O({ id: 'o_me', source: 'employee', brand: 'Media Expert', category: 'tech', city: 'Łódź', settlement: 'split', delivery: 'together', ownerId: 'u_piotr', ago: 72, exp: 40, title: 'Rabat pracowniczy na sprzęt – kupię za Ciebie', description: 'Rabat zależy od produktu (zwykle 5–12%). Napisz, co chcesz kupić – sprawdzę cenę. Odbiór w sklepie w Łodzi.' }),
+    O({ id: 'o_zoo', source: 'gift', brand: 'Zooplus', category: 'pets', online: true, secret: 'ZOO10-DEMO', ownerId: 'u_marek', ago: 26, exp: 15, title: 'Bon powitalny -10% – nieużyty', description: 'Dostałem po założeniu konta, kot ma zapas karmy na rok.' }),
+    O({ id: 'o_en', source: 'bank', brand: 'Energylandia', category: 'fun', city: 'Zator', settlement: 'paid', price: 40, delivery: 'voucher', secret: 'EL-25-DEMO-889', ownerId: 'u_kasia', ago: 100, exp: 60, title: 'Voucher -25% na 2 bilety z benefitów', description: 'Z programu benefitów w pracy. Nie wykorzystam w tym sezonie.' }),
+    O({ id: 'o_seph', source: 'gift', brand: 'Sephora', category: 'beauty', online: true, settlement: 'paid', price: 15, secret: 'SEPH-BDAY-DEMO', ownerId: 'u_zuza', ago: 1, exp: 10, title: 'Bon urodzinowy -20% w Sephorze', description: 'Jednorazowy, online i w perfumeriach. Płacisz po sprawdzeniu kodu.' }),
+    O({ id: 'o_orlen', source: 'card', brand: 'Orlen', category: 'fuel', city: 'Warszawa', settlement: 'split', delivery: 'meet', ownerId: 'u_tomek', ago: 50, exp: 30, title: 'Tankowanie taniej z moją kartą VITAY', description: 'Mokotów, wieczorami. Zeskanuję kartę i kupon z aplikacji – oszczędność ok. 30 gr/l.' }),
+    O({ id: 'o_dec', source: 'receipt', brand: 'Decathlon', category: 'sport', city: 'Łódź', settlement: 'swap', delivery: 'meet', ownerId: 'u_marek', ago: 15, exp: 9, title: 'Kupon -15% z paragonu – wymienię na kod do kina', description: 'Kupon na zakupy stacjonarne, nieużyty.' }),
+    O({ id: 'o_glovo', source: 'app', brand: 'Glovo', category: 'food', online: true, secret: 'GLOVO-OLD', ownerId: 'u_ola', ago: 120, exp: -1, title: 'Kupon -25 zł z mojej aplikacji', description: 'Od 50 zł.' }),
+
+    O({ id: 'n_mc', type: 'need', brand: "McDonald's", category: 'food', city: 'Gdańsk', settlement: 'split', delivery: 'order', ownerId: 'u_zuza', ago: 2, exp: 3, title: 'Kupon do McDonald’s na dziś wieczór', description: 'Zestaw dla 3 osób, podzielę się oszczędnością.' }),
     O({ id: 'n_ikea', type: 'need', brand: 'IKEA', category: 'home', city: 'Kraków', settlement: 'split', delivery: 'meet', ownerId: 'u_kasia', ago: 6, exp: 7, title: 'Ktoś z kartą IKEA Family w Krakowie?', description: 'Kupuję szafę w cenie klubowej, podzielę się oszczędnością.' }),
-    O({ id: 'n_kino', type: 'need', brand: 'Multikino', category: 'fun', city: 'Warszawa', settlement: 'paid', price: 10, delivery: 'voucher', ownerId: 'u_piotr', ago: 9, exp: 4, title: '2 bilety do kina na sobotę', description: 'Multikino lub Cinema City.' }),
-    O({ id: 'n_not', type: 'need', brand: 'Notino', category: 'beauty', online: true, ownerId: 'u_ola', ago: 12, exp: 10, title: 'Kod do Notino – prezent dla mamy', description: 'Zamówienie ok. 250 zł.' }),
-    // Treści do moderacji (widoczne w Panel admina)
-    O({ id: 'o_scam1', brand: 'Netflix', category: 'services', online: true, settlement: 'paid', price: 5, ownerId: 'u_scam', ago: 30, exp: 20, status: 'hidden', hiddenReason: 'Automatycznie ukryta: 2 zgłoszenia', title: 'Netflix Premium za 5 zł – dostęp do konta', description: 'Wyślę login, płatność z góry.' }),
-    O({ id: 'o_pend', brand: 'Allegro', category: 'shopping', online: true, settlement: 'paid', price: 20, ownerId: 'u_nowak', ago: 0.5, exp: 5, status: 'pending', title: 'Kod Allegro -50 zł', description: 'Płatność z góry, odbiór przez link bit.ly/allegro-odbior' }),
+    O({ id: 'n_kino', type: 'need', brand: 'Multikino', category: 'fun', city: 'Warszawa', settlement: 'paid', price: 10, delivery: 'voucher', ownerId: 'u_piotr', ago: 9, exp: 4, title: '2 bilety do kina na sobotę', description: 'Kod 2 za 1 z banku lub od operatora – Multikino albo Cinema City.' }),
+    O({ id: 'n_rtv', type: 'need', brand: 'RTV Euro AGD', category: 'tech', city: 'Warszawa', settlement: 'split', delivery: 'together', ownerId: 'u_ola', ago: 12, exp: 10, title: 'Szukam rabatu pracowniczego na pralkę', description: 'Model wybrany, ok. 1800 zł. Odbiorę osobiście.' }),
+
+    O({ id: 'o_scam1', source: 'app', brand: 'Netflix', category: 'services', online: true, settlement: 'paid', price: 5, ownerId: 'u_scam', ago: 30, exp: 20, status: 'hidden', hiddenReason: 'Automatycznie ukryta: 2 zgłoszenia', title: 'Netflix Premium za 5 zł – dostęp do konta', description: 'Wyślę login, płatność z góry.' }),
+    O({ id: 'o_pend', source: 'app', brand: 'Allegro', category: 'shopping', online: true, settlement: 'paid', price: 20, ownerId: 'u_nowak', ago: 0.5, exp: 5, status: 'pending', title: 'Kod Allegro -50 zł', description: 'Płatność z góry, odbiór przez link bit.ly/allegro-odbior' }),
   ];
-  const DEALS = { o_mc: '-30%', o_demo: '-40%', o_uber: '-50%', o_cc: '2 za 1', o_zal: '-20%', o_bf: 'Dostawa 0 zł', o_ikea: 'Ceny klubowe', o_zabka: '1+1', o_rev: 'Bonus', o_zoo: '-10%', o_en: '-25%', o_duo: '7 dni gratis', o_book: 'Zwrot', o_dec: '-15%', o_glovo: '-25 zł', n_bolt: 'Kod', n_ikea: 'Karta', n_kino: '2 bilety', n_not: 'Kod', o_scam1: '5 zł', o_pend: '-50 zł' };
-  const SAVES = { o_mc: 12, o_demo: 8, o_uber: 15, o_cc: 22, o_zal: 40, o_bf: 15, o_ikea: 60, o_zabka: 6, o_rev: 50, o_zoo: 12, o_en: 70, o_duo: 30, o_book: 60, o_dec: 25, o_glovo: 25 };
+  const DEALS = { o_mc: '-30%', o_demo: '-40%', o_res: '-30%', o_cc: '2 za 1', o_zal: '-20%', o_kfc: '-25%', o_ikea: 'Ceny klubowe', o_zabka: '1+1', o_me: 'do -12%', o_zoo: '-10%', o_en: '-25%', o_seph: '-20%', o_orlen: '-30 gr/l', o_dec: '-15%', o_glovo: '-25 zł', n_mc: 'Kupon', n_ikea: 'Karta', n_kino: '2 za 1', n_rtv: 'Rabat', o_scam1: '5 zł', o_pend: '-50 zł' };
+  const SAVES = { o_mc: 12, o_demo: 8, o_res: 60, o_cc: 26, o_zal: 40, o_kfc: 15, o_ikea: 60, o_zabka: 7, o_me: 150, o_zoo: 12, o_en: 70, o_seph: 35, o_orlen: 14, o_dec: 25, o_glovo: 25 };
   offers.forEach(o => { o.deal = DEALS[o.id] || ''; o.save = SAVES[o.id] || 0; });
   // Transakcje przykładowe (dla admina)
   const txs = [
@@ -539,22 +545,22 @@ function seedData() {
   ];
   // Historia zakończonych wymian (demo) – licznik oszczędności i pasek „na żywo”
   const H = (by, to, brand, deal, save, minAgo) => ({ by, to, brand, deal, save, at: now - minAgo * MIN });
-  const history = [H('u_ania', 'u_kasia', 'Uber', '-50%', 15, 6), H('u_marek', 'u_piotr', "McDonald's", '-30%', 11, 14), H('u_piotr', 'u_ola', 'Revolut', 'Bonus', 50, 38), H('u_tomek', 'u_zuza', 'Cinema City', '2 za 1', 22, 65), H('u_kasia', 'u_marek', 'Zalando', '-20%', 38, 120), H('u_ania', 'u_tomek', 'IKEA', 'Ceny klubowe', 74, 180), H('u_marek', 'u_ania', 'Zooplus', '-10%', 9, 300), H('u_piotr', 'u_kasia', 'Bolt Food', 'Dostawa 0 zł', 12, 420), H('u_ola', 'u_piotr', 'Żabka', '1+1', 6, 610), H('u_tomek', 'u_marek', 'Orlen', '-30 gr/l', 14, 900), H('u_ania', 'u_ola', 'Booking.com', 'Zwrot', 60, 1500), H('u_marek', 'u_tomek', 'Decathlon', '-15%', 27, 2200)];
+  const history = [H('u_ania', 'u_kasia', 'Reserved', '-30%', 54, 6), H('u_marek', 'u_piotr', "McDonald's", '-30%', 11, 14), H('u_piotr', 'u_ola', 'Media Expert', '-8%', 136, 38), H('u_tomek', 'u_zuza', 'Cinema City', '2 za 1', 26, 65), H('u_kasia', 'u_marek', 'Zalando', '-20%', 38, 120), H('u_ania', 'u_tomek', 'IKEA', 'Ceny klubowe', 74, 180), H('u_marek', 'u_ania', 'Zooplus', '-10%', 9, 300), H('u_piotr', 'u_kasia', 'KFC', '-25%', 14, 420), H('u_ola', 'u_piotr', 'Żabka', '1+1', 7, 610), H('u_tomek', 'u_marek', 'Orlen', '-30 gr/l', 14, 900), H('u_ania', 'u_ola', 'Reserved', '-30%', 75, 1500), H('u_marek', 'u_tomek', 'Decathlon', '-15%', 27, 2200)];
   // Opinie (demo)
   const R = (targetId, by, positive, comment, offer, hAgo) => ({ id: uid('rt'), txId: null, targetId, by, positive, comment, offer, at: now - hAgo * HOUR });
   const ratings = [
-    R('u_ania', 'u_kasia', true, 'Kod przyszedł w 2 minuty, wszystko działało. Polecam!', 'Uber · Zniżka na pierwsze przejazdy', 2),
+    R('u_ania', 'u_kasia', true, 'Kurtka kupiona z rabatem pracowniczym, oddana pod Arkadią. Zaoszczędziłam ponad 50 zł!', 'Reserved · Rabat pracowniczy -30%', 2),
     R('u_ania', 'u_tomek', true, 'Bardzo miła, spotkanie bez żadnego problemu.', 'IKEA · Zakupy z kartą IKEA Family', 30),
-    R('u_ania', 'u_ola', true, 'Szybko i uczciwie.', 'Booking.com · Bonus na pierwszy nocleg', 26),
-    R('u_ania', 'u_marek', false, 'Długo czekałem na odpowiedź, ale w końcu się udało.', 'Uber · Zniżka na pierwsze przejazdy', 300),
-    R('u_marek', 'u_piotr', true, 'Zamówienie przez aplikację w 5 minut, rabat się zgadzał.', "McDonald's · Kod z karty zniżkowej", 1),
-    R('u_marek', 'u_ania', true, 'Wszystko zgodnie z opisem.', 'Zooplus · Kod -10%', 6),
-    R('u_piotr', 'u_ola', true, 'Bonus wpadł po 2 dniach, dokładnie tak, jak pisał.', 'Revolut · Bonus za konto', 12),
-    R('u_piotr', 'u_kasia', true, 'Konkretny człowiek, polecam.', 'Bolt Food · Darmowa dostawa', 8),
-    R('u_tomek', 'u_zuza', true, 'Voucher zadziałał w kasie bez problemu.', 'Cinema City · 2 bilety w cenie 1', 3),
-    R('u_kasia', 'u_marek', true, 'Kod -20% działał, dzięki!', 'Zalando · Kod -20%', 2),
+    R('u_ania', 'u_ola', true, 'Szybko i uczciwie, wszystko jak w opisie.', 'Reserved · Rabat pracowniczy -30%', 26),
+    R('u_ania', 'u_marek', false, 'Długo czekałem na odpowiedź, ale w końcu się udało.', 'IKEA · Ceny klubowe z kartą', 300),
+    R('u_marek', 'u_piotr', true, 'Kupon z aplikacji przyszedł w 3 minuty, w kiosku zadziałał od razu.', "McDonald's · Kupon -30% z aplikacji", 1),
+    R('u_marek', 'u_ania', true, 'Wszystko zgodnie z opisem.', 'Zooplus · Bon powitalny -10%', 6),
+    R('u_piotr', 'u_ola', true, 'Pralka taniej o 136 zł dzięki rabatowi pracowniczemu. Konkret!', 'Media Expert · Rabat pracowniczy', 12),
+    R('u_piotr', 'u_kasia', true, 'Kod z ankiety działał, polecam.', 'KFC · Kupon z ankiety', 8),
+    R('u_tomek', 'u_zuza', true, 'Kod z banku zadziałał w kasie bez problemu. Dwa bilety w cenie jednego.', 'Cinema City · Bilety 2 za 1', 3),
+    R('u_kasia', 'u_marek', true, 'Bon urodzinowy działał, dzięki!', 'Zalando · Bon -20%', 2),
   ];
-  return { v: 4, session: null, users, offers, txs, reports, flags, ratings, history, notices, audit: auditLog, appeals: [], watches: {}, settings: { blockedWords: DEFAULT_BLOCKED.slice() } };
+  return { v: 5, session: null, users, offers, txs, reports, flags, ratings, history, notices, audit: auditLog, appeals: [], watches: {}, settings: { blockedWords: DEFAULT_BLOCKED.slice() } };
 }
 
 /* =====================================================================
@@ -623,11 +629,12 @@ function offerState(o) {
 }
 const isLive = o => ['active', 'locked', 'away'].includes(offerState(o));
 const dimmed = o => ['locked', 'away'].includes(offerState(o)) ? 1 : 0;
-const state = { tab: 'offer', category: null, q: '', brand: '', city: '', settlement: '', ending: false, sort: 'new' };
+const state = { tab: 'offer', category: null, source: '', q: '', brand: '', city: '', settlement: '', ending: false, sort: 'new' };
 function filtered(st = state) {
   const q = norm(st.q), FAR = 9e15, qb = q ? findBrand(st.q) : null;
   let list = C().offers.filter(o => o.type === st.tab && isLive(o));
   if (st.category) list = list.filter(o => o.category === st.category);
+  if (st.source && st.tab === 'offer') list = list.filter(o => o.source === st.source);
   if (st.brand) list = list.filter(o => sameBrand(o.brand, st.brand));
   else if (q) list = list.filter(o => (qb && sameBrand(o.brand, qb.n)) || norm([o.brand, o.title, o.description, o.city, dealOf(o)].join(' ')).includes(q));
   if (st.city === 'online') list = list.filter(o => o.online);
@@ -669,11 +676,11 @@ function dealOf(o) {
    ===================================================================== */
 function renderAll() {
   if (!$('#adminView').classList.contains('hidden')) { renderAdmin(); renderHeader(); return; }
-  const searching = !!(state.q.trim() || state.brand), browsing = searching || !!state.category;
-  ['hero', 'nowSection', 'rankSection', 'howSection'].forEach(id => $('#' + id).classList.toggle('hidden', browsing));
-  $('#catSection').classList.toggle('hidden', searching);
+  const searching = !!(state.q.trim() || state.brand), browsing = searching || !!state.category || !!state.source;
+  ['hero', 'sourceSection', 'nowSection', 'giveSection', 'howSection', 'rankSection', 'reviewsSection', 'faqSection'].forEach(id => $('#' + id).classList.toggle('hidden', browsing));
+  $('#cats').classList.toggle('hidden', searching);
   renderHeader();
-  if (!browsing) { renderHero(); renderNow(); renderRank(); }
+  if (!browsing) { renderHero(); renderSources(); renderNow(); renderGive(); renderHow(); renderRank(); renderReviews(); renderFaq(); }
   renderCats(); renderTabs(); renderActiveFilters(); renderList(); icons();
 }
 function renderHeader() {
@@ -689,69 +696,192 @@ function renderHeader() {
   document.querySelectorAll('[data-txbadge]').forEach(b => { b.textContent = txn; b.classList.toggle('hidden', !txn); b.classList.toggle('grid', !!txn); });
 }
 
-/* ---------- Baner: licznik oszczędności + wymiany „na żywo” ---------- */
-const POPULAR = ["McDonald's", 'Uber', 'Żabka', 'Rossmann', 'IKEA', 'Zalando'];
-let tickI = 0;
+/* ---------- Baner: co to jest, w 3 sekundy ----------
+   Zasada: jedno zdanie wartości + konkretny przykład z ceną + wyszukiwarka (badania „first impression” – ocena w ~50 ms). */
+const POPULAR = ["McDonald's", 'Rossmann', 'Żabka', 'Reserved', 'IKEA', 'Cinema City'];
+const DEMO_X = [
+  { brand: "McDonald's", src: 'app', who: 'Marek', pct: 91, what: 'Kupon -30% z aplikacji', item: 'Zestaw powiększony', was: 31.9, now: 22.3, how: 'Kod do kiosku w 3 min' },
+  { brand: 'Reserved', src: 'employee', who: 'Ania', pct: 96, what: 'Rabat pracowniczy -30%', item: 'Kurtka zimowa', was: 249.99, now: 174.99, how: 'Kupiona i oddana pod sklepem' },
+  { brand: 'Cinema City', src: 'bank', who: 'Tomek', pct: 88, what: '2 za 1 z aplikacji banku', item: '2 bilety 2D', was: 64, now: 32, how: 'Kod w sejfie, sprawdzony w kasie' },
+];
+let tickI = 0, demoI = 0, demoStep = 0;
 function communitySaved() { return (C().history || []).reduce((s, h) => s + (h.save || 0), 0) + C().txs.filter(t => t.status === 'confirmed').reduce((s, t) => s + ((getOffer(t.offerId) || {}).save || 0), 0); }
 function tickerItems() {
   const conf = C().txs.filter(t => t.status === 'confirmed').map(t => { const o = getOffer(t.offerId) || {}; return { by: t.giverId, to: t.takerId, brand: o.brand || '', deal: dealOf(o), save: o.save, at: t.confirmedAt || t.createdAt }; });
   return [...conf, ...(C().history || [])].sort((a, b) => b.at - a.at).slice(0, 12);
 }
-const tickerText = h => `<b class="text-ink font-semibold">${esc(userOf(h.to).name)}</b> skorzystał(a) z <b class="text-ink font-semibold">${esc(h.deal)}</b> · ${esc(h.brand)} <span class="text-slate-400">· ${timeAgo(h.at)}</span>`;
-function rotateTicker() { const el = $('#tickerText'); if (!el) return; const it = tickerItems(); if (!it.length) return; tickI = (tickI + 1) % it.length; el.innerHTML = tickerText(it[tickI]); el.classList.remove('tick-in'); void el.offsetWidth; el.classList.add('tick-in'); }
+const tickerText = h => `<b class="text-ink font-semibold">${esc(userOf(h.to).name)}</b> zapłacił(a) mniej${h.save ? ` o <b class="text-green-700 font-semibold">${h.save} zł</b>` : ''} · ${esc(h.brand)} <span class="text-slate-400">· ${timeAgo(h.at)}</span>`;
+function rotateTicker() {
+  const el = $('#tickerText'); if (!el) return; const it = tickerItems(); if (!it.length) return;
+  tickI = (tickI + 1) % it.length; el.innerHTML = tickerText(it[tickI]); el.classList.remove('tick-in'); void el.offsetWidth; el.classList.add('tick-in');
+}
+const zl = v => v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+function demoCard(x) {
+  const S = SOURCES[x.src];
+  return `<div class="flex items-center gap-3">${brandLogo(x.brand, 'w-11 h-11 rounded-xl')}<div class="min-w-0 flex-1"><div class="text-[15px] font-semibold truncate">${esc(x.what)}</div><div class="text-xs text-slate-500 flex items-center gap-1">${ic(S.icon, 'w-3 h-3')}${S.short} · od ${esc(x.who)} · <span class="text-green-700 font-semibold">${x.pct}% poleca</span></div></div></div>
+    <div class="mt-4 rounded-xl bg-cream p-3.5">
+      <div class="text-xs text-slate-500">${esc(x.item)}</div>
+      <div class="mt-1 flex items-end justify-between gap-2"><span class="text-slate-400 line-through text-[15px]">${zl(x.was)}</span><span class="font-display text-[30px] leading-none font-extrabold tracking-tight text-ink">${zl(x.now)}</span></div>
+      <div class="mt-2 text-right text-[13px] font-semibold text-green-700">Taniej o ${zl(x.was - x.now)}</div>
+    </div>
+    <div class="mt-3 text-xs text-slate-500 flex items-center gap-1.5">${ic('circle-check', 'w-3.5 h-3.5 text-green-600')}${esc(x.how)}</div>`;
+}
+function demoTick() {
+  const box = $('#demoSwap'); if (!box) return;
+  demoStep = (demoStep + 1) % 4;
+  document.querySelectorAll('#demoSteps .demo-step').forEach((e, i) => e.classList.toggle('on', i < Math.max(1, demoStep)));
+  if (demoStep === 0) { box.classList.add('out'); setTimeout(() => { demoI = (demoI + 1) % DEMO_X.length; box.innerHTML = demoCard(DEMO_X[demoI]); icons(); box.classList.remove('out'); }, 350); }
+}
 function renderHero() {
   const live = C().offers.filter(o => o.type === 'offer' && isLive(o));
-  const people = Object.values(C().users).filter(u => isVerified(u) && u.status === 'active' && u.role !== 'admin').length;
-  const cities = new Set(live.filter(o => !o.online).map(o => norm(o.city))).size;
   const it = tickerItems();
+  const step = (n, l) => `<div class="demo-step ${n <= Math.max(1, demoStep) ? 'on' : ''} flex-1 flex items-center gap-1.5 text-[11px] font-semibold text-slate-600"><span class="w-5 h-5 rounded-full bg-brand-600 text-white grid place-items-center text-[10px]">${n}</span>${l}</div>`;
   $('#hero').innerHTML = `
-  <div class="relative overflow-hidden rounded-2xl bg-brand-700 text-white">
-    <div aria-hidden="true" class="absolute -right-24 -top-28 w-96 h-96 rounded-full bg-brand-600/70"></div>
-    <div aria-hidden="true" class="absolute right-48 -bottom-40 w-80 h-80 rounded-full bg-brand-800/60"></div>
-    <div class="relative p-5 sm:p-8 md:p-10 md:grid md:grid-cols-[1.25fr_1fr] md:gap-10 md:items-center">
+  <div class="hero-bg md:rounded-3xl md:border md:border-line overflow-hidden">
+    <div class="px-5 pt-7 pb-6 sm:px-8 md:px-12 md:py-12 md:grid md:grid-cols-[1.1fr_1fr] md:gap-12 md:items-center">
       <div>
-        <h1 class="font-display text-[30px] sm:text-[44px] leading-[1.04] font-extrabold tracking-tight">Zniżki, które ktoś już ma.</h1>
-        <p class="mt-3 text-[15px] sm:text-[17px] leading-relaxed text-white/80 max-w-lg">Kody, karty i kupony od ludzi z Twojej okolicy – za darmo albo za grosze. Rezerwujesz jednym kliknięciem, kod dostajesz w kilka minut.</p>
-        <div class="mt-6 flex flex-wrap gap-2.5">
-          <button onclick="startSearching()" class="h-12 px-5 rounded-xl bg-white text-brand-800 font-semibold inline-flex items-center gap-2 hover:bg-brand-50">${ic('search', 'w-[18px] h-[18px]')}Znajdź zniżkę</button>
-          <button onclick="openAdd('offer')" class="h-12 px-5 rounded-xl ring-1 ring-inset ring-white/40 font-semibold inline-flex items-center gap-2 hover:bg-white/10">${ic('plus', 'w-[18px] h-[18px]')}Oddaj swoją</button>
-        </div>
-        <div class="mt-7">
-          <div class="text-[11px] font-semibold uppercase tracking-[.08em] text-white/60">Popularne marki</div>
-          <div class="mt-2.5 flex flex-wrap gap-2">${POPULAR.map(b => `<button data-brand="${esc(b)}" onclick="pickBrand(this.dataset.brand)" class="h-9 pl-1.5 pr-3 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center gap-2 text-sm font-medium">${brandLogo(b, 'w-6 h-6 rounded-full')}${esc(b)}</button>`).join('')}</div>
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-white border border-line pl-1.5 pr-3 h-7 text-[12px] font-semibold text-slate-700 shadow-sm"><span class="w-4 h-4 rounded-full bg-green-500 text-white grid place-items-center">${ic('check', 'w-3 h-3')}</span>Tylko osobiste, nieużyte kody – nie z internetu</div>
+        <h1 class="mt-4 font-display text-[34px] sm:text-[48px] leading-[1.02] font-extrabold tracking-[-0.02em] text-ink">Ktoś ma zniżkę, której nie&nbsp;użyje. <span class="mark">Ty płacisz mniej.</span></h1>
+        <p class="mt-4 text-[16px] sm:text-[18px] leading-relaxed text-slate-600 max-w-xl">Kupony z aplikacji, rabaty pracownicze, karty stałego klienta i bony urodzinowe – od ludzi, którzy z nich nie skorzystają.</p>
+        <button onclick="startSearching()" class="hidden md:flex mt-6 w-full max-w-xl h-14 pl-4 pr-1.5 rounded-2xl bg-white border border-line shadow-[0_10px_30px_-14px_rgba(16,24,40,.35)] items-center gap-3 text-left hover:border-brand-300">
+          ${ic('search', 'w-5 h-5 text-slate-400')}<span class="flex-1 text-[15px] text-slate-400 truncate">Gdzie chcesz zapłacić mniej?</span><span class="h-11 px-4 rounded-xl bg-brand-600 text-white font-semibold text-sm grid place-items-center">Szukaj</span></button>
+        <div class="mt-6 md:mt-3 flex flex-wrap gap-2">${POPULAR.map(b => `<button data-brand="${esc(b)}" onclick="pickBrand(this.dataset.brand)" class="h-9 pl-1 pr-3 rounded-full bg-white border border-line hover:border-brand-300 inline-flex items-center gap-2 text-[13px] font-medium text-slate-700">${brandLogo(b, 'w-7 h-7 rounded-full')}${esc(b)}</button>`).join('')}</div>
+        <div class="mt-6 flex items-center gap-4 text-[13px] text-slate-600">
+          <button onclick="openAdd('offer')" class="font-semibold text-brand-700 inline-flex items-center gap-1">Masz kod, którego nie użyjesz? Dodaj go ${ic('arrow-right', 'w-4 h-4')}</button>
         </div>
       </div>
       <div class="mt-8 md:mt-0">
-        <div class="rounded-2xl bg-white text-ink p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,.5)]">
-          <div class="text-sm text-slate-500">Użytkownicy Ulgowo zaoszczędzili już</div>
-          <div class="mt-1 font-display text-[40px] leading-none font-extrabold tracking-tight">${fmtZl(communitySaved())}</div>
-          <div class="mt-5 grid grid-cols-3 text-center divide-x divide-line">
-            <div><div class="text-lg font-bold">${live.length}</div><div class="text-[11px] text-slate-500">aktywnych ofert</div></div>
-            <div><div class="text-lg font-bold">${people}</div><div class="text-[11px] text-slate-500">zweryfikowanych</div></div>
-            <div><div class="text-lg font-bold">${cities}</div><div class="text-[11px] text-slate-500">miast + online</div></div>
+        <div class="relative mx-auto max-w-[400px]">
+          <div class="rounded-3xl bg-white border border-line shadow-[0_30px_70px_-30px_rgba(16,24,40,.45)] p-5">
+            <div class="flex items-center justify-between"><span class="text-[11px] font-semibold uppercase tracking-[.08em] text-slate-400">Tak to działa</span><span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-green-700"><span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-green-500"></span></span>przykład wymiany</span></div>
+            <div id="demoSteps" class="mt-3 flex gap-2 pb-4 border-b border-line">${step(1, 'Rezerwujesz')}${step(2, 'Dostajesz kod')}${step(3, 'Płacisz mniej')}</div>
+            <div id="demoSwap" class="demo-swap mt-4">${demoCard(DEMO_X[demoI])}</div>
           </div>
-          ${it.length ? `<div class="mt-5 pt-4 border-t border-line flex items-center gap-2.5 text-[13px] text-slate-600"><span class="relative flex w-2 h-2 shrink-0"><span class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-green-500"></span></span><span id="tickerText" class="truncate">${tickerText(it[tickI % it.length])}</span></div>` : ''}
+          <div class="absolute -bottom-4 left-5 right-5 h-8 rounded-b-3xl bg-white/70 border border-line -z-10"></div>
         </div>
       </div>
+    </div>
+    <div class="border-t border-line bg-white/70 backdrop-blur">
+      <div class="px-5 sm:px-8 md:px-12 py-4 grid grid-cols-3 gap-3 text-center md:text-left">
+        <div><div class="font-display text-[20px] sm:text-[24px] font-extrabold tracking-tight">${fmtZl(communitySaved())}</div><div class="text-[11px] sm:text-xs text-slate-500">zaoszczędzili użytkownicy</div></div>
+        <div><div class="font-display text-[20px] sm:text-[24px] font-extrabold tracking-tight">${live.length}</div><div class="text-[11px] sm:text-xs text-slate-500">kodów do wzięcia</div></div>
+        <div><div class="font-display text-[20px] sm:text-[24px] font-extrabold tracking-tight">~4 min</div><div class="text-[11px] sm:text-xs text-slate-500">średnio na kod</div></div>
+      </div>
+      ${it.length ? `<div class="px-5 sm:px-8 md:px-12 pb-4 -mt-1 flex items-center gap-2 text-[13px] text-slate-600 min-w-0"><span class="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0"></span><span id="tickerText" class="truncate">${tickerText(it[tickI % it.length])}</span></div>` : ''}
     </div>
   </div>`;
 }
 
-/* ---------- Kategorie ---------- */
+/* ---------- Skąd są kody (zarazem nawigacja i wyjaśnienie idei) ---------- */
+function renderSources() {
+  const cnt = k => C().offers.filter(o => o.type === 'offer' && isLive(o) && o.source === k).length;
+  $('#sourceSection').innerHTML = `<div class="flex items-end justify-between gap-3"><div><h2 class="font-display text-[21px] font-extrabold tracking-tight">Jakie zniżki tu znajdziesz</h2><p class="text-[13px] text-slate-500 mt-0.5">Tylko osobiste i jednorazowe – takich nie ma w internecie</p></div><button onclick="openAllowed()" class="hidden sm:inline text-sm font-semibold text-brand-700 shrink-0">Co jest dozwolone?</button></div>
+  <div class="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-3">${Object.entries(SOURCES).map(([k, S]) => `<button onclick="selectSource('${k}')" class="group text-left bg-white border border-line rounded-2xl p-4 hover:border-brand-300 hover:shadow-[0_10px_30px_-18px_rgba(31,67,183,.45)] transition">
+    <div class="flex items-start justify-between"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center">${ic(S.icon, 'w-5 h-5')}</span><span class="text-[11px] font-semibold ${cnt(k) ? 'text-green-700' : 'text-slate-400'}">${cnt(k) ? cnt(k) + ' dostępne' : 'brak'}</span></div>
+    <div class="mt-3 font-semibold text-[15px] leading-tight group-hover:text-brand-700">${S.label}</div>
+    <div class="mt-1 text-[12.5px] leading-snug text-slate-500">${S.ex}</div></button>`).join('')}</div>
+  <button onclick="openAllowed()" class="sm:hidden mt-3 text-sm font-semibold text-brand-700">Co jest dozwolone, a co nie? →</button>`;
+}
+
+/* ---------- Dla dawców: „nie pozwól kuponowi przepaść” ---------- */
+function renderGive() {
+  const card = (icon, t, d) => `<div class="rounded-2xl bg-white/10 p-3.5 sm:p-4"><span class="w-9 h-9 rounded-xl bg-white/15 grid place-items-center">${ic(icon, 'w-5 h-5')}</span><div class="mt-3 font-semibold text-[14px] sm:text-[15px] leading-tight">${t}</div><div class="text-[12.5px] sm:text-sm text-white/70 mt-1 leading-snug">${d}</div></div>`;
+  $('#giveSection').innerHTML = `<div class="rounded-3xl bg-ink text-white p-6 sm:p-10 relative overflow-hidden">
+    <div aria-hidden="true" class="absolute -right-20 -top-24 w-72 h-72 rounded-full bg-brand-600/40 blur-2xl"></div>
+    <div class="relative md:grid md:grid-cols-[1fr_1.1fr] md:gap-10 md:items-center">
+      <div>
+        <div class="text-[12px] font-semibold uppercase tracking-[.08em] text-brand-300">Dla tych, którzy mają kody</div>
+        <h2 class="mt-2 font-display text-[28px] sm:text-[36px] leading-[1.05] font-extrabold tracking-tight">Twój kupon i tak przepadnie. Niech komuś się przyda.</h2>
+        <p class="mt-3 text-white/75 text-[15px] leading-relaxed">Co miesiąc w aplikacjach wygasają kupony, z których nie korzystasz. Dodanie kodu trwa 30 sekund. Ty decydujesz, czy oddajesz go za darmo, czy za drobną kwotę.</p>
+        <div class="mt-6 flex flex-wrap gap-2.5"><button onclick="openAdd('offer')" class="h-12 px-5 rounded-xl bg-white text-ink font-semibold inline-flex items-center gap-2 hover:bg-brand-50">${ic('plus', 'w-[18px] h-[18px]')}Dodaj kod</button><button onclick="openAllowed()" class="h-12 px-5 rounded-xl ring-1 ring-inset ring-white/30 font-semibold hover:bg-white/10">Jakie kody mogę dodać?</button></div>
+      </div>
+      <div class="mt-8 md:mt-0 grid grid-cols-2 gap-2.5 sm:gap-3">
+        ${card('heart-handshake', 'Oddaj za darmo', 'Zbierasz opinie i wspinasz się w rankingu.')}
+        ${card('wallet', 'Za kilka złotych', 'Płatność dopiero po sprawdzeniu kodu.')}
+        ${card('hand-coins', 'Pół na pół', 'Dzielicie się oszczędnością, np. przy rabacie pracowniczym.')}
+        ${card('bell-ring', 'Stała zniżka 24/7', 'Powiadomienie o każdej prośbie na telefon.')}
+      </div>
+    </div></div>`;
+}
+
+/* ---------- Jak działa wymiana + bezpieczeństwo ---------- */
+function renderHow() {
+  const st = (n, icon, t, d) => `<div class="relative bg-white border border-line rounded-2xl p-5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center">${ic(icon, 'w-5 h-5')}</span><span class="text-xs font-semibold text-slate-400">KROK ${n}</span></div><div class="mt-3 font-semibold text-[16px]">${t}</div><p class="mt-1 text-sm text-slate-600 leading-relaxed">${d}</p></div>`;
+  const tr = (icon, t, d) => `<div class="flex gap-3"><span class="w-9 h-9 rounded-xl bg-green-50 text-green-700 grid place-items-center shrink-0">${ic(icon, 'w-[18px] h-[18px]')}</span><div><div class="font-semibold text-[15px]">${t}</div><div class="text-sm text-slate-600">${d}</div></div></div>`;
+  $('#howSection').innerHTML = `<h2 class="font-display text-[21px] font-extrabold tracking-tight">Jak działa wymiana</h2><p class="text-[13px] text-slate-500 mt-0.5">Od wyszukania do kodu – zwykle kilka minut</p>
+  <div class="mt-4 grid sm:grid-cols-3 gap-3">
+    ${st(1, 'search', 'Znajdź i zarezerwuj', `Wpisz markę. Klikasz „Chcę skorzystać” – kod jest tylko Twój przez ${APP.lockMinutes} minut.`)}
+    ${st(2, 'lock-keyhole', 'Odbierz kod z sejfu', 'Właściciel przekazuje kod przez Ulgowo. Odkrywasz go, kiedy jesteś przy kasie.')}
+    ${st(3, 'thumbs-up', 'Sprawdź i oceń', 'Działa? Potwierdzasz i (jeśli trzeba) płacisz. Nie działa? Zgłaszasz problem – bez płacenia.')}
+  </div>
+  <div class="mt-3 bg-white border border-line rounded-2xl p-5 sm:p-6 grid sm:grid-cols-2 gap-5">
+    ${tr('badge-check', 'Tylko zweryfikowane konta', 'E-mail i telefon potwierdzone, zanim ktoś cokolwiek wymieni.')}
+    ${tr('thumbs-up', 'Widzisz, komu ufasz', 'Przy każdej osobie: % poleceń, liczba transakcji i opinie innych.')}
+    ${tr('scan-eye', 'Nadzór nad treściami', 'System blokuje BLIK, hasła, fałszywe linki, wulgaryzmy i kody z internetu.')}
+    ${tr('flag', 'Szybka reakcja', `${APP.reportThreshold} zgłoszenia od różnych osób = automatyczna blokada do sprawdzenia.`)}
+  </div>`;
+}
+
+/* ---------- Opinie (dowód społeczny) ---------- */
+function renderReviews() {
+  const list = C().ratings.filter(r => r.positive && r.comment && r.comment.length > 20).slice(0, 8);
+  if (!list.length) { $('#reviewsSection').innerHTML = ''; return; }
+  $('#reviewsSection').innerHTML = `<h2 class="font-display text-[21px] font-extrabold tracking-tight">Co piszą po wymianie</h2><p class="text-[13px] text-slate-500 mt-0.5">Prawdziwe opinie z zakończonych transakcji</p>
+  <div class="scroll-x flex gap-3 mt-4 -mx-4 px-4 pb-1">${list.map(r => { const a = userOf(r.by), b = (r.offer || '').split(' · ')[0]; return `<figure class="shrink-0 w-[280px] bg-white border border-line rounded-2xl p-4 flex flex-col">
+    <div class="flex items-center gap-2">${b ? brandLogo(b, 'w-8 h-8 rounded-lg') : ''}<span class="text-xs text-slate-500 truncate">${esc(r.offer || '')}</span></div>
+    <blockquote class="mt-3 text-[14.5px] leading-snug text-ink flex-1">„${esc(r.comment)}”</blockquote>
+    <figcaption class="mt-4 flex items-center gap-2 text-xs text-slate-500">${avatar(a, 'w-6 h-6 text-[9px]')}<span class="font-semibold text-slate-700">${esc(a.name)}</span><span class="ml-auto inline-flex items-center gap-1 text-green-700 font-semibold">${ic('thumbs-up', 'w-3.5 h-3.5')}Poleca</span></figcaption></figure>`; }).join('')}</div>`;
+}
+
+/* ---------- FAQ ---------- */
+const FAQ = [
+  ['Jakie kody można tu dodać?', 'Tylko zniżki, które masz osobiście i które są jednorazowe lub przypisane do Ciebie: kupony z aplikacji (np. McDonald’s, Żabka, Rossmann), bony urodzinowe i powitalne, kody z banku lub abonamentu, kupony z paragonu, a także rabat pracowniczy lub karta stałego klienta – wtedy kupujesz za kogoś albo skanujesz kartę przy kasie.'],
+  ['Dlaczego nie ma tu kodów z internetu?', 'Bo każdy może je znaleźć sam. Ulgowo ma wartość tylko wtedy, gdy znajdziesz tu coś, czego nie ma nigdzie indziej. System blokuje ogłoszenia z kodami ogólnodostępnymi, a ten sam kod nie może pojawić się dwa razy.'],
+  ['Co, jeśli kod nie zadziała?', 'Przy płatnych ofertach płacisz dopiero po sprawdzeniu kodu. Jeśli nie działa – klikasz „Zgłoś problem”, a administrator sprawdza rozmowę. Konta, które oszukują, są blokowane, a ich opinie spadają.'],
+  ['Czy dzielenie się zniżką jest legalne?', 'Dzielisz się swoją własną korzyścią, więc zwykle tak. Część programów (np. niektóre rabaty pracownicze) ogranicza przekazywanie – dodający potwierdza, że sprawdził regulamin swojego programu. Zgłoszone ogłoszenia łamiące zasady usuwamy.'],
+  ['Ile to kosztuje?', 'Korzystanie z Ulgowo jest darmowe. Cenę ustala właściciel kodu: za darmo, za kilka złotych albo za połowę oszczędności. Ulgowo nie pobiera prowizji.'],
+  ['Jak działa rabat pracowniczy?', 'Pracownik kupuje wybrany produkt ze swoim rabatem i przekazuje go Tobie – zwykle przy sklepie. Płacisz mu cenę po rabacie (plus ewentualnie część oszczędności), dopiero gdy dostaniesz produkt i paragon.'],
+];
+function renderFaq() {
+  $('#faqSection').innerHTML = `<h2 class="font-display text-[21px] font-extrabold tracking-tight">Pytania i odpowiedzi</h2>
+  <div class="mt-4 bg-white border border-line rounded-2xl divide-y divide-line">${FAQ.map(([q, a]) => `<details class="faq group px-5"><summary class="flex items-center gap-3 py-4 font-semibold text-[15px]"><span class="flex-1">${q}</span><span class="faq-ic transition-transform text-slate-400">${ic('plus', 'w-5 h-5')}</span></summary><p class="pb-4 -mt-1 text-sm text-slate-600 leading-relaxed">${a}</p></details>`).join('')}</div>
+  <div class="mt-4 rounded-2xl border border-line bg-white p-4 text-xs text-slate-500 leading-relaxed">${ic('info', 'w-3.5 h-3.5 inline -mt-0.5')} Dokładamy wszelkich starań, aby wymiany były bezpieczne. Ulgowo nie jest stroną wymian i nie dochodzi roszczeń między użytkownikami – zgodnie z Regulaminem możemy natomiast blokować konta, które łamią zasady.</div>`;
+}
+function openAllowed() {
+  closeAllModals();
+  const ok = t => `<li class="flex gap-2.5 text-sm text-slate-700">${ic('circle-check', 'w-[18px] h-[18px] text-green-600 shrink-0 mt-px')}<span>${t}</span></li>`;
+  const no = t => `<li class="flex gap-2.5 text-sm text-slate-700">${ic('circle-x', 'w-[18px] h-[18px] text-rose-500 shrink-0 mt-px')}<span>${t}</span></li>`;
+  openModal(() => mHead('Jakie kody są dozwolone') + mBody(`<p class="text-sm text-slate-600">Ulgowo jest dla zniżek, które <b class="text-ink">masz osobiście</b> i których nie znajdzie się w internecie.</p>
+    <h4 class="mt-5 font-semibold">Tak</h4><ul class="mt-2 space-y-2.5">
+      ${ok('Kupony przypisane do Twojego konta w aplikacji (McDonald’s, Żabka, KFC, Rossmann…)')}
+      ${ok('Bony urodzinowe i powitalne wysłane tylko do Ciebie')}
+      ${ok('Kody z banku, operatora, programu benefitów (np. kino 2 za 1)')}
+      ${ok('Kupony z paragonu lub za ankietę')}
+      ${ok('Rabat pracowniczy – kupujesz komuś produkt i przekazujesz go osobiście')}
+      ${ok('Karta stałego klienta – skanujesz ją przy kasie przy cudzych zakupach')}</ul>
+    <h4 class="mt-5 font-semibold">Nie</h4><ul class="mt-2 space-y-2.5">
+      ${no('Kody ogólnodostępne: z internetu, gazetek, newsletterów, od influencerów')}
+      ${no('Kody już użyte, cudze lub z wycieków')}
+      ${no('Udostępnianie kont, haseł i loginów')}
+      ${no('BLIK, dane kart, płatność z góry poza Ulgowo')}</ul>
+    <div class="mt-5">${info('triangle-alert', 'Niektóre programy (np. rabaty pracownicze) ograniczają przekazywanie zniżek. Dodając ogłoszenie, potwierdzasz, że regulamin Twojego programu na to pozwala.', 'bg-amber-50 text-amber-900')}</div>`) + mFoot(`<div class="pb-1">${btn('Dodaj swój kod', "openAdd('offer')", 'plus', 'primary')}</div>`), { kind: 'safety' });
+}
+
+/* ---------- Kategorie (chipy nad listą) ---------- */
 function renderCats() {
-  const tile = (id, name, icon) => { const a = state.category === id; return `<button onclick="selectCategory(${id ? `'${id}'` : 'null'})" class="shrink-0 w-[86px] flex flex-col items-center gap-2 py-3 rounded-xl border transition ${a ? 'bg-brand-50 border-brand-300 text-brand-800' : 'bg-white border-line text-slate-700 hover:border-slate-300'}"><span class="w-10 h-10 rounded-full grid place-items-center ${a ? 'bg-white text-brand-700' : 'bg-cream text-slate-600'}">${ic(icon, 'w-5 h-5')}</span><span class="text-[11.5px] font-medium leading-tight text-center px-1">${name}</span></button>`; };
-  $('#cats').innerHTML = tile(null, 'Wszystko', 'layout-grid') + CATEGORIES.map(c => tile(c.id, c.name, c.icon)).join('');
+  const chip = (id, name, icon) => { const a = state.category === id; return `<button onclick="selectCategory(${id ? `'${id}'` : 'null'})" class="shrink-0 h-9 px-3 rounded-full border text-[13px] font-medium inline-flex items-center gap-1.5 transition ${a ? 'bg-ink border-ink text-white' : 'bg-white border-line text-slate-700 hover:border-slate-300'}">${ic(icon, 'w-4 h-4')}${name}</button>`; };
+  $('#cats').innerHTML = chip(null, 'Wszystko', 'layout-grid') + CATEGORIES.map(c => chip(c.id, c.name, c.icon)).join('');
 }
 
 /* ---------- Dostępni teraz (stałe zniżki z włączonym dyżurem) ---------- */
 function renderNow() {
   const list = C().offers.filter(o => o.type === 'offer' && o.standing && offerState(o) === 'active').slice(0, 10), el = $('#nowSection');
   if (!list.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<h2 class="font-display text-[19px] font-extrabold tracking-tight flex items-center gap-2">Dostępni teraz <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-green-500"></span></span></h2>
-  <p class="text-xs text-slate-500 mt-0.5">Stałe zniżki – właściciel wyśle kod w kilka minut</p>
+  el.innerHTML = `<h2 class="font-display text-[21px] font-extrabold tracking-tight flex items-center gap-2">Dostępni teraz <span class="relative flex w-2 h-2"><span class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60"></span><span class="relative w-2 h-2 rounded-full bg-green-500"></span></span></h2>
+  <p class="text-[13px] text-slate-500 mt-0.5">Mają stałą zniżkę i właśnie odpowiadają – kod w kilka minut</p>
   <div class="scroll-x flex gap-3 mt-3 -mx-4 px-4 pb-1">${list.map(o => { const u = userOf(o.ownerId); return `<button onclick="openDetail('${o.id}')" class="shrink-0 w-[256px] text-left bg-white border border-line rounded-2xl p-4 hover:border-slate-300 transition">
     <div class="flex items-center gap-3">${brandLogo(o.brand, 'w-11 h-11 rounded-xl')}<div class="min-w-0 flex-1"><div class="font-semibold text-sm truncate">${esc(o.brand)}</div><div class="text-xs text-slate-500 truncate">${o.online ? 'Online' : esc(o.city)}</div></div><span class="font-display font-extrabold text-brand-700 text-[15px] shrink-0">${esc(dealOf(o))}</span></div>
-    <div class="mt-3 text-[13px] text-slate-700 line-clamp-2 min-h-[36px]">${esc(o.title)}</div>
+    <div class="mt-3 text-[13px] text-slate-700 line-clamp-2 min-h-[36px]">${esc(o.title)}</div><div class="mt-2">${srcPill(o)}</div>
     <div class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">${avatar(u, 'w-5 h-5 text-[9px]')}<span class="truncate font-medium text-slate-700">${esc(u.name)}</span>${trustIcon(u)}<span class="ml-auto shrink-0">${recShort(u)}</span></div></button>`; }).join('')}</div>`;
 }
 
@@ -759,7 +889,7 @@ function renderNow() {
 function renderRank() {
   const top = Object.values(C().users).filter(u => u.status === 'active' && u.role !== 'admin' && u.exchanges >= 3 && recTotal(u) >= 2).sort((a, b) => recPct(b) - recPct(a) || b.exchanges - a.exchanges).slice(0, 5);
   if (!top.length) { $('#rankSection').innerHTML = ''; return; }
-  $('#rankSection').innerHTML = `<h2 class="font-display text-[19px] font-extrabold tracking-tight">Najbardziej polecani</h2><p class="text-xs text-slate-500 mt-0.5">Ranking według opinii po zakończonych wymianach</p>
+  $('#rankSection').innerHTML = `<h2 class="font-display text-[21px] font-extrabold tracking-tight">Najbardziej polecani</h2><p class="text-[13px] text-slate-500 mt-0.5">Ranking według opinii po zakończonych wymianach</p>
   <div class="mt-3 bg-white border border-line rounded-2xl divide-y divide-line overflow-hidden">${top.map((u, i) => `<button onclick="openUser('${u.id}')" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-cream">
     <span class="w-5 text-center font-display font-extrabold ${i < 3 ? 'text-brand-700' : 'text-slate-400'}">${i + 1}</span>${avatar(u, 'w-10 h-10')}
     <div class="min-w-0 flex-1"><div class="font-semibold text-sm flex items-center gap-1"><span class="truncate">${esc(u.name)}</span>${trustIcon(u)}</div><div class="text-xs text-slate-500">${u.exchanges} ${plural(u.exchanges, 'transakcja', 'transakcje', 'transakcji')} · ${recTotal(u)} ${plural(recTotal(u), 'opinia', 'opinie', 'opinii')}</div></div>
@@ -771,7 +901,7 @@ function renderRank() {
 function renderTabs() {
   const tb = (t, l) => `<button onclick="setTab('${t}')" class="h-8 px-3.5 rounded-lg text-[13px] font-semibold transition ${state.tab === t ? 'bg-ink text-white' : 'text-slate-600 hover:text-ink'}">${l}</button>`;
   $('#tabs').innerHTML = tb('offer', 'Oferty') + tb('need', 'Prośby');
-  $('#listTitle').textContent = state.brand ? (state.tab === 'need' ? 'Prośby: ' : 'Zniżki: ') + state.brand : state.category ? CAT[state.category].name : state.q.trim() ? `Wyniki dla „${state.q.trim()}”` : state.tab === 'need' ? 'Prośby o zniżki' : 'Najnowsze zniżki';
+  $('#listTitle').textContent = state.brand ? (state.tab === 'need' ? 'Prośby: ' : 'Kody: ') + state.brand : state.source && state.tab === 'offer' ? SOURCES[state.source].label : state.category ? CAT[state.category].name : state.q.trim() ? `Wyniki dla „${state.q.trim()}”` : state.tab === 'need' ? 'Ludzie szukają' : 'Najnowsze kody';
 }
 function renderActiveFilters() {
   const f = [], x = (l, c, pre = '') => `<button onclick="${c}" class="inline-flex items-center gap-1.5 h-8 pl-2 pr-2 rounded-lg bg-white border border-line text-xs font-semibold text-slate-700 hover:border-slate-300">${pre}${esc(l)}${ic('x', 'w-3.5 h-3.5 text-slate-400')}</button>`;
@@ -780,6 +910,7 @@ function renderActiveFilters() {
     f.push(x(state.brand, 'clearSearch()', brandLogo(state.brand, 'w-5 h-5 rounded')));
     f.push(`<button data-brand="${esc(state.brand)}" onclick="toggleWatch(this.dataset.brand)" class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-semibold border ${w ? 'bg-brand-50 text-brand-700 border-brand-200' : 'bg-white border-line text-slate-700'}">${ic(w ? 'bell-ring' : 'bell-plus', 'w-3.5 h-3.5')}${w ? 'Obserwujesz' : 'Powiadamiaj o nowych'}</button>`);
   } else if (state.q.trim()) f.push(x('„' + state.q.trim() + '”', 'clearSearch()'));
+  if (state.source) f.push(x(SOURCES[state.source].short, "selectSource('')", ic(SOURCES[state.source].icon, 'w-3.5 h-3.5 text-slate-500')));
   if (state.category) f.push(x(CAT[state.category].name, 'selectCategory(null)'));
   if (state.city) f.push(x(state.city === 'online' ? 'Tylko online' : state.city, "state.city='';renderAll()"));
   if (state.settlement) f.push(x(SETTLEMENTS[state.settlement].label, "state.settlement='';renderAll()"));
@@ -797,12 +928,12 @@ function cardHTML(o) {
       ${brandLogo(o.brand, 'w-12 h-12 rounded-xl')}
       <div class="min-w-0 flex-1">
         <div class="text-xs text-slate-500 truncate"><span class="font-semibold text-slate-700">${esc(o.brand)}</span> · ${o.online ? 'Online' : esc(o.city)}</div>
-        <h3 class="mt-0.5 font-semibold text-[15px] leading-snug line-clamp-2 group-hover:text-brand-700">${esc(o.title)}</h3>
+        <h3 class="mt-0.5 font-semibold text-[15px] leading-snug line-clamp-2 group-hover:text-brand-700">${esc(o.title)}</h3>${o.save && !need ? `<div class="mt-1 text-[13px] font-semibold text-green-700">Oszczędzasz ok. ${o.save} zł</div>` : ''}
       </div>
       ${need ? pill('Szukam', 'bg-cream text-slate-600') : `<span class="shrink-0 font-display font-extrabold text-[15px] text-brand-700 bg-brand-50 rounded-lg px-2 py-1">${esc(dealOf(o))}</span>`}
     </div>
     <div class="mt-3 flex items-center gap-2 text-xs text-slate-500">
-      <span>${se.label}${o.settlement === 'paid' && o.price ? ' · ' + fmtPrice(o.price) : ''}</span>${o.save && !need ? `<span class="text-green-700 font-medium">~${o.save} zł taniej</span>` : ''}
+      ${need ? '' : srcPill(o)}<span class="truncate min-w-0">${se.label}${o.settlement === 'paid' && o.price ? ' · ' + fmtPrice(o.price) : ''}</span>${o.save && !need ? `<span class="text-green-700 font-medium hidden sm:inline">~${o.save} zł</span>` : ''}
       <span class="ml-auto shrink-0">${status}</span>
     </div>
     <div class="mt-3 pt-3 border-t border-line flex items-center gap-1.5 text-xs text-slate-500 min-w-0">
@@ -871,9 +1002,10 @@ function clearSearch() { Object.assign(state, { q: '', brand: '' }); $('#q').val
 
 /* ---------- Nawigacja ---------- */
 function setTab(t) { state.tab = t; renderAll(); }
+function selectSource(k) { state.source = k; state.tab = 'offer'; renderAll(); if (k) setTimeout(() => $('#listSection').scrollIntoView({ behavior: 'smooth' }), 30); }
 function selectCategory(id) { state.category = id; renderAll(); if (id) setTimeout(() => $('#listSection').scrollIntoView({ behavior: 'smooth' }), 30); }
-function clearFilters() { Object.assign(state, { city: '', settlement: '', ending: false, sort: 'new', category: null }); clearSearch(); }
-function goHome() { closeAllModals(); showView('home'); Object.assign(state, { category: null, q: '', brand: '' }); $('#q').value = ''; $('#qClear').classList.add('hidden'); $('#qClear').classList.remove('grid'); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function clearFilters() { Object.assign(state, { city: '', settlement: '', ending: false, sort: 'new', category: null, source: '' }); clearSearch(); }
+function goHome() { closeAllModals(); showView('home'); Object.assign(state, { category: null, source: '', q: '', brand: '' }); $('#q').value = ''; $('#qClear').classList.add('hidden'); $('#qClear').classList.remove('grid'); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function startSearching() { closeAllModals(); showView('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#q').focus(), 150); }
 function showView(v) {
   $('#homeView').classList.toggle('hidden', v !== 'home');
@@ -1185,9 +1317,11 @@ function detailHTML(o) {
     <div class="mt-4 grid grid-cols-2 gap-2">
       ${fact('Gdzie', o.online ? 'Online' : esc(o.city))}
       ${fact(need ? 'W zamian' : 'Zasady', se.label + (o.settlement === 'paid' && o.price ? ' · ' + fmtPrice(o.price) : ''))}
-      ${fact('Przekazanie', dl.label)}
+      ${fact('Przekazanie', dl.label)}${!need && SOURCES[o.source] ? fact('Skąd kod', SOURCES[o.source].short) : ''}
       ${fact('Ważna jeszcze', `<span data-left="${o.expiresAt}" data-long="1">${timeLeft(o.expiresAt, true)}</span>`)}
     </div>
+    ${!need ? `<div class="mt-3 flex items-center gap-2 text-[13px] text-slate-600">${ic('shield-check', 'w-4 h-4 text-green-600 shrink-0')}<span>Dodający potwierdził: kod jest jego, ${o.standing ? 'przypisany do jego konta lub karty' : 'jednorazowy i nieużyty'}, nie z internetu.</span></div>` : ''}
+    ${o.delivery === 'together' && !mine ? `<div class="mt-3">${info('shopping-cart', '<b>Jak to działa:</b> właściciel kupuje produkt ze swoim rabatem i przekazuje go Tobie. Płacisz dopiero, gdy dostaniesz produkt i paragon.', 'bg-brand-50 text-brand-900')}</div>` : ''}
     ${o.standing && !mine ? `<div class="mt-3">${info('zap', st === 'active' ? '<b>Właściciel jest teraz dostępny</b> – kod zwykle w kilka minut.' : '<b>Właściciel jest teraz niedostępny.</b> Możesz do niego napisać.', st === 'active' ? 'bg-green-50 text-green-900' : 'bg-cream text-slate-600')}</div>` : ''}
     ${o.description ? `<h4 class="mt-5 text-sm font-semibold">Opis</h4><p class="mt-1 text-[15px] text-slate-700 whitespace-pre-line leading-relaxed">${esc(o.description)}</p>` : ''}
     <div class="mt-5 rounded-2xl border border-line p-4">
@@ -1216,7 +1350,7 @@ function openAdd(type = 'offer', pre = {}) {
   requireVerified(u => {
     const lim = limitsOf(u), active = C().offers.filter(o => o.ownerId === u.id && (isLive(o) || o.status === 'pending')).length;
     if (active >= lim.offers) return openModal(() => mHead('Osiągnięto limit') + mBody(info('gauge', `Możesz mieć maks. <b>${lim.offers}</b> ${plural(lim.offers, 'aktywną ofertę', 'aktywne oferty', 'aktywnych ofert')} (${lim.label}). Nowe konta mają niższe limity – to chroni wszystkich przed spamem. Każda udana wymiana podnosi limit.`, 'bg-amber-50 text-amber-900')) + mFoot(`<div class="pb-1">${btn('Rozumiem', 'closeModal()', '', 'ghost')}</div>`));
-    const t = { type, brand: '', title: '', deal: '', save: '', standing: false, category: '', where: 'online', city: '', settlement: 'free', price: '', delivery: type === 'need' ? 'code' : 'code', expires: '', description: '', secret: '', ...pre };
+    const t = { type, source: '', brand: '', title: '', deal: '', save: '', standing: false, category: '', where: 'online', city: '', settlement: 'free', price: '', delivery: type === 'need' ? 'code' : 'code', expires: '', description: '', secret: '', ...pre };
     openModal(L => addHTML(t), { kind: 'add', after: (el, L) => bindAdd(el, L, t) });
   }, 'Załóż konto, aby dodać ogłoszenie.');
 }
@@ -1227,8 +1361,10 @@ function addHTML(t) {
   return mHead(need ? 'Nowa prośba' : 'Nowa oferta') + mBody(`
   <form id="addForm" class="space-y-5" novalidate>
     <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-2xl">${seg('offer', 'Mam zniżkę')}${seg('need', 'Szukam zniżki')}</div>
+    ${need ? '' : `<div>${fLabel('Skąd masz ten kod?')}<div class="grid grid-cols-2 gap-2">${Object.entries(SOURCES).map(([k, S]) => `<label class="cursor-pointer"><input type="radio" name="source" value="${k}" class="peer sr-only" ${t.source === k ? 'checked' : ''}/><span class="flex items-center gap-2 h-12 px-3 rounded-xl border border-line text-[13px] font-semibold text-slate-700 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-900">${ic(S.icon, 'w-4 h-4 shrink-0')}<span class="leading-tight">${S.label}</span></span></label>`).join('')}</div>
+      <p data-src-note class="mt-2 text-xs text-slate-500">${ic('ban', 'w-3.5 h-3.5 inline -mt-0.5')} Kodów z internetu, gazetek i od influencerów nie publikujemy.</p></div>`}
     <div>${fLabel('Marka lub sklep')}<input name="brand" maxlength="40" value="${esc(t.brand)}" placeholder="Zacznij pisać, np. mcd, uber, ikea" class="${inputCls}" autocomplete="off" /><div id="brandSugg" class="flex flex-wrap gap-2 mt-2 empty:hidden"></div></div>
-    <div>${fLabel(need ? 'Czego szukasz?' : 'Co oferujesz?')}<input name="title" maxlength="80" value="${esc(t.title)}" placeholder="${need ? 'np. Kod na pierwszy przejazd' : 'np. Kod -20% na pierwsze zakupy'}" class="${inputCls}" /></div>
+    <div>${fLabel(need ? 'Czego szukasz?' : 'Co oferujesz?')}<input name="title" maxlength="80" value="${esc(t.title)}" placeholder="${need ? 'np. Kupon do McDonald’s na dziś' : 'np. Kupon -30% z mojej aplikacji'}" class="${inputCls}" /></div>
     <div>${fLabel(need ? 'Jaka zniżka?' : 'Zniżka w skrócie', '(widać ją na bilecie)')}<input name="deal" maxlength="12" value="${esc(t.deal)}" placeholder="np. -20%, 2 za 1, 0 zł dostawy" class="${inputCls} font-display font-bold" autocomplete="off" />
       <div class="flex flex-wrap gap-2 mt-2">${['-10%', '-20%', '2 za 1', '1+1', 'Gratis'].map(d => `<button type="button" data-deal="${d}" class="h-8 px-3 rounded-full bg-brand-50 text-brand-800 text-xs font-semibold">${d}</button>`).join('')}</div></div>
     ${need ? '' : `<div>${fLabel('Ile mniej więcej oszczędza?', '(zł, opcjonalnie)')}<input name="save" type="number" inputmode="numeric" min="0" max="2000" value="${esc(t.save || '')}" placeholder="np. 15" class="${inputCls}" /></div>`}
@@ -1239,19 +1375,20 @@ function addHTML(t) {
       <div data-price class="${t.settlement === 'paid' ? '' : 'hidden'} mt-2 relative"><input name="price" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(t.price)}" placeholder="Kwota" class="${inputCls} pr-12" /><span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">zł</span></div></div>
     ${need ? '' : `<label class="flex gap-3 items-start rounded-2xl bg-cream ring-1 ring-black/5 p-3"><input name="standing" type="checkbox" ${t.standing ? 'checked' : ''} class="mt-0.5 w-5 h-5 accent-brand-700 shrink-0" /><span class="text-sm"><b class="text-ink">Stała zniżka</b> – mam ją na stałe (karta, aplikacja) i mogę dawać wiele razy. Dostaniesz powiadomienie 24/7, gdy ktoś zechce skorzystać, i wyślesz kod od ręki.</span></label>`}
     <div>${fLabel('Jak przekażesz?')}<select name="delivery" class="${inputCls}">${Object.entries(DELIVERY).map(([k, d]) => `<option value="${k}" ${t.delivery === k ? 'selected' : ''}>${d.label}</option>`).join('')}</select></div>
-    ${need ? '' : `<div data-secret class="${['code', 'referral', 'voucher'].includes(t.delivery) ? '' : 'hidden'}">${fLabel('Sejf na kod', '(opcjonalnie)')}
-      <div class="relative"><input name="secret" maxlength="200" value="${esc(t.secret)}" placeholder="Wklej kod lub link polecający" class="${inputCls} pl-11" autocomplete="off" /><span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand-700">${ic('lock-keyhole', 'w-5 h-5')}</span></div>
+    ${need ? '' : `<div data-secret class="${['code', 'voucher'].includes(t.delivery) ? '' : 'hidden'}">${fLabel('Sejf na kod', '(opcjonalnie)')}
+      <div class="relative"><input name="secret" maxlength="200" value="${esc(t.secret)}" placeholder="Wklej kod (np. z aplikacji lub bonu)" class="${inputCls} pl-11" autocomplete="off" /><span class="absolute left-4 top-1/2 -translate-y-1/2 text-brand-700">${ic('lock-keyhole', 'w-5 h-5')}</span></div>
       <p class="mt-1.5 text-xs text-slate-500">Kod jest ukryty. Zobaczy go tylko osoba z rezerwacją, po Twoim kliknięciu „Przekaż”. Każde odkrycie jest zapisywane w dzienniku.</p></div>`}
     <div>${fLabel('Ważna do')}<input name="expires" type="date" min="${dateStr(Date.now())}" value="${esc(t.expires)}" class="${inputCls}" />
       <div class="flex gap-2 mt-2">${[['Dziś', 0], ['+7 dni', 7], ['+30 dni', 30], ['+90 dni', 90]].map(([l, d]) => `<button type="button" data-days="${d}" class="h-9 px-3 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">${l}</button>`).join('')}</div></div>
     <div>${fLabel('Opis i warunki', '(opcjonalnie)')}<textarea name="description" maxlength="500" rows="3" placeholder="${need ? 'Kiedy, gdzie, do czego potrzebujesz?' : 'Np. tylko nowe konta, min. zamówienie 50 zł…'}" class="w-full rounded-2xl border border-slate-200 p-4 text-base outline-none focus:ring-2 focus:ring-brand-600">${esc(t.description)}</textarea></div>
-    <label class="flex gap-3 items-start text-sm text-slate-600"><input name="agree" type="checkbox" class="mt-0.5 w-5 h-5 accent-brand-700 shrink-0" /><span>${need ? 'Akceptuję' : 'Mam prawo przekazać tę zniżkę i akceptuję'} <button type="button" onclick="openRules()" class="font-bold text-brand-800 underline">Regulamin</button>.</span></label>
+    ${need ? '' : `<label class="flex gap-3 items-start text-sm text-slate-700 rounded-xl border border-line p-3"><input name="own" type="checkbox" class="mt-0.5 w-5 h-5 accent-brand-700 shrink-0" /><span><b class="text-ink">Kod jest mój</b> – osobisty, nieużyty i nie pochodzi z internetu. Regulamin programu pozwala mi się nim podzielić.</span></label>`}
+    <label class="flex gap-3 items-start text-sm text-slate-600"><input name="agree" type="checkbox" class="mt-0.5 w-5 h-5 accent-brand-700 shrink-0" /><span>Akceptuję <button type="button" onclick="openRules()" class="font-bold text-brand-800 underline">Regulamin</button>.</span></label>
     <p class="text-xs text-slate-500 flex gap-1.5">${ic('scan-eye', 'w-4 h-4 shrink-0')}Każde ogłoszenie sprawdza automatycznie nasz system bezpieczeństwa (AI).</p>
   </form>`) + mFoot(`<div class="pb-1"><button type="submit" form="addForm" id="addSubmit" class="w-full h-12 rounded-2xl ${need ? 'bg-slate-900' : 'bg-brand-700'} text-white font-bold">${need ? 'Opublikuj prośbę' : 'Opublikuj ofertę'}</button></div>`);
 }
 function bindAdd(el, L, t) {
   const f = el.querySelector('#addForm');
-  const collect = () => { const d = new FormData(f); ['brand', 'title', 'deal', 'save', 'category', 'where', 'city', 'settlement', 'price', 'delivery', 'expires', 'description', 'secret'].forEach(k => { if (d.has(k)) t[k] = String(d.get(k)); }); t.standing = !!(f.standing && f.standing.checked); };
+  const collect = () => { const d = new FormData(f); ['source', 'brand', 'title', 'deal', 'save', 'category', 'where', 'city', 'settlement', 'price', 'delivery', 'expires', 'description', 'secret'].forEach(k => { if (d.has(k)) t[k] = String(d.get(k)); }); t.standing = !!(f.standing && f.standing.checked); };
   el.querySelectorAll('[data-deal]').forEach(b => b.onclick = () => { f.deal.value = b.dataset.deal; });
   el.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { collect(); t.type = b.dataset.type; L.refresh(); });
   let touched = !!t.category; f.category.onchange = () => touched = true;
@@ -1267,7 +1404,15 @@ function bindAdd(el, L, t) {
   if (f.brand.value) f.brand.oninput();
   f.querySelectorAll('[name=where]').forEach(r => r.onchange = () => { f.city.classList.toggle('hidden', f.where.value !== 'local'); if (f.where.value === 'local') f.city.focus(); });
   f.querySelectorAll('[name=settlement]').forEach(r => r.onchange = () => el.querySelector('[data-price]').classList.toggle('hidden', f.settlement.value !== 'paid'));
-  f.delivery.onchange = () => el.querySelector('[data-secret]')?.classList.toggle('hidden', !['code', 'referral', 'voucher'].includes(f.delivery.value));
+  f.delivery.onchange = () => el.querySelector('[data-secret]')?.classList.toggle('hidden', !['code', 'voucher'].includes(f.delivery.value));
+  const srcNote = el.querySelector('[data-src-note]');
+  f.querySelectorAll('[name=source]').forEach(r => r.onchange = () => {
+    const v = f.source.value, D = { app: 'order', employee: 'together', card: 'meet', bank: 'voucher', gift: 'code', receipt: 'code' };
+    if (D[v]) { f.delivery.value = D[v]; f.delivery.onchange(); }
+    if (v === 'app' || v === 'card' || v === 'employee') { if (f.standing && !f.standing.checked && v !== 'app') f.standing.checked = true; }
+    srcNote.innerHTML = v === 'employee' ? `${ic('triangle-alert', 'w-3.5 h-3.5 inline -mt-0.5 text-amber-600')} Sprawdź regulamin pracodawcy – część firm zabrania kupowania dla osób spoza rodziny. Odpowiadasz za zgodność.` : `${ic('ban', 'w-3.5 h-3.5 inline -mt-0.5')} Kodów z internetu, gazetek i od influencerów nie publikujemy.`;
+    icons();
+  });
   el.querySelectorAll('[data-days]').forEach(b => b.onclick = () => f.expires.value = dateStr(Date.now() + (+b.dataset.days) * DAY));
   f.onsubmit = e => { e.preventDefault(); collect(); submitAdd(f, t); };
 }
@@ -1275,6 +1420,7 @@ async function submitAdd(f, t) {
   const u = me(), need = t.type === 'need';
   const brand = canonicalBrand(t.brand.trim()), title = t.title.trim(), description = t.description.trim(), online = t.where !== 'local', city = t.city.trim(), secret = need ? '' : t.secret.trim(), deal = t.deal.trim(), standing = !need && t.standing;
   const bad = (m, k) => { toast(m); if (k && f[k]) f[k].focus(); };
+  if (!need && !SOURCES[t.source]) return bad('Wybierz, skąd masz kod');
   if (brand.length < 2) return bad('Podaj markę lub sklep', 'brand');
   if (title.length < 5) return bad('Opisz krótko ofertę (min. 5 znaków)', 'title');
   if (!need && !deal) return bad('Wpisz zniżkę w skrócie, np. -20%', 'deal');
@@ -1286,7 +1432,13 @@ async function submitAdd(f, t) {
   if (!t.expires) return bad('Podaj termin ważności', 'expires');
   const expiresAt = new Date(t.expires + 'T23:59:59').getTime();
   if (!(expiresAt > Date.now())) return bad('Termin nie może być w przeszłości', 'expires');
+  if (!need && !f.own.checked) return bad('Potwierdź, że kod jest Twój i nie pochodzi z internetu');
   if (!f.agree.checked) return bad('Zaznacz akceptację Regulaminu');
+  // Ten sam kod u innej osoby = najpewniej kod ogólnodostępny lub cudzy
+  if (secret && C().offers.some(o => o.ownerId !== u.id && o.secret && norm(o.secret) === norm(secret))) {
+    audit('dup_secret_block', u.id, brand, 'AI');
+    return openModal(() => mHead('Ten kod już jest na Ulgowo') + mBody(info('copy-x', '<b>Ktoś inny dodał dokładnie ten sam kod.</b> Wygląda na kod ogólnodostępny albo cudzy – takich nie publikujemy.', 'bg-rose-50 text-rose-800')) + mFoot(`<div class="pb-1">${btn('Rozumiem', 'closeModal()', '', 'ghost')}</div>`));
+  }
   const sb = $('#addSubmit'); sb.disabled = true; sb.textContent = 'Sprawdzamy bezpieczeństwo…';
   // NADZÓR AI: treść publiczna + linki w sejfie
   const mod = await moderate([brand, deal, title, description].join('\n'), { type: 'offer', userId: u.id });
@@ -1295,11 +1447,11 @@ async function submitAdd(f, t) {
   if (mod.verdict === 'BLOCK' || modSecret.verdict === 'BLOCK') {
     const m = mod.verdict === 'BLOCK' ? mod : modSecret;
     audit('ai_block_offer', u.id, m.categories.join(', '), 'AI');
-    return openModal(() => mHead('Nie możemy opublikować') + mBody(info('shield-x', `<b>${esc(m.userMessage)}</b>`, 'bg-rose-50 text-rose-800') + `<p class="mt-3 text-sm text-slate-600">Ulgowo nie pozwala na ogłoszenia dotyczące haseł, kodów BLIK, danych kart, kradzionych kodów i płatności poza bezpiecznym procesem. Popraw treść i spróbuj ponownie.</p>`) + mFoot(`<div class="pb-1">${btn('Popraw ogłoszenie', 'closeModal()', '', 'ghost')}</div>`));
+    return openModal(() => mHead('Nie możemy opublikować') + mBody(info('shield-x', `<b>${esc(m.userMessage)}</b>`, 'bg-rose-50 text-rose-800') + `<p class="mt-3 text-sm text-slate-600">Ulgowo nie pozwala na ogłoszenia z kodami ogólnodostępnymi (z internetu), dotyczące haseł, kodów BLIK, danych kart, kradzionych kodów i płatności poza bezpiecznym procesem. Popraw treść i spróbuj ponownie.</p>`) + mFoot(`<div class="pb-1">${btn('Popraw ogłoszenie', 'closeModal()', '', 'ghost')}</div>`));
   }
   const warn = mod.verdict === 'WARN' || modSecret.verdict === 'WARN';
   const trusted = trustOf(u).level === 'trusted';
-  const o = { id: uid('o'), type: t.type, brand, title, category: t.category, online, city: online ? '' : city, settlement: t.settlement, price: t.settlement === 'paid' ? price : 0, delivery: t.delivery, secret, description, expiresAt, createdAt: Date.now(), ownerId: u.id, status: warn && !trusted ? 'pending' : 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: t.delivery === 'referral' || standing, featured: false, hiddenReason: '', deal, standing, save: Math.max(0, Math.min(2000, Math.round(+t.save || 0))) };
+  const o = { id: uid('o'), type: t.type, source: need ? '' : t.source, brand, title, category: t.category, online, city: online ? '' : city, settlement: t.settlement, price: t.settlement === 'paid' ? price : 0, delivery: t.delivery, secret, description, expiresAt, createdAt: Date.now(), ownerId: u.id, status: warn && !trusted ? 'pending' : 'active', lockedBy: null, lockedUntil: 0, txId: null, multi: standing, featured: false, hiddenReason: '', deal, standing, save: Math.max(0, Math.min(2000, Math.round(+t.save || 0))) };
   if (standing && !u.available) u.available = true;
   C().offers.unshift(o);
   if (warn) { const m = mod.verdict === 'WARN' ? mod : modSecret; C().flags.unshift({ id: uid('f'), kind: 'offer', refId: o.id, text: `${title} — ${description}${secret ? ' [sejf: ' + secret + ']' : ''}`, authorId: u.id, at: Date.now(), status: 'open', mod: m }); }
@@ -1944,10 +2096,11 @@ function openSafety() {
 function openRules() {
   openPage('Regulamin Ulgowo', `
   <p class="!text-xs !text-slate-400">Wzór regulaminu – przed startem uzupełnij dane i skonsultuj z prawnikiem.</p>
-  <h4>§1. Informacje ogólne</h4><p>Ulgowo („Serwis”) to platforma internetowa umożliwiająca Użytkownikom przekazywanie zniżek, kodów rabatowych, voucherów, kart lojalnościowych i bonusów za polecenie. Operator: <b>[imię i nazwisko / firma, adres, NIP, e-mail]</b>. Punkt kontaktowy dla Użytkowników i organów: kontakt@ulgowo.pl.</p>
+  <h4>§1. Informacje ogólne</h4><p>Ulgowo („Serwis”) to platforma internetowa umożliwiająca Użytkownikom przekazywanie osobistych zniżek: jednorazowych kodów i kuponów, bonów, rabatów pracowniczych i korzyści z kart stałego klienta. Operator: <b>[imię i nazwisko / firma, adres, NIP, e-mail]</b>. Punkt kontaktowy dla Użytkowników i organów: kontakt@ulgowo.pl.</p>
   <h4>§2. Konto, weryfikacja i poziomy zaufania</h4><ul><li>Przeglądać ogłoszenia może każdy. Konto mogą założyć osoby pełnoletnie. Jedna osoba – jedno konto.</li><li><b>Dodawanie ogłoszeń, rozmowy, rezerwacje i wymiany są dostępne wyłącznie dla kont zweryfikowanych</b> (potwierdzony e-mail i numer telefonu).</li><li>Poziomy: Nowy użytkownik, Zweryfikowany, Zaufany Dawca (min. 5 udanych wymian, średnia ocen min. 4,5, 14 dni stażu, brak ostrzeżeń). Od poziomu zależą limity ogłoszeń i rezerwacji.</li><li>Trust Score (0–100) wylicza się automatycznie z weryfikacji, wymian, ocen, stażu, ostrzeżeń i nieprzekazanych rezerwacji.</li></ul>
   <h4>§3. Stałe zniżki i Dyżur</h4><p>Użytkownik może oznaczyć zniżkę jako „stałą” (np. karta lub aplikacja z rabatem) i włączyć Dyżur. W czasie Dyżuru otrzymuje powiadomienia o rezerwacjach i powinien przekazać kod w czasie rezerwacji. Wyłączenie Dyżuru wstrzymuje rezerwacje. <b>Dawca odpowiada za to, że regulamin marki, programu lub pracodawcy pozwala przekazywać daną zniżkę</b> (np. zniżki pracownicze często tego zabraniają).</p>
-  <h4>§4. Zakazane treści</h4><ul><li>kody kradzione, z wycieków, wygenerowane nielegalnie, fałszywe lub podrobione;</li><li>dostęp do kont (loginy, hasła), kody BLIK, PIN-y, dane kart i dokumentów;</li><li>alkohol, wyroby tytoniowe, leki na receptę, hazard;</li><li>linki wyłudzające dane (phishing), podszywanie się pod Serwis lub firmy, spam;</li><li>wulgaryzmy, obraźliwe i nękające treści;</li><li>żądanie zapłaty przed przekazaniem i sprawdzeniem zniżki.</li></ul>
+  <h4>§3a. Jakie zniżki są dozwolone</h4><p>Serwis służy wyłącznie do przekazywania zniżek osobistych: jednorazowych, nieużytych lub przypisanych do Użytkownika (kupony z aplikacji, bony urodzinowe i powitalne, kody z banku, abonamentu lub benefitów, kupony z paragonu, rabaty pracownicze i karty stałego klienta wykorzystywane osobiście przez ich posiadacza). Zabronione jest publikowanie kodów ogólnodostępnych (z internetu, gazetek, newsletterów, od influencerów). Dodający oświadcza, że regulamin programu, z którego pochodzi zniżka, pozwala na takie wykorzystanie.</p>
+  <h4>§4. Zakazane treści</h4><ul><li>kody ogólnodostępne oraz kody już wykorzystane;</li><li>kody kradzione, z wycieków, wygenerowane nielegalnie, fałszywe lub podrobione;</li><li>dostęp do kont (loginy, hasła), kody BLIK, PIN-y, dane kart i dokumentów;</li><li>alkohol, wyroby tytoniowe, leki na receptę, hazard;</li><li>linki wyłudzające dane (phishing), podszywanie się pod Serwis lub firmy, spam;</li><li>wulgaryzmy, obraźliwe i nękające treści;</li><li>żądanie zapłaty przed przekazaniem i sprawdzeniem zniżki.</li></ul>
   <h4>§5. Przebieg wymiany</h4><ol><li>Przed rezerwacją można zadać pytanie w czacie („Zapytaj”).</li><li>„Chcę skorzystać” blokuje ofertę dla jednej osoby na ${APP.lockMinutes} minut i otwiera pokój wymiany.</li><li>Dawca przekazuje zniżkę (kod, link lub zrzut ekranu trafiają do Sejfu). Odkrycie kodu jest rejestrowane.</li><li>Biorca ma ${APP.confirmHours} godzin na potwierdzenie „Działa” albo zgłoszenie problemu. Brak reakcji = automatyczne zakończenie.</li><li>Obie strony mogą wystawić ocenę.</li></ol>
   <h4>§6. Rozliczenia</h4><p>Formy: za darmo, podział korzyści, opłata, wymiana. Opłata nie może przekraczać wartości zniżki. Zapłata następuje dopiero po otrzymaniu i sprawdzeniu zniżki. Serwis nie pośredniczy w płatnościach.</p>
   <h4>§7. Nadzór nad treściami i moderacja</h4><ul><li>Ogłoszenia, wiadomości i nazwy kont są automatycznie analizowane przez system bezpieczeństwa (reguły, lista słów zakazanych i model sztucznej inteligencji). System może dopuścić treść, oznaczyć ją ostrzeżeniem, wstrzymać do decyzji administratora albo zablokować.</li><li>Ogłoszenie lub konto, które otrzyma ${APP.reportThreshold} zgłoszenia od różnych osób, jest automatycznie ukrywane/zawieszane do czasu sprawdzenia.</li><li>Operator może usunąć treść, wydać ostrzeżenie, zawiesić lub zablokować konto. O każdej decyzji informujemy z uzasadnieniem.</li></ul>
@@ -2022,6 +2175,7 @@ function init() {
   window.addEventListener('storage', e => { if (e.key === APP.storageKey) { DB.init(); refreshAll(); } }); // synchronizacja między kartami
   handleHash(); showCookieBar();
   setInterval(rotateTicker, 4500);
+  setInterval(demoTick, 1600);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 init();
